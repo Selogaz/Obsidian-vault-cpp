@@ -635,7 +635,13 @@
         3993,
         3997,
         3999,
-        4000
+        4000,
+        4002,
+        4004,
+        4006,
+        4010,
+        4012,
+        4013
       ]
     }
   },
@@ -1964,6 +1970,93 @@
       "select": "zotero://select/library/items/EFG2AMCF"
     },
     {
+      "key": "BR4HQBBS",
+      "version": 9397,
+      "itemType": "videoRecording",
+      "title": "Anthropic Barely Reads Claude's Code Anymore",
+      "abstractNote": "33 тыс. просмотров  1 мес. назад\n\n\n  \n  33 193 просмотра • 19 окт. 2026 г.\n\n\n\n\n          \n          \n          \n          \n          \n          Anthropic says Claude now writes about 90% of Claude Code's own code, and the Claude Code team has shared how they review all of it. We break down their layered review flow, from verification in your own Claude session to multi-agent Code Review, a blocking security review, CI checks and risk tiers where low-risk changes need no human approval at all. \n …ещё\nещё\n\n              \n  \n    \n      \n    \n    \n        \n      Конспект\n    \n    \n      Better Stack explores Anthropic's automated code review system, detailing how AI handles the majority of the process. The analysis covers the multi-layered evaluation pipeline, strategies for minimizing human oversight, and the evolving responsibilities of engineers as they manage high-frequency deployment workflows within the company's codebase.\n    \n    \n      \n      \n        \n          Краткий пересказ от ИИ\n        \n        \n          \n            ИИ может ошибаться. Перепроверяйте ответы.\n            \n          \n        \n      \n    \n  \n  \n    \n    \n      \n      Конспект\n    \n    \n    \n  \n\nBetter Stack explores Anthropic's automated code review system, detailing how AI handles the majority of the process. The analysis covers the multi-layered evaluation pipeline, strategies for minimizing human oversight, and the evolving responsibilities of engineers as they manage high-frequency deployment workflows within the company's codebase.\n\n\n\n\n\nЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  \n  \n  \n    \n      Эпизоды\n      \n    \n  \n  \n  \n  \n  Показать все\n\n\n  \n  \n\n\n  \n    \n       \n    \n    \n  \n  \n    \n  \n    \n  \n  \n    Intro\n    Intro\n    0:00\n  \n\n\n  \n    Intro\n  \n  0:00\n\n\n\n\n  \n    \n  \n  \n    Why they needed this\n    Why they needed this\n    0:29\n  \n\n\n  \n    Why they needed this\n  \n  0:29\n\n\n\n\n  \n    \n  \n  \n    The review layers\n    The review layers\n    1:21\n  \n\n\n  \n    The review layers\n  \n  1:21\n\n\n\n\n  \n    \n  \n  \n    Claude reviews every PR\n    Claude reviews every PR\n    1:52\n  \n\n\n  \n    Claude reviews every PR\n  \n  1:52\n\n\n\n\n  \n    \n  \n  \n    Security review and CI\n    Security review and CI\n    2:57\n  \n\n\n  \n    Security review and CI\n  \n  2:57\n\n\n\n\n  \n    \n  \n  \n    Risk tiers\n    Risk tiers\n    3:35\n  \n\n\n  \n    Risk tiers\n  \n  3:35\n\n\n\n\n  \n    \n  \n  \n    Testing the reviewer\n    Testing the reviewer\n    4:22\n  \n\n\n  \n    Testing the reviewer\n  \n  4:22\n\n\n\n\n  \n    \n  \n  \n    The 50-round loop\n    The 50-round loop\n    5:17\n  \n\n\n  \n    The 50-round loop\n  \n  5:17\n\n\n\n\n  \n  \n    \n       \n    \n    \n  \n\n\n\n\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    Better Stack\n    \n      268 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО каналеLinkedInInstagramTikTok\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата19 окт. 2026 г.Просмотры33 193Отметки \"Нравится\"407\n\n\n\n\n              \n\n\n            Свернуть",
+      "date": "2026",
+      "citationKey": "betterstackAnthropicBarelyReads2026",
+      "url": "https://www.youtube.com/watch?v=d8QpDbBKbAU",
+      "accessDate": "2026-11-25T16:37:56Z",
+      "libraryCatalog": "YouTube",
+      "creators": [
+        {
+          "name": "Better Stack",
+          "creatorType": "creator"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "💎"
+        },
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-25T16:37:56Z",
+      "dateModified": "2026-11-26T08:13:55Z",
+      "uri": "http://zotero.org/users/16981227/items/BR4HQBBS",
+      "itemID": 4004,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "BR4HQBBS",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/BR4HQBBS"
+    },
+    {
+      "key": "5PCPHPLX",
+      "version": 9397,
+      "itemType": "journalArticle",
+      "title": "Principles of Building AI Agents",
+      "citationKey": "bhagwatPrinciplesBuildingAI",
+      "language": "en",
+      "libraryCatalog": "Zotero",
+      "creators": [
+        {
+          "firstName": "Sam",
+          "lastName": "Bhagwat",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "💎"
+        },
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-25T20:40:15Z",
+      "dateModified": "2026-11-26T08:13:55Z",
+      "uri": "http://zotero.org/users/16981227/items/5PCPHPLX",
+      "itemID": 4006,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "PDF",
+          "url": "https://hs-47815345.f.hubspotemail-na2.net/hubfs/47815345/Principles-of-Building-AI-Agents-Print-Combined-3rd-Edition.pdf?utm_medium=email&_hsmi=351492573&utm_content=351492573&utm_source=hs_automation",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-11-25T20:40:12Z",
+          "dateModified": "2026-11-25T20:40:15Z",
+          "uri": "http://zotero.org/users/16981227/items/FNTW6Q3V",
+          "path": "/home/exuberance/Zotero/storage/FNTW6Q3V/Bhagwat - Principles of Building AI Agents.pdf",
+          "select": "zotero://select/library/items/FNTW6Q3V"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "5PCPHPLX",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/5PCPHPLX"
+    },
+    {
       "key": "F6CD5IB4",
       "version": 5825,
       "itemType": "book",
@@ -2120,7 +2213,7 @@
     },
     {
       "key": "9PKLT3Y4",
-      "version": 9347,
+      "version": 9348,
       "itemType": "journalArticle",
       "title": "{Cognitive Complexity} a new way of measuring understandability",
       "abstractNote": "Cyclomatic Complexity was initially formulated as a measurement of the “testability and maintainability” of the control flow of a module. While it excels at measuring the former, its underlying mathematical model is unsatisfactory at producing a value that measures the latter. This white paper describes a new metric that breaks from the use of mathematical models to evaluate code in order to remedy Cyclomatic Complexity’s shortcomings and produce a measurement that more accurately reflects the relative difficulty of understanding, and therefore of maintaining methods, classes, and applications.",
@@ -3353,7 +3446,7 @@
     },
     {
       "key": "XUVMQ4D6",
-      "version": 0,
+      "version": 9353,
       "itemType": "webpage",
       "title": "etechlead/token-map: TokenMap is a desktop app for treemap-based codebase analysis by tokens, size, complexity, hotspots, and refactor priority",
       "citationKey": "EtechleadTokenmapTokenMap",
@@ -5848,6 +5941,42 @@
       "select": "zotero://select/library/items/Q2PBNMSP"
     },
     {
+      "key": "49P3LKSW",
+      "version": 0,
+      "itemType": "videoRecording",
+      "title": "Делегирование для тимлида / Фёдор Борщёв (Федя и Самат)",
+      "abstractNote": "2,3 тыс. просмотров  3 г. назад\n\n\n  \n  2 390 просмотров • 23 мая 2023 г.\n\n\n\n\n          \n          \n          \n          \n          \n          Приглашаем на самую крупную мультиформатную конференцию для тимлидов и руководителей не только из IT — TeamLead Conf 2025, которая пройдет 10 и 11 ноября 2025 в Москве.\n …ещё\nещё\n\n              \n\n\n\nЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    Management Channel\n    \n      28,8 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО каналеTeamLead Conf FacebookTeamLead Conf Twitter\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата23 мая 2023 г.Просмотры2 390Отметки \"Нравится\"82\n\n\n\n\n              \n\n\n            Свернуть",
+      "date": "2023",
+      "citationKey": "managementchannelDelegirovanieDlyaTimlida2023",
+      "url": "https://www.youtube.com/watch?v=EqN33zz1-hc",
+      "accessDate": "2026-11-27T08:15:29Z",
+      "libraryCatalog": "YouTube",
+      "runningTime": "35:37",
+      "creators": [
+        {
+          "name": "Management Channel",
+          "creatorType": "creator"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-27T08:15:29Z",
+      "dateModified": "2026-11-27T08:15:30Z",
+      "uri": "http://zotero.org/users/16981227/items/49P3LKSW",
+      "itemID": 4012,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "49P3LKSW",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/49P3LKSW"
+    },
+    {
       "key": "JKU2PXDM",
       "version": 5905,
       "itemType": "webpage",
@@ -7687,6 +7816,41 @@
       "select": "zotero://select/library/items/59GGUFHL"
     },
     {
+      "key": "C6RLG7H6",
+      "version": 0,
+      "itemType": "videoRecording",
+      "title": "Заменил менеджеров на ИИ в переписке. Сеть суши-баров, 8 точек",
+      "abstractNote": "1,2 тыс. просмотров  2 дн. назад\n\n\n  \n  1 299 просмотров • 25 нояб. 2026 г.\n\n\n\n\n          \n          \n          \n          \n          \n          Схема системы по слову СУШИ → https://t.me/septemberburned\n\n Как ИИ принимает заказы в сети суши-баров из 8 точек без менеджера: от скриншота рекламы в директе до кассы нуж …ещё\nещё\n\n              \n\n\n\nКак это было сделаноАвтодубляжЗвуковые дорожки на некоторых языках были созданы автоматически. ПодробнееЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  \n  \n  \n    \n      Эпизоды\n      \n    \n  \n  \n  \n  \n  Показать все\n\n\n  \n  \n\n\n  \n    \n       \n    \n    \n  \n  \n    \n  \n    \n  \n  \n    Вступление\n    Вступление\n    0:00\n  \n\n\n  \n    Вступление\n  \n  0:00\n\n\n\n\n  \n    \n  \n  \n    Заказ по скриншоту\n    Заказ по скриншоту\n    0:52\n  \n\n\n  \n    Заказ по скриншоту\n  \n  0:52\n\n\n\n\n  \n    \n  \n  \n    ИИ знает меню\n    ИИ знает меню\n    3:53\n  \n\n\n  \n    ИИ знает меню\n  \n  3:53\n\n\n\n\n  \n    \n  \n  \n    Когда зовут человека\n    Когда зовут человека\n    4:56\n  \n\n\n  \n    Когда зовут человека\n  \n  4:56\n\n\n\n\n  \n    \n  \n  \n    Сломалась кухня\n    Сломалась кухня\n    6:10\n  \n\n\n  \n    Сломалась кухня\n  \n  6:10\n\n\n\n\n  \n    \n  \n  \n    Менеджеры и деньги\n    Менеджеры и деньги\n    6:53\n  \n\n\n  \n    Менеджеры и деньги\n  \n  6:53\n\n\n\n\n  \n    \n  \n  \n    Система целиком\n    Система целиком\n    9:23\n  \n\n\n  \n    Система целиком\n  \n  9:23\n\n\n\n\n  \n  \n    \n       \n    \n    \n  \n\n\n\n\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    s6ptember\n    \n      6,8 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО канале\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата25 нояб. 2026 г.Просмотры1 299Отметки \"Нравится\"50\n\n\n\n\n              \n\n\n            Свернуть",
+      "date": "2026",
+      "citationKey": "s6ptemberZamenilMenedzherovNa2026",
+      "url": "https://www.youtube.com/watch?v=EATlnbNiaqo",
+      "accessDate": "2026-11-28T10:15:54Z",
+      "libraryCatalog": "YouTube",
+      "creators": [
+        {
+          "name": "s6ptember",
+          "creatorType": "creator"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-28T10:15:54Z",
+      "dateModified": "2026-11-28T10:15:54Z",
+      "uri": "http://zotero.org/users/16981227/items/C6RLG7H6",
+      "itemID": 4013,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "C6RLG7H6",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/C6RLG7H6"
+    },
+    {
       "key": "UY9DGK7X",
       "version": 5858,
       "itemType": "webpage",
@@ -9509,6 +9673,56 @@
       "select": "zotero://select/library/items/LD6RPNWG"
     },
     {
+      "key": "SLSLEFS4",
+      "version": 9358,
+      "itemType": "webpage",
+      "title": "Embeddings and Vector Databases",
+      "abstractNote": "Convert text to vectors with Ollama embeddings. Store them in PostgreSQL (pgvector) with HNSW indexes for persistent, scalable similarity search.",
+      "date": "2026-02-04",
+      "citationKey": "valkovEmbeddingsVectorDatabases2026",
+      "url": "https://mlexpert.io/academy/v1/context-engineering/embeddings-and-vector-databases",
+      "accessDate": "2026-11-25T10:26:01Z",
+      "language": "en",
+      "websiteTitle": "MLExpert",
+      "creators": [
+        {
+          "firstName": "Venelin",
+          "lastName": "Valkov",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-25T10:26:01Z",
+      "dateModified": "2026-11-25T10:26:02Z",
+      "uri": "http://zotero.org/users/16981227/items/SLSLEFS4",
+      "itemID": 4002,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Snapshot",
+          "url": "https://mlexpert.io/academy/v1/context-engineering/embeddings-and-vector-databases",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-11-25T10:26:07Z",
+          "dateModified": "2026-11-25T10:26:07Z",
+          "uri": "http://zotero.org/users/16981227/items/AD4KR4SC",
+          "path": "/home/exuberance/Zotero/storage/AD4KR4SC/embeddings-and-vector-databases.html",
+          "select": "zotero://select/library/items/AD4KR4SC"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "SLSLEFS4",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/SLSLEFS4"
+    },
+    {
       "key": "3H7AQG5W",
       "version": 5894,
       "itemType": "document",
@@ -9579,11 +9793,11 @@
       ],
       "tags": [
         {
-          "tag": "💎"
-        },
-        {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
@@ -9873,6 +10087,49 @@
       "itemKey": "S288LPQ6",
       "libraryID": 1,
       "select": "zotero://select/library/items/S288LPQ6"
+    },
+    {
+      "key": "5NKLQKTD",
+      "version": 9398,
+      "itemType": "webpage",
+      "title": "When to use what model · Introduction to evals · Claude Academy",
+      "abstractNote": "When to use what model — Introduction to evals on Claude Academy",
+      "citationKey": "WhenUseWhat",
+      "url": "https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model",
+      "accessDate": "2026-11-26T08:14:00Z",
+      "language": "en",
+      "websiteTitle": "Claude Academy",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-26T08:14:00Z",
+      "dateModified": "2026-11-26T08:14:00Z",
+      "uri": "http://zotero.org/users/16981227/items/5NKLQKTD",
+      "itemID": 4010,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Snapshot",
+          "url": "https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-11-26T08:14:06Z",
+          "dateModified": "2026-11-26T08:14:06Z",
+          "uri": "http://zotero.org/users/16981227/items/J3CAPYHB",
+          "path": "/home/exuberance/Zotero/storage/J3CAPYHB/when-to-use-what-model.html",
+          "select": "zotero://select/library/items/J3CAPYHB"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "5NKLQKTD",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/5NKLQKTD"
     },
     {
       "key": "REQ4BPQP",
@@ -10411,7 +10668,7 @@
     },
     {
       "key": "NWXGC9GH",
-      "version": 9333,
+      "version": 9334,
       "itemType": "videoRecording",
       "title": "AI dev конференция",
       "citationKey": "zotero-item-3992",

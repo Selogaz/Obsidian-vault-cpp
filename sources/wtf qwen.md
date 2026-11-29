@@ -23,7 +23,7 @@ url:
 icon: 🌐
 color: "#7575c0"
 created: 2026-02-26T16:24:41+03:00
-updated: 2026-04-02T14:43:25+03:00
+updated: 2026-11-26T01:02:19+04:00
 citekey: qwen
 ---
 

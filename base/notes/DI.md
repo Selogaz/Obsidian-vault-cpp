@@ -3,12 +3,13 @@ tags:
   - note/specific/code
   - category/java
 aliases:
-  - DI, Dependency Injection
+  - Dependency Injection
+  - DI
 deck: obsidian::work
 icon: </>
 color: "#ab4642"
 created: 2025-06-03 10:46:15+03:00
-updated: 2025-10-02T18:25:01+03:00
+updated: 2026-11-26T00:36:04+04:00
 sr-due: 2026-11-09
 sr-interval: 403
 sr-ease: 290

@@ -27,7 +27,7 @@ __export(main_exports, {
   default: () => LinkerPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian14 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 var import_view4 = require("@codemirror/view");
 
 // src/lang/helpers.ts
@@ -86,6 +86,23 @@ var zhCN = {
   "When enabled, terms that are already manually linked in the note will not be auto-linked.": "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u4E2D\u5DF2\u5B58\u5728\u7684\u624B\u52A8\u94FE\u63A5\u4E0D\u4F1A\u88AB\u81EA\u52A8\u94FE\u63A5\u3002",
   "Include headers": "\u5305\u542B\u6807\u9898",
   "When enabled, Markdown headings (lines starting with #) will also be included for virtual linking.": "\u542F\u7528\u540E\uFF0CMarkdown \u6807\u9898\uFF08\u4EE5 # \u5F00\u5934\u7684\u884C\uFF09\u4E5F\u4F1A\u88AB\u5305\u542B\u5728\u865A\u62DF\u94FE\u63A5\u4E2D\u3002",
+  "Allow links to headers in the current note": "\u5141\u8BB8\u94FE\u63A5\u5230\u5F53\u524D\u7B14\u8BB0\u7684\u6807\u9898",
+  'If toggled, links to the note itself are excluded from the linker: its own name and aliases. Headings are a separate option, "Allow links to headers in the current note" in the Headers group.': "\u542F\u7528\u540E\uFF0C\u6307\u5411\u5F53\u524D\u7B14\u8BB0\u81EA\u8EAB\u7684\u94FE\u63A5\u4F1A\u88AB\u6392\u9664\uFF1A\u53EA\u5305\u62EC\u5B83\u7684\u7B14\u8BB0\u540D\u4E0E\u522B\u540D\u3002\u6807\u9898\u662F\u53E6\u4E00\u4E2A\u5F00\u5173\u7684\u4E8B\uFF0C\u89C1\u300C\u6807\u9898\u300D\u7EC4\u91CC\u7684\u300C\u5141\u8BB8\u94FE\u63A5\u5230\u5F53\u524D\u7B14\u8BB0\u7684\u6807\u9898\u300D\u3002",
+  'Recommended when typing non-latin scripts such as Chinese, Japanese or Korean with an IME: it keeps virtual linking from interfering with IME composition at the beginning of lines. Languages written without spaces (Chinese, Japanese, Korean) have no word boundaries, so the "match any part of a word" / beginning / end options do not apply to them - this option is the one that matters there and should stay on.': "\u4F7F\u7528\u4E2D\u6587\u3001\u65E5\u6587\u3001\u97E9\u6587\u7B49\u975E\u62C9\u4E01\u6587\u5B57\u8F93\u5165\u6CD5\u65F6\u5EFA\u8BAE\u5F00\u542F\uFF1A\u907F\u514D\u865A\u62DF\u94FE\u63A5\u5E72\u6270\u884C\u9996\u7684\u8F93\u5165\u6CD5\u7EC4\u5408\u3002\u4E2D\u65E5\u97E9\u8FD9\u7C7B\u4E0D\u4EE5\u7A7A\u683C\u5206\u8BCD\u7684\u6587\u5B57\u6CA1\u6709\u300C\u8BCD\u8FB9\u754C\u300D\uFF0C\u56E0\u6B64\u300C\u5339\u914D\u5355\u8BCD\u7684\u4EFB\u610F\u90E8\u5206\uFF0F\u5F00\u5934\uFF0F\u7ED3\u5C3E\u300D\u8FD9\u4E9B\u9009\u9879\u5BF9\u5B83\u4EEC\u4E0D\u9002\u7528\u2014\u2014\u771F\u6B63\u9700\u8981\u7684\u662F\u8FD9\u4E2A\u5F00\u5173\uFF0C\u5E94\u4FDD\u6301\u5F00\u542F\u3002",
+  '"Exclude self-links to the current note" now only governs the note name and its aliases: links to its headings are controlled by "Allow links to headers in the current note" alone, so the two options no longer override each other. Enabling "Allow virtual links in headers" no longer switches the other option on behind your back.': "\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u73B0\u5728\u53EA\u4F5C\u7528\u4E8E\u7B14\u8BB0\u540D\u4E0E\u522B\u540D\uFF1A\u6307\u5411\u672C\u7BC7\u6807\u9898\u7684\u94FE\u63A5\u7531\u300C\u5141\u8BB8\u94FE\u63A5\u5230\u5F53\u524D\u7B14\u8BB0\u7684\u6807\u9898\u300D\u5355\u72EC\u63A7\u5236\uFF0C\u4E24\u4E2A\u5F00\u5173\u4E0D\u518D\u4E92\u76F8\u8986\u76D6\uFF1B\u5F00\u542F\u300C\u5141\u8BB8\u5728\u6807\u9898\u4E2D\u663E\u793A\u865A\u62DF\u94FE\u63A5\u300D\u4E5F\u4E0D\u4F1A\u518D\u5077\u5077\u6253\u5F00\u53E6\u4E00\u4E2A\u5F00\u5173\u3002",
+  '"Only link once" now counts a note plus its heading as one target, so a glossary written as headings inside a single note keeps one link per entry instead of one per note.': "\u300C\u53EA\u94FE\u4E00\u6B21\u300D\u73B0\u5728\u6309\u300C\u7B14\u8BB0 + \u6807\u9898\u300D\u8BA1\u76EE\u6807\uFF1A\u628A\u8BCD\u6C47\u8868\u5199\u6210\u6807\u9898\u3001\u653E\u5728\u540C\u4E00\u7BC7\u7B14\u8BB0\u91CC\u65F6\uFF0C\u6BCF\u4E2A\u8BCD\u6761\u5404\u94FE\u4E00\u6B21\uFF0C\u4E0D\u518D\u6574\u7BC7\u53EA\u94FE\u4E00\u4E2A\u3002",
+  'Fixed: with "Only link once" on, the reading view dropped every link (its bookkeeping survived a re-render and marked the whole note as already linked).': "\u4FEE\u590D\uFF1A\u5F00\u542F\u300C\u53EA\u94FE\u4E00\u6B21\u300D\u65F6\u9605\u8BFB\u89C6\u56FE\u4F1A\u628A\u6574\u7BC7\u7B14\u8BB0\u7684\u94FE\u63A5\u5168\u90E8\u6E05\u7A7A\uFF08\u8BB0\u8D26\u8DE8\u6E32\u67D3\u6B8B\u7559\uFF0C\u91CD\u6E32\u67D3\u540E\u628A\u6574\u7BC7\u5224\u6210\u5DF2\u94FE\u63A5\uFF09\u3002",
+  'The "Fix ime typing issues" description now explains why the word-boundary options do not apply to Chinese/Japanese/Korean and why this option has to stay on for them.': "\u300C\u4FEE\u590D\u8F93\u5165\u6CD5\u95EE\u9898\u300D\u7684\u8BF4\u660E\u8865\u5145\u4E86\uFF1A\u4E2D\u65E5\u97E9\u4E0D\u4EE5\u7A7A\u683C\u5206\u8BCD\u3001\u6CA1\u6709\u8BCD\u8FB9\u754C\uFF0C\u6240\u4EE5\u90A3\u51E0\u4E2A\u300C\u5339\u914D\u5355\u8BCD\u2026\u300D\u9009\u9879\u4E0D\u9002\u7528\uFF0C\u800C\u8FD9\u51E0\u4E2A\u8BED\u8A00\u771F\u6B63\u9700\u8981\u7684\u662F\u8FD9\u4E2A\u5F00\u5173\uFF0C\u5E94\u4FDD\u6301\u5F00\u542F\u3002",
+  '"Only link once" is now decided from the whole note instead of the current screen: an occurrence is kept only when no earlier occurrence of the same keyword exists in the document, so scrolling no longer makes links appear and disappear, and two occurrences a few screens apart are not both linked.': "\u300C\u53EA\u94FE\u4E00\u6B21\u300D\u6539\u4E3A\u6309\u6574\u7BC7\u7B14\u8BB0\u5224\u65AD\uFF1A\u53EA\u6709\u8BE5\u5173\u952E\u8BCD\u5728\u5168\u6587\u4E2D\u7684\u7B2C\u4E00\u6B21\u51FA\u73B0\u4F1A\u53D8\u6210\u94FE\u63A5\uFF0C\u6EDA\u52A8\u4E0D\u518D\u8BA9\u94FE\u63A5\u65F6\u6709\u65F6\u65E0\uFF0C\u9694\u51E0\u5C4F\u7684\u4E24\u5904\u4E5F\u4E0D\u4F1A\u90FD\u88AB\u94FE\u3002",
+  "Callouts in Live Preview follow the same rule now: a duplicate inside a callout is no longer linked just because the callout keeps its own small ledger, and the body keeps counting after the callout.": "\u5B9E\u65F6\u9884\u89C8\u91CC\u7684 callout \u4E5F\u9075\u5B88\u540C\u4E00\u89C4\u5219\uFF1Acallout \u5185\u91CD\u590D\u7684\u8BCD\u4E0D\u518D\u5168\u90E8\u94FE\u63A5\uFF0Ccallout \u4E4B\u540E\u7684\u6B63\u6587\u4E5F\u4E0D\u4F1A\u91CD\u65B0\u5F00\u59CB\u8BA1\u6570\u3002",
+  'A heading line is no longer counted as the "first occurrence": its own link is never rendered, so counting it used to swallow the first real body link.': "\u6807\u9898\u884C\u4E0D\u518D\u7B97\u4F5C\u300C\u7B2C\u4E00\u6B21\u51FA\u73B0\u300D\uFF1A\u6807\u9898\u884C\u672C\u8EAB\u4E0D\u4F1A\u6E32\u67D3\u6210\u94FE\u63A5\uFF0C\u8FC7\u53BB\u628A\u5B83\u7B97\u8FDB\u53BB\u4F1A\u541E\u6389\u6B63\u6587\u91CC\u771F\u6B63\u7684\u7B2C\u4E00\u6B21\u51FA\u73B0\u3002",
+  "Faster: the duplicate check no longer rebuilds a ledger per block; it reads the note once and reuses that until the text changes.": "\u66F4\u5FEB\uFF1A\u91CD\u590D\u5224\u5B9A\u4E0D\u518D\u6309\u5757\u91CD\u5EFA\u8D26\u672C\uFF0C\u800C\u662F\u8BFB\u4E00\u6B21\u5168\u6587\u5E76\u7F13\u5B58\uFF0C\u6587\u672C\u4E0D\u53D8\u5C31\u4E0D\u91CD\u7B97\u3002",
+  'When enabled, body text can link to the headings of the note it is written in, independently of "Exclude self-links to the current note". A heading line still never links to its own note. Requires "Include headers".': "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF0C\u4E0E\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u4E92\u4E0D\u5F71\u54CD\u3002\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002\u6B64\u9879\u9700\u8981\u5F00\u542F\u300C\u5305\u542B\u6807\u9898\u300D\u3002",
+  "When enabled, body text can link to the headings of the note it is written in. A heading line still never links to its own note.": "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF1B\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002",
+  'When enabled, body text can link to the headings of the note it is written in. A heading line still never links to its own note. Requires "Include headers", and has no effect while "Exclude self-links to the current note" is on.': "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF1B\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002\u6B64\u9879\u9700\u8981\u5F00\u542F\u300C\u5305\u542B\u6807\u9898\u300D\uFF0C\u5E76\u4E14\u5728\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u5F00\u542F\u65F6\u4E0D\u751F\u6548\u3002",
+  'New toggle "Allow links to headers in the current note": body text can now link to a heading of the note it is written in, while a heading line still never links to itself. It needs "Include headers" on and has no effect while "Exclude self-links to the current note" is on.': "\u65B0\u5F00\u5173\u300C\u5141\u8BB8\u94FE\u63A5\u5230\u5F53\u524D\u7B14\u8BB0\u7684\u6807\u9898\u300D\uFF1A\u6B63\u6587\u91CC\u7684\u8BCD\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u7684\u6807\u9898\uFF0C\u800C\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u3002\u9700\u8981\u5F00\u542F\u300C\u5305\u542B\u6807\u9898\u300D\uFF0C\u5E76\u4E14\u5728\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u5F00\u542F\u65F6\u4E0D\u751F\u6548\u3002",
+  "Links no longer vanish for about 150 ms when the viewport jumps (dragging the scrollbar, following a link, switching notes): the rebuild now happens in the same update instead of after a 150 ms debounce.": "\u89C6\u53E3\u5927\u8DF3\uFF08\u62D6\u52A8\u6EDA\u52A8\u6761\u3001\u70B9\u51FB\u94FE\u63A5\u8DF3\u8F6C\u3001\u5207\u6362\u7B14\u8BB0\uFF09\u65F6\u94FE\u63A5\u4E0D\u518D\u6D88\u5931\u7EA6 150 \u6BEB\u79D2\uFF1A\u91CD\u5EFA\u6539\u4E3A\u4E0E\u89C6\u53E3\u66F4\u65B0\u5728\u540C\u4E00\u6B21\u66F4\u65B0\u5185\u5B8C\u6210\uFF0C\u4E0D\u518D\u7B49\u5F85 150 \u6BEB\u79D2\u9632\u6296\u3002",
+  "Changing a matching setting now refreshes the open note immediately - the rebuilt links used to wait for the next keystroke.": "\u6539\u52A8\u5339\u914D\u8BBE\u7F6E\u540E\u4F1A\u7ACB\u5373\u5237\u65B0\u5DF2\u6253\u5F00\u7684\u7B14\u8BB0\uFF1B\u6B64\u524D\u91CD\u5EFA\u7684\u94FE\u63A5\u8981\u7B49\u5230\u4E0B\u4E00\u6B21\u6572\u952E\u76D8\u624D\u51FA\u73B0\u3002",
   "Enable header symbol keywords": "\u542F\u7528\u6807\u9898\u7B26\u53F7\u5173\u952E\u8BCD",
   "When enabled, text between start and end symbols in headers will be used as virtual link keywords. Tip: use EasyTyping to select text and add symbols.": "\u542F\u7528\u540E\uFF0C\u6807\u9898\u4E2D\u8D77\u6B62\u7B26\u53F7\u4E4B\u95F4\u7684\u6587\u672C\u5C06\u88AB\u7528\u4F5C\u865A\u62DF\u94FE\u63A5\u5173\u952E\u8BCD\u3002\u63A8\u8350\u4F7F\u7528 EasyTyping \u7B49\u5DE5\u5177\u9009\u4E2D\u6587\u5B57\u5E76\u6DFB\u52A0\u5BF9\u5E94\u7B26\u53F7\u3002",
   "Start symbol": "\u8D77\u59CB\u7B26\u53F7",
@@ -170,6 +187,7 @@ var zhCN = {
   "Centres the target heading after a jump, and inside hover previews. Jump: Obsidian already centres the heading when it navigates - clicking a real link shows this - so this only puts it back when content that finishes rendering later (a PDF embed, a page of display math) pushes it away. Preview: a popover opens at the position of the LINK, so the heading is often nowhere near the middle and is centred outright. Off by default: a real link jump is already correct, and most notes render without drifting.": "\u8BA9\u76EE\u6807\u6807\u9898\u5728\u8DF3\u8F6C\u4E4B\u540E\u3001\u4EE5\u53CA\u60AC\u6D6E\u9884\u89C8\u4E2D\u4FDD\u6301\u5728\u4E2D\u95F4\u3002\u8DF3\u8F6C\uFF1AObsidian \u8DF3\u8F6C\u65F6\u672C\u6765\u5C31\u4F1A\u628A\u6807\u9898\u5C45\u4E2D\uFF08\u70B9\u51FB\u771F\u5B9E\u94FE\u63A5\u5373\u53EF\u9A8C\u8BC1\uFF09\uFF0C\u6240\u4EE5\u8FD9\u91CC\u53EA\u5728\u5185\u5BB9\u5EF6\u8FDF\u6E32\u67D3\u5B8C\u6210\uFF08PDF \u5D4C\u5165\u3001\u6574\u9875\u516C\u5F0F\uFF09\u628A\u6807\u9898\u63A8\u8D70\u65F6\uFF0C\u624D\u628A\u5B83\u653E\u56DE\u539F\u6765\u7684\u4F4D\u7F6E\u3002\u9884\u89C8\uFF1A\u5F39\u7A97\u662F\u6309\u300C\u94FE\u63A5\u300D\u6240\u5728\u4F4D\u7F6E\u6253\u5F00\u7684\uFF0C\u6807\u9898\u5E38\u5E38\u5E76\u4E0D\u5728\u4E2D\u95F4\uFF0C\u56E0\u6B64\u8FD9\u91CC\u76F4\u63A5\u628A\u5B83\u5C45\u4E2D\u3002\u9ED8\u8BA4\u5173\u95ED\uFF1A\u771F\u5B9E\u94FE\u63A5\u7684\u8DF3\u8F6C\u672C\u6765\u5C31\u6B63\u786E\uFF0C\u591A\u6570\u7B14\u8BB0\u6E32\u67D3\u65F6\u4E5F\u4E0D\u4F1A\u6F02\u79FB\u3002",
   "Exclude self-links to the current note": "\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5",
   'If toggled, links to the note itself are excluded from the linker. Enabling "Allow virtual links in headers" also turns this on automatically.': "\u542F\u7528\u540E\uFF0C\u6307\u5411\u5F53\u524D\u7B14\u8BB0\u81EA\u8EAB\u7684\u94FE\u63A5\u5C06\u88AB\u6392\u9664\u3002\u5F00\u542F\u300C\u5141\u8BB8\u5728\u6807\u9898\u4E2D\u663E\u793A\u865A\u62DF\u94FE\u63A5\u300D\u65F6\u4F1A\u81EA\u52A8\u5F00\u542F\u6B64\u9879\u3002",
+  'If toggled, links to the note itself are excluded from the linker. Enabling "Allow virtual links in headers" also turns this on automatically. While it is on, "Allow links to headers in the current note" has no effect.': "\u542F\u7528\u540E\uFF0C\u6307\u5411\u5F53\u524D\u7B14\u8BB0\u81EA\u8EAB\u7684\u94FE\u63A5\u5C06\u88AB\u6392\u9664\u3002\u5F00\u542F\u300C\u5141\u8BB8\u5728\u6807\u9898\u4E2D\u663E\u793A\u865A\u62DF\u94FE\u63A5\u300D\u65F6\u4F1A\u81EA\u52A8\u5F00\u542F\u6B64\u9879\u3002\u6B64\u9879\u5F00\u542F\u671F\u95F4\uFF0C\u300C\u5141\u8BB8\u94FE\u63A5\u5230\u5F53\u524D\u7B14\u8BB0\u7684\u6807\u9898\u300D\u4E0D\u751F\u6548\u3002",
   "Excluded directories for generating virtual links": "\u4E0D\u751F\u6210\u94FE\u63A5\u7684\u76EE\u5F55",
   "Directories in which the plugin will not create virtual links (separated by new lines).": "\u8FD9\u4E9B\u76EE\u5F55\u4E2D\u4E0D\u4F1A\u751F\u6210\u865A\u62DF\u94FE\u63A5\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09\u3002",
   "Excluded keywords": "\u6392\u9664\u7684\u5173\u952E\u8BCD",
@@ -274,6 +292,12 @@ var zhCN = {
   "Fixed: strikethrough no longer turns into underline on a fresh install (alternative display style is off by default).": "\u4FEE\u590D\uFF1A\u5168\u65B0\u5B89\u88C5\u65F6\u5220\u9664\u7EBF\u4E0D\u518D\u53D8\u6210\u4E0B\u5212\u7EBF\uFF08\u66FF\u4EE3\u663E\u793A\u6837\u5F0F\u9ED8\u8BA4\u5173\u95ED\uFF09\u3002",
   "Changed: advanced settings are hidden by default, so new users see a cleaner settings tab.": "\u8C03\u6574\uFF1A\u9AD8\u7EA7\u8BBE\u7F6E\u9ED8\u8BA4\u9690\u85CF\uFF0C\u65B0\u7528\u6237\u770B\u5230\u7684\u8BBE\u7F6E\u9762\u677F\u66F4\u7B80\u6D01\u3002",
   "Changed: a few non-core options now default to off (header symbol keywords, current-line linking, line jumping).": "\u8C03\u6574\uFF1A\u90E8\u5206\u975E\u6838\u5FC3\u9009\u9879\u6539\u4E3A\u9ED8\u8BA4\u5173\u95ED\uFF08\u6807\u9898\u7B26\u53F7\u5173\u952E\u8BCD\u3001\u5F53\u524D\u884C\u4E0D\u663E\u793A\u94FE\u63A5\u3001\u884C\u8DF3\u8F6C\uFF09\u3002",
+  "Maintenance release with no visible change: the interface elements are now built with Obsidian's createDiv / createSpan helpers instead of createEl with a tag, which is the form the community review asks for.": "\u7EF4\u62A4\u7248\u672C\uFF0C\u754C\u9762\u65E0\u53D8\u5316\uFF1A\u754C\u9762\u5143\u7D20\u6539\u7528 Obsidian \u7684 createDiv / createSpan \u52A9\u624B\u521B\u5EFA\uFF0C\u4E0D\u518D\u7528\u5E26\u6807\u7B7E\u7684 createEl\uFF0C\u8FD9\u4E5F\u662F\u793E\u533A\u5BA1\u6838\u8981\u6C42\u7684\u5199\u6CD5\u3002",
+  "The virtual-link spans stay detached and belong to the active document by design - CodeMirror receives them already built, and a hover preview can live in a second window - so those call sites now explain themselves instead of being rewritten.": "\u865A\u62DF\u94FE\u63A5\u7684 span \u4ECD\u6309\u8BBE\u8BA1\u4FDD\u6301\u300C\u6E38\u79BB\u300D\u5E76\u5F52\u5C5E\u4E8E activeDocument\u2014\u2014CodeMirror \u6536\u5230\u7684\u662F\u5DF2\u7ECF\u5EFA\u597D\u7684\u5143\u7D20\uFF0C\u60AC\u6D6E\u9884\u89C8\u4E5F\u53EF\u80FD\u4F4D\u4E8E\u7B2C\u4E8C\u4E2A\u7A97\u53E3\u2014\u2014\u56E0\u6B64\u8FD9\u4E9B\u8C03\u7528\u70B9\u6539\u4E3A\u5C31\u5730\u8BF4\u660E\u539F\u56E0\uFF0C\u800C\u4E0D\u662F\u6539\u5199\u5B9E\u73B0\u3002",
+  "Element creation no longer calls createElement: the ten detached virtual-link elements pass a throwaway DocumentFragment as the receiver of createEl, so they stay detached and are still forged on the active document.": "\u5143\u7D20\u521B\u5EFA\u4E0D\u518D\u8C03\u7528 createElement\uFF1A10 \u5904\u6E38\u79BB\u7684\u865A\u62DF\u94FE\u63A5\u5143\u7D20\u6539\u4E3A\u628A\u4E00\u4E2A\u7528\u5B8C\u5373\u5F03\u7684 DocumentFragment \u4F5C\u4E3A createEl \u7684\u63A5\u6536\u8005\uFF0C\u5143\u7D20\u4F9D\u65E7\u4FDD\u6301\u6E38\u79BB\uFF0C\u5E76\u4E14\u4ECD\u5EFA\u5728 activeDocument \u4E0A\u3002",
+  "The eslint-disable comments from the previous release are gone, because the review rejects disabling that rule, and the visible behaviour is unchanged.": "\u4E0A\u4E00\u7248\u6DFB\u52A0\u7684 eslint-disable \u6CE8\u91CA\u5DF2\u79FB\u9664\uFF08\u5BA1\u6838\u4E0D\u5141\u8BB8\u7981\u7528\u8BE5\u89C4\u5219\uFF09\uFF0C\u53EF\u89C1\u884C\u4E3A\u6CA1\u6709\u53D8\u5316\u3002",
+  "Element creation no longer touches the document: the detached virtual-link elements take their throwaway DocumentFragment from Obsidian's createFragment helper, which clears the last prefer-create-el warning.": "\u5143\u7D20\u521B\u5EFA\u4E0D\u518D\u89E6\u78B0 document\uFF1A\u6E38\u79BB\u7684\u865A\u62DF\u94FE\u63A5\u5143\u7D20\u6539\u4E3A\u7528 Obsidian \u7684 createFragment \u52A9\u624B\u53D6\u5F97\u90A3\u4E2A\u7528\u5B8C\u5373\u5F03\u7684 DocumentFragment\uFF0C\u6700\u540E\u4E00\u6761 prefer-create-el \u8B66\u544A\u968F\u4E4B\u6D88\u9664\u3002",
+  "Nothing changes on screen - the elements stay detached, no createElement call remains and no lint rule is disabled.": "\u754C\u9762\u6CA1\u6709\u53D8\u5316\uFF1A\u5143\u7D20\u4F9D\u65E7\u6E38\u79BB\uFF0C\u6E90\u7801\u91CC\u4E0D\u518D\u6709 createElement \u8C03\u7528\uFF0C\u4E5F\u6CA1\u6709\u7981\u7528\u4EFB\u4F55 lint \u89C4\u5219\u3002",
   "Open a Markdown note first, then run this command.": "\u8BF7\u5148\u6253\u5F00\u4E00\u4E2A Markdown \u7B14\u8BB0\uFF0C\u518D\u8FD0\u884C\u6B64\u547D\u4EE4\u3002",
   "Add to excluded keywords": "\u52A0\u5165\u6392\u9664\u5173\u952E\u8BCD",
   "Convert to real link": "\u8F6C\u6362\u4E3A\u771F\u5B9E\u94FE\u63A5",
@@ -304,9 +328,22 @@ var zhCN = {
   "Done. {n} links converted ({errors} files failed, see the console).": "\u5B8C\u6210\u3002{n} \u4E2A\u94FE\u63A5\u5DF2\u56FA\u5316\uFF08{errors} \u4E2A\u6587\u4EF6\u51FA\u9519\uFF0C\u8BE6\u89C1\u63A7\u5236\u53F0\uFF09\u3002",
   "Done. Converted {n} virtual links across {files} notes.": "\u5DF2\u5B8C\u6210\u3002\u5728 {files} \u4E2A\u7B14\u8BB0\u4E2D\u56FA\u5316\u4E86 {n} \u4E2A\u865A\u62DF\u94FE\u63A5\u3002",
   "Added: {path} ({n} total)": "\u5DF2\u6DFB\u52A0\uFF1A{path}\uFF08\u5171 {n} \u4E2A\uFF09",
+  "Limit dictionary by folder": "\u6309\u6587\u4EF6\u5939\u9650\u5B9A\u8BCD\u5E93",
+  "Notes inside a folder range only link to notes of the same range, global notes, and the files they reference with a real link.": "\u540C\u4E00\u8303\u56F4\u5185\u7684\u7B14\u8BB0\u53EA\u94FE\u63A5\u540C\u8303\u56F4\u7684\u7B14\u8BB0\u3001\u5168\u5C40\u7B14\u8BB0\uFF0C\u4EE5\u53CA\u5B83\u7528\u771F\u5B9E\u94FE\u63A5\u5F15\u7528\u8FC7\u7684\u6587\u4EF6\u3002",
+  "Top-level folders have their own range by default": "\u4E00\u7EA7\u6587\u4EF6\u5939\u9ED8\u8BA4\u6709\u72EC\u7ACB\u8303\u56F4",
+  'When on, every top-level folder is its own range. When off, no top-level folder has one - list the folders you want under "Custom range folders" below.': "\u5F00\u542F\u65F6\uFF0C\u6240\u6709\u4E00\u7EA7\u6587\u4EF6\u5939\u5404\u81EA\u6210\u4E3A\u4E00\u4E2A\u8303\u56F4\uFF1B\u5173\u95ED\u65F6\uFF0C\u4E00\u7EA7\u6587\u4EF6\u5939\u90FD\u6CA1\u6709\u8303\u56F4\u2014\u2014\u8981\u9650\u5B9A\u54EA\u4E2A\u6587\u4EF6\u5939\uFF0C\u8BF7\u5199\u5728\u4E0B\u9762\u7684\u300C\u81EA\u5B9A\u4E49\u8303\u56F4\u6587\u4EF6\u5939\u300D\u91CC\u3002",
+  "Custom range folders": "\u81EA\u5B9A\u4E49\u8303\u56F4\u6587\u4EF6\u5939",
+  'Folder paths that get their own dictionary range (one per line). A deeper path cancels the range of ALL its parent folders: writing "Work/Project A" turns "Work" and every folder above it back into plain folders (unrelated top-level ranges stay).': "\u4F7F\u7528\u72EC\u7ACB\u8BCD\u5E93\u8303\u56F4\u7684\u6587\u4EF6\u5939\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09\u3002\u66F4\u6DF1\u7684\u8DEF\u5F84\u4F1A\u53D6\u6D88\u5B83\u6240\u6709\u7236\u7EA7\u6587\u4EF6\u5939\u7684\u8303\u56F4\uFF1A\u5199\u4E86\u300C\u5DE5\u4F5C/\u9879\u76EEA\u300D\uFF0C\u300C\u5DE5\u4F5C\u300D\u53CA\u5176\u6240\u6709\u4E0A\u7EA7\u90FD\u6062\u590D\u4E3A\u666E\u901A\u6587\u4EF6\u5939\uFF08\u4E0D\u76F8\u5173\u7684\u4E00\u7EA7\u8303\u56F4\u4E0D\u53D7\u5F71\u54CD\uFF09\u3002",
+  "Folder paths (separated by new line)": "\u6587\u4EF6\u5939\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09",
+  "Notes in a range may link to their real link targets": "\u8303\u56F4\u5185\u7684\u7B14\u8BB0\u53EF\u4EE5\u94FE\u63A5\u5230\u771F\u5B9E\u94FE\u63A5\u76EE\u6807",
+  "A note inside a range may also link to a file it references with a real [[link]], even when that file lives in another range. Direct targets only - nothing cascades.": "\u8303\u56F4\u5185\u7684\u7B14\u8BB0\u4E5F\u53EF\u4EE5\u94FE\u63A5\u5230\u5B83\u7528\u771F\u5B9E\u94FE\u63A5\uFF08[[...]]\uFF09\u5F15\u7528\u8FC7\u7684\u6587\u4EF6\uFF0C\u5373\u4F7F\u90A3\u4E2A\u6587\u4EF6\u5728\u53E6\u4E00\u4E2A\u8303\u56F4\u3002\u53EA\u653E\u884C\u76F4\u63A5\u5F15\u7528\u7684\u76EE\u6807\uFF0C\u4E0D\u4F1A\u7EA7\u8054\u6269\u6563\u3002",
   "Searching (Ctrl/Cmd+F) keeps virtual links interactive: click, hover preview and bold/italic/highlight formatting keep working, the current match is marked with the official accent box inside the link, and inline markers such as ** / == / ~~ stay hidden while a query is active.": "\u641C\u7D22\uFF08Ctrl/Cmd+F\uFF09\u65F6\u865A\u62DF\u94FE\u63A5\u4FDD\u6301\u53EF\u7528\uFF1A\u70B9\u51FB\u3001hover \u9884\u89C8\u3001\u52A0\u7C97/\u659C\u4F53/\u9AD8\u4EAE\u683C\u5F0F\u90FD\u6B63\u5E38\uFF0C\u5F53\u524D\u5339\u914D\u5728\u94FE\u63A5\u5185\u663E\u793A\u5B98\u65B9\u7684 accent \u65B9\u6846\uFF0C\u641C\u7D22\u671F\u95F4 ** / == / ~~ \u7B49\u884C\u5185\u6807\u8BB0\u4FDD\u6301\u9690\u85CF\u3002",
   "Matches inside a virtual link other than the current one get a faint outline hint, so the current match stays easy to spot.": "\u94FE\u63A5\u5185\u9664\u5F53\u524D\u5339\u914D\u5916\u7684\u5176\u4ED6\u547D\u4E2D\u4F7F\u7528\u6DE1\u8272\u8F6E\u5ED3\u63D0\u793A\uFF0C\u65B9\u4FBF\u4E00\u773C\u770B\u51FA\u5F53\u524D\u5339\u914D\u3002",
-  'Fixed: typing "|" at the start of a line (which turns the line into a table) no longer swallows the following keystrokes - the search tracking no longer rebuilds decorations on editor input.': "\u4FEE\u590D\uFF1A\u5728\u884C\u9996\u8F93\u5165\u300C|\u300D\u521B\u5EFA\u8868\u683C\u65F6\uFF0C\u540E\u7EED\u6309\u952E\u4E0D\u518D\u88AB\u541E\u6389\u2014\u2014\u641C\u7D22\u8DDF\u8E2A\u4E0D\u518D\u5BF9\u7F16\u8F91\u5668\u8F93\u5165\u89E6\u53D1\u91CD\u5EFA\u3002"
+  'Fixed: typing "|" at the start of a line (which turns the line into a table) no longer swallows the following keystrokes - the search tracking no longer rebuilds decorations on editor input.': "\u4FEE\u590D\uFF1A\u5728\u884C\u9996\u8F93\u5165\u300C|\u300D\u521B\u5EFA\u8868\u683C\u65F6\uFF0C\u540E\u7EED\u6309\u952E\u4E0D\u518D\u88AB\u541E\u6389\u2014\u2014\u641C\u7D22\u8DDF\u8E2A\u4E0D\u518D\u5BF9\u7F16\u8F91\u5668\u8F93\u5165\u89E6\u53D1\u91CD\u5EFA\u3002",
+  'Simplified the folder range settings: one switch for "top-level folders have their own range by default", and the folders to limit are listed in "Custom range folders". The long per-folder toggle list is gone.': "\u7B80\u5316\u4E86\u6587\u4EF6\u5939\u8303\u56F4\u8BBE\u7F6E\uFF1A\u53EA\u4FDD\u7559\u300C\u4E00\u7EA7\u6587\u4EF6\u5939\u9ED8\u8BA4\u6709\u72EC\u7ACB\u8303\u56F4\u300D\u5F00\u5173\uFF0C\u8981\u9650\u5B9A\u7684\u6587\u4EF6\u5939\u5199\u5728\u300C\u81EA\u5B9A\u4E49\u8303\u56F4\u6587\u4EF6\u5939\u300D\u91CC\u3002\u9010\u4E2A\u6587\u4EF6\u5939\u7684\u957F\u5217\u8868\u5DF2\u79FB\u9664\u3002",
+  'The "top-level folders have their own range by default" switch now defaults to off, so enabling the master switch no longer turns every top-level folder into a range at once. List the folders you want under "Custom range folders".': "\u300C\u4E00\u7EA7\u6587\u4EF6\u5939\u9ED8\u8BA4\u6709\u72EC\u7ACB\u8303\u56F4\u300D\u5F00\u5173\u7684\u9ED8\u8BA4\u503C\u6539\u4E3A\u5173\uFF1A\u6253\u5F00\u603B\u5F00\u5173\u540E\uFF0C\u4E0D\u4F1A\u81EA\u52A8\u628A\u6240\u6709\u4E00\u7EA7\u6587\u4EF6\u5939\u53D8\u6210\u8303\u56F4\uFF1B\u8981\u9650\u5B9A\u54EA\u4E2A\u6587\u4EF6\u5939\uFF0C\u8BF7\u5728\u300C\u81EA\u5B9A\u4E49\u8303\u56F4\u6587\u4EF6\u5939\u300D\u91CC\u5199\u3002",
+  "Faster edits and mode switches: the folder-range check no longer walks the vault tree on every rebuild, and the link targets of a note are cached until the note changes.": "\u7F16\u8F91\u4E0E\u6A21\u5F0F\u5207\u6362\u66F4\u5FEB\uFF1A\u6587\u4EF6\u5939\u8303\u56F4\u68C0\u67E5\u4E0D\u518D\u5728\u6BCF\u6B21\u91CD\u5EFA\u65F6\u904D\u5386\u6574\u4E2A\u5E93\uFF0C\u7B14\u8BB0\u7684\u771F\u5B9E\u94FE\u63A5\u76EE\u6807\u4E5F\u4F1A\u7F13\u5B58\u5230\u7B14\u8BB0\u4FEE\u6539\u4E3A\u6B62\u3002",
+  "If you noticed cursor or typing delays after updating Obsidian, reinstall Obsidian 1.15.0 once - that rules out problems coming from the Obsidian update itself.": "\u5982\u679C\u66F4\u65B0 Obsidian \u540E\u611F\u89C9\u5149\u6807\u6216\u8F93\u5165\u5EF6\u8FDF\uFF0C\u5EFA\u8BAE\u7528 Obsidian 1.15.0 \u91CD\u65B0\u5B89\u88C5\u4E00\u6B21\uFF0C\u4EE5\u6392\u9664 Obsidian \u66F4\u65B0\u672C\u8EAB\u5E26\u6765\u7684\u95EE\u9898\u3002"
 };
 function t(text) {
   if (lang && lang.toLowerCase().startsWith("zh")) {
@@ -316,7 +353,7 @@ function t(text) {
 }
 
 // linker/readModeLinker.ts
-var import_obsidian6 = require("obsidian");
+var import_obsidian7 = require("obsidian");
 
 // linker/linkerCache.ts
 var import_obsidian2 = require("obsidian");
@@ -1261,14 +1298,15 @@ var _PrefixTree = class {
       const matchNode = new MatchNode();
       matchNode.length = node.node.depth + node.formattingDelta;
       matchNode.start = index - matchNode.length;
+      const resolvedKeyword = (_a2 = node.node.canonicalKeyword) != null ? _a2 : valueString;
       if (specificFile) {
         matchNode.files = new Set(Array.from(node.node.files).filter((file) => file.path === specificFile.path));
       } else {
-        matchNode.files = new Set(Array.from(node.node.files).filter((file) => !excludedNote || file.path !== excludedNote.path));
+        const keepOwnForHeader = !!excludedNote && this.settings.allowSameNoteHeaderLinks && this.findHeadingMatchInFile(excludedNote, resolvedKeyword) !== null;
+        matchNode.files = new Set(Array.from(node.node.files).filter((file) => !excludedNote || file.path !== excludedNote.path || keepOwnForHeader));
       }
       matchNode.value = valueString;
       matchNode.requiresCaseMatch = node.node.requiresCaseMatch;
-      const resolvedKeyword = (_a2 = node.node.canonicalKeyword) != null ? _a2 : valueString;
       matchNode.canonicalKeyword = node.node.canonicalKeyword;
       matchNode.canonicalHeaderId = node.node.canonicalHeaderId;
       const fileNames = Array.from(matchNode.files).map((file) => file.basename);
@@ -1278,43 +1316,7 @@ var _PrefixTree = class {
       } else {
         let headingMatch = null;
         for (const file of matchNode.files) {
-          const metadata = this.app.metadataCache.getFileCache(file);
-          if (metadata == null ? void 0 : metadata.headings) {
-            if (this.settings.headerMatchSymbols && this.settings.headerMatchStartSymbol && this.settings.headerMatchEndSymbol && this.settings.headerMatchStartSymbol !== this.settings.headerMatchEndSymbol) {
-              for (const h of metadata.headings) {
-                const headingText = h.heading;
-                const startSymbol = this.settings.headerMatchStartSymbol;
-                const endSymbol = this.settings.headerMatchEndSymbol;
-                let searchStartIndex = 0;
-                while (searchStartIndex < headingText.length) {
-                  const startIndex = headingText.indexOf(startSymbol, searchStartIndex);
-                  if (startIndex === -1)
-                    break;
-                  const afterStartIndex = startIndex + startSymbol.length;
-                  const endIndex = headingText.indexOf(endSymbol, afterStartIndex);
-                  if (endIndex === -1)
-                    break;
-                  if (startIndex < endIndex) {
-                    const keyword = headingText.substring(startIndex + startSymbol.length, endIndex).trim();
-                    if (keyword.toLowerCase() === nodeValue.toLowerCase()) {
-                      headingMatch = h;
-                      break;
-                    }
-                    searchStartIndex = endIndex + endSymbol.length;
-                  } else {
-                    searchStartIndex = afterStartIndex;
-                  }
-                }
-                if (headingMatch)
-                  break;
-              }
-              if (!headingMatch && !this.settings.headerMatchOnlyBetweenSymbols) {
-                headingMatch = metadata.headings.find((h) => this.headingKeyword(h.heading).toLowerCase() === nodeValue.toLowerCase());
-              }
-            } else {
-              headingMatch = metadata.headings.find((h) => this.headingKeyword(h.heading).toLowerCase() === nodeValue.toLowerCase());
-            }
-          }
+          headingMatch = this.findHeadingMatchInFile(file, nodeValue);
           if (headingMatch)
             break;
         }
@@ -1331,11 +1333,13 @@ var _PrefixTree = class {
         continue;
       }
       if (matchNode.files.size > 0) {
+        if (!specificFile && excludedNote && matchNode.type !== 2 /* Header */) {
+          const ownPath = excludedNote.path;
+          matchNode.files = new Set(Array.from(matchNode.files).filter((file) => file.path !== ownPath));
+        }
         if (matchNode.type === 2 /* Header */) {
           const ownFile = renderedFile === void 0 ? this.app.workspace.getActiveFile() : renderedFile;
-          if (ownFile) {
-            matchNode.files = new Set(Array.from(matchNode.files).filter((f) => f.path !== ownFile.path));
-          }
+          matchNode.files = removeOwnHeaderTargets(matchNode.files, ownFile == null ? void 0 : ownFile.path, this.settings.allowSameNoteHeaderLinks);
         }
         if (matchNode.files.size > 0) {
           if (matchNode.type === 2 /* Header */ && !matchNode.headerId) {
@@ -1353,6 +1357,45 @@ var _PrefixTree = class {
     }
     matchNodes.sort((a, b) => b.length - a.length);
     return matchNodes;
+  }
+  findHeadingMatchInFile(file, nodeValue) {
+    var _a2, _b2;
+    const headings = (_a2 = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.headings;
+    if (!headings)
+      return null;
+    const {
+      headerMatchSymbols,
+      headerMatchStartSymbol,
+      headerMatchEndSymbol,
+      headerMatchOnlyBetweenSymbols
+    } = this.settings;
+    const lower = nodeValue.toLowerCase();
+    if (headerMatchSymbols && headerMatchStartSymbol && headerMatchEndSymbol && headerMatchStartSymbol !== headerMatchEndSymbol) {
+      for (const h of headings) {
+        const headingText = h.heading;
+        let searchStartIndex = 0;
+        while (searchStartIndex < headingText.length) {
+          const startIndex = headingText.indexOf(headerMatchStartSymbol, searchStartIndex);
+          if (startIndex === -1)
+            break;
+          const afterStartIndex = startIndex + headerMatchStartSymbol.length;
+          const endIndex = headingText.indexOf(headerMatchEndSymbol, afterStartIndex);
+          if (endIndex === -1)
+            break;
+          if (startIndex < endIndex) {
+            const keyword = headingText.substring(startIndex + headerMatchStartSymbol.length, endIndex).trim();
+            if (keyword.toLowerCase() === lower)
+              return h;
+            searchStartIndex = endIndex + headerMatchEndSymbol.length;
+          } else {
+            searchStartIndex = afterStartIndex;
+          }
+        }
+      }
+      if (headerMatchOnlyBetweenSymbols)
+        return null;
+    }
+    return (_b2 = headings.find((h) => this.headingKeyword(h.heading).toLowerCase() === lower)) != null ? _b2 : null;
   }
   isDerivedKeyword(name) {
     return this.derivedKeywords.has(name.toLowerCase());
@@ -1995,6 +2038,11 @@ function hasExcludedExtension(path, extensions) {
   const lower = path.toLowerCase();
   return extensions.some((ext) => lower.endsWith(normalizeExtensionSuffix(ext)));
 }
+function removeOwnHeaderTargets(files, ownPath, allowSameNoteHeaderLinks) {
+  if (allowSameNoteHeaderLinks || !ownPath)
+    return files;
+  return new Set(Array.from(files).filter((file) => file.path !== ownPath));
+}
 var LinkerCache = class {
   constructor(app, settings) {
     this.app = app;
@@ -2378,6 +2426,17 @@ function convertVirtualLinkToReal(linkElement, target, app, settings) {
 
 // linker/virtualLinkMatch.ts
 var import_obsidian4 = require("obsidian");
+
+// linker/targetKey.ts
+function targetKeyOf(path, headerId) {
+  return headerId ? `${path}#${headerId}` : path;
+}
+
+// linker/virtualLinkMatch.ts
+function createDetached(tag) {
+  const host = createFragment();
+  return host.createEl(tag);
+}
 function parseInternalLinkSyntax(app, text, currentFile) {
   var _a2, _b2;
   const tokens = [];
@@ -2490,6 +2549,9 @@ var VirtualMatch = class {
   getFileHeaderId(file) {
     return this.fileHeaderIds.get(file.path);
   }
+  targetKeys() {
+    return this.files.map((file) => targetKeyOf(file.path, this.getFileHeaderId(file)));
+  }
   get isAlias() {
     return this.type === 1 /* Alias */;
   }
@@ -2571,7 +2633,7 @@ var VirtualMatch = class {
   }
   getCompleteLinkElement(inTableCellEditor = false) {
     if (this.settings.maxReferencesToHideLink > 0 && this.files.length > this.settings.maxReferencesToHideLink) {
-      const emptySpan = activeDocument.createElement("span");
+      const emptySpan = createDetached("span");
       emptySpan.textContent = this.originText;
       const tip = t("Matched {count} notes, over the hide limit ({limit}) \u2014 no virtual link is shown");
       emptySpan.setAttribute("title", tip.replace("{count}", String(this.files.length)).replace("{limit}", String(this.settings.maxReferencesToHideLink)));
@@ -2630,7 +2692,7 @@ var VirtualMatch = class {
     return 2;
   }
   getLinkAnchorElement(linkText, href, file) {
-    const link = activeDocument.createElement("a");
+    const link = createDetached("a");
     let headerIdToUse;
     if (file) {
       headerIdToUse = this.getFileHeaderId(file);
@@ -2778,7 +2840,7 @@ var VirtualMatch = class {
     return classes;
   }
   getLinkRootSpan(inTableCellEditor = false) {
-    const span = activeDocument.createElement("span");
+    const span = createDetached("span");
     span.classList.add(...this.getRootSpanClasses());
     if (contextLockedLinks.has(this.getLockKey())) {
       span.classList.add("virtual-link-hover-lock");
@@ -2829,7 +2891,7 @@ var VirtualMatch = class {
     return span;
   }
   getMultipleReferencesSpan(files, overflowCount = 0) {
-    const spanReferences = activeDocument.createElement("span");
+    const spanReferences = createDetached("span");
     if (!this.settings.alwaysShowMultipleReferences) {
       spanReferences.classList.add("multiple-files-references");
     }
@@ -2839,7 +2901,7 @@ var VirtualMatch = class {
     }
     fileList.forEach((file, index) => {
       if (index === 0) {
-        const bracket = activeDocument.createElement("span");
+        const bracket = createDetached("span");
         bracket.textContent = "[";
         spanReferences.appendChild(bracket);
       }
@@ -2852,12 +2914,12 @@ var VirtualMatch = class {
       spanReferences.appendChild(link);
       if (index === fileList.length - 1) {
         if (overflowCount > 0) {
-          const overflow = activeDocument.createElement("span");
+          const overflow = createDetached("span");
           overflow.textContent = "|...";
           overflow.setAttribute("title", t("{count} more reference(s)").replace("{count}", String(overflowCount)));
           spanReferences.appendChild(overflow);
         }
-        const bracket = activeDocument.createElement("span");
+        const bracket = createDetached("span");
         bracket.textContent = "]";
         spanReferences.appendChild(bracket);
       }
@@ -2865,13 +2927,13 @@ var VirtualMatch = class {
     return spanReferences;
   }
   getMultipleReferencesIndicatorSpan() {
-    const spanIndicator = activeDocument.createElement("span");
+    const spanIndicator = createDetached("span");
     spanIndicator.textContent = " [...]";
     spanIndicator.classList.add("multiple-files-indicator");
     return spanIndicator;
   }
   getOverflowIndicatorSpan(hiddenCount) {
-    const spanIndicator = activeDocument.createElement("span");
+    const spanIndicator = createDetached("span");
     spanIndicator.textContent = " [...]";
     if (!this.settings.alwaysShowMultipleReferences) {
       spanIndicator.classList.add("multiple-files-references");
@@ -2883,7 +2945,7 @@ var VirtualMatch = class {
     var _a2;
     const suffix = this.isAlias ? this.settings.virtualLinkAliasSuffix : this.settings.virtualLinkSuffix;
     if (((_a2 = suffix == null ? void 0 : suffix.length) != null ? _a2 : 0) > 0) {
-      const icon = activeDocument.createElement("sup");
+      const icon = createDetached("sup");
       icon.textContent = suffix;
       icon.classList.add("linker-suffix-icon");
       return icon;
@@ -2953,7 +3015,7 @@ var VirtualMatch = class {
         matchesToDelete.set(otherAddition.id, true);
       }
       if (onlyLinkOnce) {
-        const paths = addition.files.map((f) => f.path);
+        const paths = addition.files.map((f) => targetKeyOf(f.path, addition.getFileHeaderId(f)));
         let covered = false;
         if (paths.length > 0) {
           const survivorSets = paths.map((p) => survivorIdsByFile.get(p));
@@ -3518,6 +3580,90 @@ function attachTableCellContextMenu(span, match) {
   }, true);
 }
 
+// linker/scope.ts
+var import_obsidian6 = require("obsidian");
+function topLevelFolders(app) {
+  return app.vault.getRoot().children.filter((child) => child instanceof import_obsidian6.TFolder).map((folder) => folder.path);
+}
+function effectiveTopLevel(allTopLevel, settings) {
+  return settings.scopeTopLevelAsScopes ? allTopLevel : [];
+}
+function resolveScopeConfig(app, settings) {
+  if (!settings.folderDictionaryIsolation) {
+    return { enabled: false, topLevel: [], custom: [] };
+  }
+  return {
+    enabled: true,
+    topLevel: effectiveTopLevel(topLevelFolders(app), settings),
+    custom: settings.scopeCustom
+  };
+}
+var EMPTY_TARGETS = /* @__PURE__ */ new Set();
+var realLinkTargetCache = /* @__PURE__ */ new Map();
+function realLinkTargets(app, file) {
+  var _a2, _b2, _c, _d;
+  const mtime = (_b2 = (_a2 = file.stat) == null ? void 0 : _a2.mtime) != null ? _b2 : 0;
+  const cached = realLinkTargetCache.get(file.path);
+  if (cached && cached.mtime === mtime)
+    return cached.targets;
+  const cache = app.metadataCache.getFileCache(file);
+  const refs = [...(_c = cache == null ? void 0 : cache.links) != null ? _c : [], ...(_d = cache == null ? void 0 : cache.embeds) != null ? _d : []];
+  if (refs.length === 0) {
+    realLinkTargetCache.set(file.path, { mtime, targets: EMPTY_TARGETS });
+    return EMPTY_TARGETS;
+  }
+  const targets = /* @__PURE__ */ new Set();
+  for (const ref of refs) {
+    const linkpath = ref.link.split("#")[0].trim();
+    if (!linkpath)
+      continue;
+    const dest = app.metadataCache.getFirstLinkpathDest(linkpath, file.path);
+    if (dest)
+      targets.add(dest.path);
+  }
+  realLinkTargetCache.set(file.path, { mtime, targets });
+  return targets;
+}
+function normalizeFolderPath(path) {
+  return path.replace(/\\/g, "/").split("/").filter((part) => part !== "" && part !== ".").join("/");
+}
+function effectiveScopes(config) {
+  if (!config.enabled)
+    return [];
+  const all = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of [...config.topLevel, ...config.custom]) {
+    const path = normalizeFolderPath(raw);
+    if (!path || seen.has(path))
+      continue;
+    seen.add(path);
+    all.push(path);
+  }
+  return all.filter((scope) => !all.some((other) => other !== scope && other.startsWith(scope + "/")));
+}
+function scopeOf(path, scopes) {
+  const normalized = normalizeFolderPath(path);
+  let best = "";
+  for (const scope of scopes) {
+    if (normalized === scope || normalized.startsWith(scope + "/")) {
+      if (scope.length > best.length)
+        best = scope;
+    }
+  }
+  return best;
+}
+function isVisibleInScope(sourcePath, candidatePath, scopes, realLinkTargets2) {
+  const sourceScope = scopeOf(sourcePath, scopes);
+  if (!sourceScope)
+    return true;
+  const candidateScope = scopeOf(candidatePath, scopes);
+  if (candidateScope === sourceScope)
+    return true;
+  if (!candidateScope)
+    return true;
+  return realLinkTargets2.has(normalizeFolderPath(candidatePath));
+}
+
 // node_modules/@flatten-js/interval-tree/dist/main.mjs
 var Interval = class Interval2 {
   constructor(low, high) {
@@ -4056,11 +4202,184 @@ var IntervalTree = class {
   }
 };
 
+// linker/excludedIntervals.ts
+function buildExcludedIntervals(text) {
+  const tree = new IntervalTree();
+  const n = text.length;
+  const add = (from, to) => {
+    if (to > from)
+      tree.insert([from, to - 1]);
+  };
+  if (text.startsWith("---")) {
+    const endDashes = text.indexOf("\n---", 3);
+    const endDots = text.indexOf("\n...", 3);
+    let end = -1;
+    if (endDashes !== -1 && (endDots === -1 || endDashes < endDots)) {
+      end = endDashes;
+    } else if (endDots !== -1) {
+      end = endDots;
+    }
+    if (end !== -1) {
+      const lineEnd = text.indexOf("\n", end + 1);
+      add(0, lineEnd === -1 ? n : lineEnd + 1);
+    }
+  }
+  for (let i = 0; i < n; ) {
+    const ch = text[i];
+    if (ch === "`" || ch === "~") {
+      let j = i;
+      while (j < n && text[j] === ch)
+        j++;
+      const fenceLen = j - i;
+      const lineStart = text.lastIndexOf("\n", i - 1) + 1;
+      const atLineStart = !/\S/.test(text.slice(lineStart, i));
+      if (fenceLen >= 3 && atLineStart) {
+        const close = findClosingFence(text, j, ch, fenceLen);
+        if (close !== -1) {
+          const lineEnd = text.indexOf("\n", close);
+          add(i, lineEnd === -1 ? n : lineEnd + 1);
+          i = lineEnd === -1 ? n : lineEnd + 1;
+          continue;
+        }
+        add(i, n);
+        break;
+      }
+    }
+    if (ch === "`") {
+      let j = i;
+      while (j < n && text[j] === "`")
+        j++;
+      const openLen = j - i;
+      let p = j;
+      let closed = false;
+      while (p < n && !closed) {
+        const idx = text.indexOf("`", p);
+        if (idx === -1)
+          break;
+        let q = idx;
+        while (q < n && text[q] === "`")
+          q++;
+        if (q - idx === openLen) {
+          add(i, q);
+          i = q;
+          closed = true;
+        } else {
+          p = q;
+        }
+      }
+      if (closed)
+        continue;
+    }
+    if (ch === "$") {
+      if (text[i + 1] === "$") {
+        const close = text.indexOf("$$", i + 2);
+        if (close !== -1) {
+          add(i, close + 2);
+          i = close + 2;
+          continue;
+        }
+      } else {
+        const close = text.indexOf("$", i + 1);
+        if (close !== -1 && close > i + 1) {
+          add(i, close + 1);
+          i = close + 1;
+          continue;
+        }
+      }
+    }
+    if (text.startsWith("[[", i) || text.startsWith("![[", i)) {
+      const open = i + (text[i] === "!" ? 3 : 2);
+      const close = text.indexOf("]]", open);
+      if (close !== -1) {
+        add(i, close + 2);
+        i = close + 2;
+        continue;
+      }
+    }
+    if (ch === "[") {
+      const closeBracket = text.indexOf("]", i + 1);
+      if (closeBracket !== -1 && text[closeBracket + 1] === "(") {
+        const closeParen = text.indexOf(")", closeBracket + 2);
+        if (closeParen !== -1) {
+          add(i, closeParen + 1);
+          i = closeParen + 1;
+          continue;
+        }
+      }
+    }
+    i++;
+  }
+  return tree;
+}
+function findClosingFence(text, from, ch, minLen) {
+  let i = from;
+  while (i < text.length) {
+    const lineStart = text.lastIndexOf("\n", i - 1) + 1;
+    let j = lineStart;
+    while (j < text.length && text[j] === ch)
+      j++;
+    if (j - lineStart >= minLen)
+      return lineStart;
+    const next = text.indexOf("\n", i);
+    if (next === -1)
+      return -1;
+    i = next + 1;
+  }
+  return -1;
+}
+
+// linker/firstOccurrence.ts
+function buildFirstOccurrenceContext(text, settings) {
+  const lower = text.toLowerCase();
+  return {
+    text,
+    lowerText: lower.length === text.length ? lower : null,
+    excluded: buildExcludedIntervals(text),
+    settings
+  };
+}
+function isFirstOccurrence(ctx, from, keyword) {
+  var _a2;
+  if (keyword.length === 0)
+    return true;
+  const caseSensitive = ctx.settings.matchCaseSensitive;
+  const haystack = caseSensitive ? ctx.text : (_a2 = ctx.lowerText) != null ? _a2 : ctx.text;
+  const needle = caseSensitive ? keyword : keyword.toLowerCase();
+  if (needle.length === 0)
+    return true;
+  let index = from > 0 ? haystack.lastIndexOf(needle, from - 1) : -1;
+  while (index !== -1) {
+    if (!isExcluded(ctx, index, index + needle.length) && acceptsOccurrence(ctx, index, needle)) {
+      return false;
+    }
+    index = index === 0 ? -1 : haystack.lastIndexOf(needle, index - 1);
+  }
+  return true;
+}
+function isExcluded(ctx, from, to) {
+  return ctx.excluded.search([from, Math.max(from, to - 1)]).length > 0;
+}
+function acceptsOccurrence(ctx, position, needle) {
+  const text = ctx.text;
+  const lineStart = text.lastIndexOf("\n", position - 1) + 1;
+  if (/^#{1,6}\s/.test(text.slice(lineStart, position + 1)))
+    return false;
+  const before = position === 0 ? "" : text[position - 1];
+  const end = position + needle.length;
+  const after = end >= text.length ? "" : text[end];
+  const startsAtWordBoundary = position === 0 || PrefixTree.checkWordBoundary(before);
+  const endsAtWordBoundary = end >= text.length || PrefixTree.checkWordBoundary(after);
+  return PrefixTree.shouldAcceptWordMatch(ctx.settings, needle, startsAtWordBoundary, endsAtWordBoundary);
+}
+
 // linker/readModeLinker.ts
-var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
+var EMPTY_PATH_SET = /* @__PURE__ */ new Set();
+var _GlossaryLinker = class extends import_obsidian7.MarkdownRenderChild {
   constructor(app, settings, context, containerEl, plugin) {
     super(containerEl);
     this.plugin = plugin;
+    this.scopeList = [];
+    this.realLinkedPaths = EMPTY_PATH_SET;
     this.contextPrefixCache = /* @__PURE__ */ new Map();
     this.settings = settings;
     this.app = app;
@@ -4177,7 +4496,7 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
     return entry.prefix + (targetNode.textContent || "").slice(0, targetOffset);
   }
   onload() {
-    var _a2, _b2, _c, _d, _e, _f;
+    var _a2, _b2, _c, _d, _e, _f, _g;
     if (!this.settings.linkerActivated) {
       this.clearExistingLinks();
       return;
@@ -4192,7 +4511,7 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
       }
     }
     const ignoreFile = this.app.vault.getAbstractFileByPath(this.ctx.sourcePath);
-    if (ignoreFile instanceof import_obsidian6.TFile && isLinkingDisabledInNote(ignoreFile, this.app, this.settings)) {
+    if (ignoreFile instanceof import_obsidian7.TFile && isLinkingDisabledInNote(ignoreFile, this.app, this.settings)) {
       this.clearExistingLinks();
       return;
     }
@@ -4203,6 +4522,9 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
       }));
       return;
     }
+    this.scopeList = effectiveScopes(resolveScopeConfig(this.app, this.settings));
+    const scopeSource = this.app.vault.getAbstractFileByPath(this.ctx.sourcePath);
+    this.realLinkedPaths = this.scopeList.length > 0 && scopeSource instanceof import_obsidian7.TFile && this.settings.scopeIncludeRealLinkTargets ? realLinkTargets(this.app, scopeSource) : EMPTY_PATH_SET;
     const tags = ["p", "li", "td", "th", "span", "em", "strong", "mark", "del", "s"];
     if (this.settings.allowLinksInHeaders) {
       tags.push("h1", "h2", "h3", "h4", "h5", "h6");
@@ -4210,19 +4532,25 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
     const shared = this.sharedFor(this.ctx.sourcePath);
     const linkedFiles = shared.linkedFiles;
     const explicitlyLinkedFiles = shared.explicitlyLinkedFiles;
+    const linkedTargets = /* @__PURE__ */ new Set();
+    (_d = this.containerEl.closest(".markdown-preview-view")) == null ? void 0 : _d.querySelectorAll(".virtual-link a").forEach((anchor) => {
+      const raw = getVirtualLinkRawPath(anchor);
+      if (raw)
+        linkedTargets.add(raw);
+    });
     const realLinks = this.containerEl.querySelectorAll("a.internal-link");
     realLinks.forEach((a) => {
       const href = a.getAttribute("href") || "";
       if (!href)
         return;
-      const target = this.app.metadataCache.getFirstLinkpathDest((0, import_obsidian6.getLinkpath)(href), this.ctx.sourcePath);
+      const target = this.app.metadataCache.getFirstLinkpathDest((0, import_obsidian7.getLinkpath)(href), this.ctx.sourcePath);
       if (target)
         explicitlyLinkedFiles.add(target);
     });
     for (const tag of tags) {
       const nodeList = Array.from(this.containerEl.getElementsByTagName(tag));
       for (let index = 0; index <= nodeList.length; index++) {
-        const item = index === nodeList.length ? this.containerEl : (_d = nodeList[index]) != null ? _d : null;
+        const item = index === nodeList.length ? this.containerEl : (_e = nodeList[index]) != null ? _e : null;
         if (!item || item.closest(".virtual-link")) {
           continue;
         }
@@ -4246,8 +4574,8 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
               const isWordBoundary = PrefixTree.checkWordBoundary(char);
               if (this.settings.matchAnyPartsOfWords || this.settings.matchBeginningOfWords || isWordBoundary || this.linkerCache.cache.hasWordEnd()) {
                 const sourceFile = this.app.vault.getAbstractFileByPath(this.ctx.sourcePath);
-                const currentFile = this.settings.excludeLinksToOwnNote && sourceFile instanceof import_obsidian6.TFile ? sourceFile : null;
-                const currentNodes = this.linkerCache.cache.getCurrentMatchNodes(i, currentFile, void 0, sourceFile instanceof import_obsidian6.TFile ? sourceFile : null);
+                const currentFile = this.settings.excludeLinksToOwnNote && sourceFile instanceof import_obsidian7.TFile ? sourceFile : null;
+                const currentNodes = this.linkerCache.cache.getCurrentMatchNodes(i, currentFile, void 0, sourceFile instanceof import_obsidian7.TFile ? sourceFile : null);
                 if (currentNodes.length > 0) {
                   currentNodes.forEach((node) => {
                     if (!PrefixTree.shouldAcceptWordMatch(this.settings, node.value, node.startsAtWordBoundary, isWordBoundary)) {
@@ -4257,8 +4585,11 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
                     const nTo = node.end;
                     const name = text.slice(nFrom, nTo);
                     let files = Array.from(node.files).filter((file) => {
-                      return !hasExcludedExtension(file.path, this.settings.excludedExtensions);
+                      return !hasExcludedExtension(file.path, this.settings.excludedExtensions) && isVisibleInScope(this.ctx.sourcePath, file.path, this.scopeList, this.realLinkedPaths);
                     });
+                    if (item.closest("h1,h2,h3,h4,h5,h6")) {
+                      files = files.filter((file) => file.path !== this.ctx.sourcePath);
+                    }
                     if (files.length === 0)
                       return;
                     let ctxDistances;
@@ -4321,7 +4652,7 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
                       maxOffset,
                       isWordBoundary,
                       excludeFile: currentFile,
-                      renderedFile: sourceFile instanceof import_obsidian6.TFile ? sourceFile : null,
+                      renderedFile: sourceFile instanceof import_obsidian7.TFile ? sourceFile : null,
                       isCovered: (checkFrom, checkTo) => {
                         for (let k = matches.length - 1; k >= 0; k--) {
                           const prev = matches[k];
@@ -4335,8 +4666,8 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
                         return false;
                       }
                     });
-                    const bestOffset = (_e = scored == null ? void 0 : scored.bestOffset) != null ? _e : -1;
-                    const bestResults = (_f = scored == null ? void 0 : scored.bestResults) != null ? _f : null;
+                    const bestOffset = (_f = scored == null ? void 0 : scored.bestOffset) != null ? _f : -1;
+                    const bestResults = (_g = scored == null ? void 0 : scored.bestResults) != null ? _g : null;
                     if (bestOffset >= 0) {
                       emitWinner: {
                         const offset = bestOffset;
@@ -4385,7 +4716,7 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
                           if (coveredByExact)
                             break emitWinner;
                           const filteredFiles = mergedFiles.filter((file) => {
-                            return !hasExcludedExtension(file.path, this.settings.excludedExtensions);
+                            return !hasExcludedExtension(file.path, this.settings.excludedExtensions) && isVisibleInScope(this.ctx.sourcePath, file.path, this.scopeList, this.realLinkedPaths);
                           });
                           if (filteredFiles.length > 0) {
                             const topFr = fuzzyResults[0];
@@ -4431,7 +4762,7 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
             let internalMatches = [];
             if (this.settings.enableInternalLinkSyntax) {
               const sourceFile = this.app.vault.getAbstractFileByPath(this.ctx.sourcePath);
-              if (sourceFile instanceof import_obsidian6.TFile) {
+              if (sourceFile instanceof import_obsidian7.TFile) {
                 internalMatches = this.findInternalLinkSyntaxMatches(text, sourceFile, id);
                 id += internalMatches.length;
               }
@@ -4455,7 +4786,7 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
                     break;
                   const endIdx = text.indexOf(endSym, startIdx + startSym.length);
                   const rangeEnd = endIdx === -1 ? text.length : endIdx + endSym.length;
-                  excludedIntervalTree.insert([startIdx, rangeEnd]);
+                  excludedIntervalTree.insert([startIdx, rangeEnd - 1]);
                   searchFrom = startIdx + startSym.length;
                 }
               }
@@ -4463,13 +4794,39 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
             for (const im of internalMatches) {
               if (!excludedIntervalTree)
                 excludedIntervalTree = new IntervalTree();
-              excludedIntervalTree.insert([im.from, im.to]);
+              if (im.to > im.from)
+                excludedIntervalTree.insert([im.from, im.to - 1]);
             }
             if (this.settings.excludeLinksToRealLinkedFiles) {
               matches = VirtualMatch.filterAlreadyLinked(matches, explicitlyLinkedFiles);
             }
             if (this.settings.onlyLinkOnce) {
-              matches = VirtualMatch.filterAlreadyLinked(matches, linkedFiles);
+              const owner = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((view) => {
+                var _a3;
+                return ((_a3 = view.file) == null ? void 0 : _a3.path) === this.ctx.sourcePath;
+              });
+              if (owner == null ? void 0 : owner.editor) {
+                const text2 = owner.editor.getValue();
+                const probe = (childNode.textContent || "").trim().slice(0, 30);
+                const at = probe.length >= 4 ? text2.indexOf(probe) : -1;
+                const lineStart = at > 0 ? text2.lastIndexOf("\n", at - 1) + 1 : 0;
+                if (at >= 0 && /^\s*>\s?/.test(text2.slice(lineStart, at + 40))) {
+                  const cache = _GlossaryLinker.firstOccurrenceCache;
+                  const ctx = cache && cache.text === text2 ? cache.ctx : buildFirstOccurrenceContext(text2, this.settings);
+                  _GlossaryLinker.firstOccurrenceCache = { text: text2, ctx };
+                  matches = matches.filter((match) => isFirstOccurrence(ctx, at + match.from, match.originText));
+                }
+              }
+            }
+            if (item.closest("h1,h2,h3,h4,h5,h6")) {
+              const own = this.ctx.sourcePath;
+              matches = matches.filter((match) => {
+                match.files = match.files.filter((file) => file.path !== own);
+                return match.files.length > 0;
+              });
+            }
+            if (this.settings.onlyLinkOnce) {
+              matches = matches.filter((match) => !match.targetKeys().every((key) => linkedTargets.has(key)));
             }
             matches = VirtualMatch.filterOverlapping(matches, this.settings.onlyLinkOnce, excludedIntervalTree);
             if (internalMatches.length > 0) {
@@ -4509,13 +4866,15 @@ var _GlossaryLinker = class extends import_obsidian6.MarkdownRenderChild {
 };
 var GlossaryLinker = _GlossaryLinker;
 GlossaryLinker.sharedTtlMs = 250;
+GlossaryLinker.firstOccurrenceCache = null;
 GlossaryLinker.sharedSets = /* @__PURE__ */ new Map();
 
 // linker/liveLinker.ts
 var import_language = require("@codemirror/language");
 var import_state = require("@codemirror/state");
 var import_view2 = require("@codemirror/view");
-var import_obsidian7 = require("obsidian");
+var import_obsidian8 = require("obsidian");
+var EMPTY_PATH_SET2 = /* @__PURE__ */ new Set();
 function isDescendant(parent, child, maxDepth = 10) {
   let node = child.parentNode;
   let depth = 0;
@@ -4614,7 +4973,7 @@ var VirtualLinkWidget = class extends import_view2.WidgetType {
     for (const [from, to, current] of merged) {
       if (from > last)
         target.appendText(text.slice(last, from));
-      const mark = target.createEl("span", { text: text.slice(from, to) });
+      const mark = target.createSpan({ text: text.slice(from, to) });
       mark.className = current ? "obsidian-search-match-highlight" : "fakelink-search-hit";
       last = to;
     }
@@ -4653,8 +5012,7 @@ var AutoLinkerPlugin = class {
     this.lastCursorPos = 0;
     this.lastActiveFile = "";
     this.lastViewUpdate = null;
-    this.scrollDebounceTimer = null;
-    this.pendingScrollBuild = null;
+    this.firstOccurrenceCache = null;
     this.cachedActiveView = void 0;
     this.lastRealActiveView = null;
     this.viewUpdateDomToFileMap = /* @__PURE__ */ new Map();
@@ -4698,6 +5056,7 @@ var AutoLinkerPlugin = class {
     this.unsubscribeUpdate = updateManager.registerCallback(() => {
       if (this.lastViewUpdate) {
         this.update(this.lastViewUpdate, true);
+        this.view.dispatch({});
       } else {
         this.rebuildFromView();
       }
@@ -4789,7 +5148,7 @@ var AutoLinkerPlugin = class {
   update(update, force = false) {
     var _a2, _b2, _c, _d;
     if (this.cachedActiveView === void 0) {
-      const v = (_a2 = this.app.workspace.getActiveViewOfType(import_obsidian7.MarkdownView)) != null ? _a2 : null;
+      const v = (_a2 = this.app.workspace.getActiveViewOfType(import_obsidian8.MarkdownView)) != null ? _a2 : null;
       this.cachedActiveView = v;
       if (v && !isInHoverPopover(v.containerEl)) {
         this.lastRealActiveView = v;
@@ -4824,30 +5183,6 @@ var AutoLinkerPlugin = class {
         this.lastViewUpdate = update;
         return;
       }
-      const isPureScroll = update.viewportChanged && !update.docChanged && !fileChanged && !force && !cursorMoved && !searchStep;
-      if (isPureScroll) {
-        this.pendingScrollBuild = { view: update.view, viewIsActive: updateIsOnActiveView };
-        this.lastViewUpdate = update;
-        if (this.scrollDebounceTimer !== null) {
-          window.clearTimeout(this.scrollDebounceTimer);
-        }
-        this.scrollDebounceTimer = window.setTimeout(() => {
-          this.scrollDebounceTimer = null;
-          const pending = this.pendingScrollBuild;
-          this.pendingScrollBuild = null;
-          if (pending) {
-            this.linkerCache.updateCache(force);
-            this.decorations = this.buildDecorations(pending.view, pending.viewIsActive);
-            pending.view.dispatch({});
-          }
-        }, 150);
-        return;
-      }
-      if (this.scrollDebounceTimer !== null) {
-        window.clearTimeout(this.scrollDebounceTimer);
-        this.scrollDebounceTimer = null;
-        this.pendingScrollBuild = null;
-      }
       this.linkerCache.updateCache(force);
       this.decorations = this.buildDecorations(update.view, updateIsOnActiveView);
       this.lastActiveFile = activeFile != null ? activeFile : "";
@@ -4863,11 +5198,6 @@ var AutoLinkerPlugin = class {
   destroy() {
     var _a2, _b2;
     this.destroyed = true;
-    if (this.scrollDebounceTimer !== null) {
-      window.clearTimeout(this.scrollDebounceTimer);
-      this.scrollDebounceTimer = null;
-      this.pendingScrollBuild = null;
-    }
     (_a2 = this.unsubscribeUpdate) == null ? void 0 : _a2.call(this);
     this.unsubscribeUpdate = null;
     if (this.activeLeafChangeRef) {
@@ -4974,6 +5304,8 @@ var AutoLinkerPlugin = class {
     if (mappedFile === void 0) {
       mappedFile = (_d = this.fileForEditorView(view)) != null ? _d : isInHoverPopover(dom) ? this.app.workspace.getActiveFile() : (_c = (_b2 = this.lastRealActiveView) == null ? void 0 : _b2.file) != null ? _c : this.app.workspace.getActiveFile();
     }
+    const scopes = effectiveScopes(resolveScopeConfig(this.app, this.settings));
+    const realLinkedPaths = scopes.length > 0 && mappedFile && this.settings.scopeIncludeRealLinkTargets ? realLinkTargets(this.app, mappedFile) : EMPTY_PATH_SET2;
     const excludedFolders = this.settings.excludedDirectoriesForLinking;
     if (excludedFolders.length > 0) {
       const path = (_f = (_e = mappedFile == null ? void 0 : mappedFile.parent) == null ? void 0 : _e.path) != null ? _f : "";
@@ -5020,7 +5352,8 @@ var AutoLinkerPlugin = class {
               const aFrom = from + actualFrom;
               const aTo = from + nTo;
               let filteredFiles = Array.from(node.files).filter((file) => {
-                return !hasExcludedExtension(file.path, this.settings.excludedExtensions);
+                var _a3;
+                return !hasExcludedExtension(file.path, this.settings.excludedExtensions) && isVisibleInScope((_a3 = mappedFile == null ? void 0 : mappedFile.path) != null ? _a3 : "", file.path, scopes, realLinkedPaths);
               });
               let ctxDistances;
               if (this.settings.enableContextDisambiguation && node.type === 2 /* Header */ && filteredFiles.length > 1) {
@@ -5142,7 +5475,8 @@ var AutoLinkerPlugin = class {
                     if (coveredByExact)
                       break emitWinner;
                     const filteredFiles = mergedFiles.filter((file) => {
-                      return !hasExcludedExtension(file.path, this.settings.excludedExtensions);
+                      var _a3;
+                      return !hasExcludedExtension(file.path, this.settings.excludedExtensions) && isVisibleInScope((_a3 = mappedFile == null ? void 0 : mappedFile.path) != null ? _a3 : "", file.path, scopes, realLinkedPaths);
                     });
                     if (filteredFiles.length > 0) {
                       const topFr = fuzzyResults[0];
@@ -5197,6 +5531,17 @@ var AutoLinkerPlugin = class {
         excludedTypes.push("header-");
       }
       const app = this.app;
+      const wikiRanges = [];
+      {
+        const wikiLinkRe = /!?\[\[[^\]]*\]\]/g;
+        let wikiMatch;
+        while ((wikiMatch = wikiLinkRe.exec(text)) !== null) {
+          wikiRanges.push([
+            from + wikiMatch.index,
+            from + wikiMatch.index + wikiMatch[0].length
+          ]);
+        }
+      }
       const formatRanges = [];
       (0, import_language.syntaxTree)(view.state).iterate({
         from,
@@ -5206,7 +5551,14 @@ var AutoLinkerPlugin = class {
           const types = type.split("_");
           for (const excludedType of excludedTypes) {
             if (type.includes(excludedType)) {
-              excludedIntervalTree.insert([node.from, node.to]);
+              let excludedTo = node.to;
+              const wiki = wikiRanges.find(([wikiFrom, wikiTo]) => node.from < wikiTo && node.to > wikiFrom);
+              if (wiki) {
+                excludedTo = Math.min(excludedTo, wiki[1]);
+              }
+              if (excludedTo > node.from) {
+                excludedIntervalTree.insert([node.from, excludedTo - 1]);
+              }
               const isLinkIfHavingTypes = [["string", "url"], "hmd-internal-link", "internal-link"];
               isLinkIfHavingTypes.forEach((t2) => {
                 var _a3;
@@ -5236,6 +5588,10 @@ var AutoLinkerPlugin = class {
             formatRanges.push({ from: node.from, to: node.to, kind: "header" });
         }
       });
+      for (const [wikiFrom, wikiTo] of wikiRanges) {
+        if (wikiTo > wikiFrom)
+          excludedIntervalTree.insert([wikiFrom, wikiTo - 1]);
+      }
       if (this.settings.enableSymbolExclusion) {
         const startSyms = (this.settings.excludeSymbolStart || "").split(",").map((s) => s.trim()).filter(Boolean);
         const endSyms = (this.settings.excludeSymbolEnd || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -5252,17 +5608,37 @@ var AutoLinkerPlugin = class {
               break;
             const endIdx = text.indexOf(endSym, startIdx + startSym.length);
             const rangeEnd = endIdx === -1 ? text.length : endIdx + endSym.length;
-            excludedIntervalTree.insert([from + startIdx, from + rangeEnd]);
+            excludedIntervalTree.insert([from + startIdx, from + rangeEnd - 1]);
             searchFrom = startIdx + startSym.length;
           }
         }
       }
       for (const im of internalMatches) {
-        excludedIntervalTree.insert([im.from, im.to]);
+        if (im.to > im.from)
+          excludedIntervalTree.insert([im.from, im.to - 1]);
       }
       if (this.settings.excludeLinksToRealLinkedFiles) {
         matches = VirtualMatch.filterAlreadyLinked(matches, explicitlyLinkedFiles);
       }
+      if (this.settings.onlyLinkOnce) {
+        const doc = view.state.doc;
+        if (!this.firstOccurrenceCache || this.firstOccurrenceCache.doc !== doc) {
+          this.firstOccurrenceCache = {
+            doc,
+            ctx: buildFirstOccurrenceContext(doc.toString(), this.settings)
+          };
+        }
+        const firstOccurrence = this.firstOccurrenceCache.ctx;
+        matches = matches.filter((addition) => isFirstOccurrence(firstOccurrence, addition.from, view.state.sliceDoc(addition.from, addition.to)));
+      }
+      matches = matches.filter((addition) => {
+        const line2 = view.state.doc.lineAt(addition.from);
+        if (!/^#{1,6}\s/.test(line2.text))
+          return true;
+        if (!this.settings.allowLinksInHeaders)
+          return false;
+        return !(mappedFile && addition.files.some((f) => f.path === mappedFile.path));
+      });
       matches = VirtualMatch.filterOverlapping(matches, this.settings.onlyLinkOnce, excludedIntervalTree);
       if (internalMatches.length > 0) {
         matches = matches.concat(internalMatches);
@@ -5375,7 +5751,8 @@ var liveLinkerPlugin = (app, settings, updateManager, plugin) => {
 };
 
 // src/batchConvert.ts
-var import_obsidian8 = require("obsidian");
+var import_obsidian9 = require("obsidian");
+var EMPTY_PATH_SET3 = /* @__PURE__ */ new Set();
 function dirname2(filePath) {
   const normalized = filePath.replace(/\\/g, "/");
   const lastSlash = normalized.lastIndexOf("/");
@@ -5393,6 +5770,8 @@ function scanVirtualLinks(app, settings, plugin, text, sourcePath, rangeFrom, ra
   const excludedExtensions = settings.excludedExtensions;
   const sourceNote = app.vault.getAbstractFileByPath(sourcePath);
   const ownNote = settings.excludeLinksToOwnNote ? sourceNote : null;
+  const scopeList = effectiveScopes(resolveScopeConfig(app, settings));
+  const realLinkedPaths = scopeList.length > 0 && sourceNote && settings.scopeIncludeRealLinkTargets ? realLinkTargets(app, sourceNote) : EMPTY_PATH_SET3;
   cache.reset();
   const excludedIntervals = buildExcludedIntervals(text);
   const matches = [];
@@ -5432,7 +5811,7 @@ function scanVirtualLinks(app, settings, plugin, text, sourcePath, rangeFrom, ra
             continue;
         }
         const filteredFiles = Array.from(node.files).filter((file) => {
-          return !hasExcludedExtension(file.path, excludedExtensions);
+          return !hasExcludedExtension(file.path, excludedExtensions) && isVisibleInScope(sourcePath, file.path, scopeList, realLinkedPaths);
         });
         if (filteredFiles.length === 0)
           continue;
@@ -5513,7 +5892,7 @@ function scanVirtualLinks(app, settings, plugin, text, sourcePath, rangeFrom, ra
                 const fTo = i;
                 const fName = text.slice(fFrom, fTo);
                 const filteredFiles = mergedFiles.filter((file) => {
-                  return !hasExcludedExtension(file.path, excludedExtensions);
+                  return !hasExcludedExtension(file.path, excludedExtensions) && isVisibleInScope(sourcePath, file.path, scopeList, realLinkedPaths);
                 });
                 if (filteredFiles.length > 0) {
                   const topFr = fuzzyResults[0];
@@ -5633,130 +6012,6 @@ function getLineRange(text, index) {
     lineEnd = text.length;
   return [lineStart, lineEnd];
 }
-function buildExcludedIntervals(text) {
-  const tree = new IntervalTree();
-  const n = text.length;
-  const add = (from, to) => {
-    if (to > from)
-      tree.insert([from, to]);
-  };
-  if (text.startsWith("---")) {
-    const endDashes = text.indexOf("\n---", 3);
-    const endDots = text.indexOf("\n...", 3);
-    let end = -1;
-    if (endDashes !== -1 && (endDots === -1 || endDashes < endDots)) {
-      end = endDashes;
-    } else if (endDots !== -1) {
-      end = endDots;
-    }
-    if (end !== -1) {
-      const lineEnd = text.indexOf("\n", end + 1);
-      add(0, lineEnd === -1 ? n : lineEnd + 1);
-    }
-  }
-  for (let i = 0; i < n; ) {
-    const ch = text[i];
-    if (ch === "`" || ch === "~") {
-      let j = i;
-      while (j < n && text[j] === ch)
-        j++;
-      const fenceLen = j - i;
-      const lineStart = text.lastIndexOf("\n", i - 1) + 1;
-      const atLineStart = !/\S/.test(text.slice(lineStart, i));
-      if (fenceLen >= 3 && atLineStart) {
-        const close = findClosingFence(text, j, ch, fenceLen);
-        if (close !== -1) {
-          const lineEnd = text.indexOf("\n", close);
-          add(i, lineEnd === -1 ? n : lineEnd + 1);
-          i = lineEnd === -1 ? n : lineEnd + 1;
-          continue;
-        }
-        add(i, n);
-        break;
-      }
-    }
-    if (ch === "`") {
-      let j = i;
-      while (j < n && text[j] === "`")
-        j++;
-      const openLen = j - i;
-      let p = j;
-      let closed = false;
-      while (p < n && !closed) {
-        const idx = text.indexOf("`", p);
-        if (idx === -1)
-          break;
-        let q = idx;
-        while (q < n && text[q] === "`")
-          q++;
-        if (q - idx === openLen) {
-          add(i, q);
-          i = q;
-          closed = true;
-        } else {
-          p = q;
-        }
-      }
-      if (closed)
-        continue;
-    }
-    if (ch === "$") {
-      if (text[i + 1] === "$") {
-        const close = text.indexOf("$$", i + 2);
-        if (close !== -1) {
-          add(i, close + 2);
-          i = close + 2;
-          continue;
-        }
-      } else {
-        const close = text.indexOf("$", i + 1);
-        if (close !== -1 && close > i + 1) {
-          add(i, close + 1);
-          i = close + 1;
-          continue;
-        }
-      }
-    }
-    if (text.startsWith("[[", i) || text.startsWith("![[", i)) {
-      const open = i + (text[i] === "!" ? 3 : 2);
-      const close = text.indexOf("]]", open);
-      if (close !== -1) {
-        add(i, close + 2);
-        i = close + 2;
-        continue;
-      }
-    }
-    if (ch === "[") {
-      const closeBracket = text.indexOf("]", i + 1);
-      if (closeBracket !== -1 && text[closeBracket + 1] === "(") {
-        const closeParen = text.indexOf(")", closeBracket + 2);
-        if (closeParen !== -1) {
-          add(i, closeParen + 1);
-          i = closeParen + 1;
-          continue;
-        }
-      }
-    }
-    i++;
-  }
-  return tree;
-}
-function findClosingFence(text, from, ch, minLen) {
-  let i = from;
-  while (i < text.length) {
-    const lineStart = text.lastIndexOf("\n", i - 1) + 1;
-    let j = lineStart;
-    while (j < text.length && text[j] === ch)
-      j++;
-    if (j - lineStart >= minLen)
-      return lineStart;
-    const next = text.indexOf("\n", i);
-    if (next === -1)
-      return -1;
-    i = next + 1;
-  }
-  return -1;
-}
 function isInTableRow(text, index) {
   const [lineStart, lineEnd] = getLineRange(text, index);
   const line = text.slice(lineStart, lineEnd);
@@ -5777,7 +6032,7 @@ function applyReplacementsToString(text, items) {
   result += text.slice(pos);
   return result;
 }
-var BatchConvertModal = class extends import_obsidian8.Modal {
+var BatchConvertModal = class extends import_obsidian9.Modal {
   constructor(app, settings, plugin, range, view) {
     super(app);
     this.items = [];
@@ -5793,7 +6048,7 @@ var BatchConvertModal = class extends import_obsidian8.Modal {
   onOpen() {
     var _a2, _b2, _c, _d;
     const { contentEl } = this;
-    const view = (_a2 = this.view) != null ? _a2 : this.app.workspace.getActiveViewOfType(import_obsidian8.MarkdownView);
+    const view = (_a2 = this.view) != null ? _a2 : this.app.workspace.getActiveViewOfType(import_obsidian9.MarkdownView);
     const editor = (_b2 = view == null ? void 0 : view.editor) != null ? _b2 : null;
     if (!editor) {
       contentEl.createEl("p", { text: t("Open a Markdown note first, then run this command.") });
@@ -5836,17 +6091,17 @@ var BatchConvertModal = class extends import_obsidian8.Modal {
       contentEl.createEl("p", { text: t("No convertible virtual links found.") });
       return;
     }
-    const listEl = contentEl.createEl("div", { cls: "batch-convert-list" });
+    const listEl = contentEl.createDiv({ cls: "batch-convert-list" });
     this.items.forEach((item, idx) => {
-      const row = listEl.createEl("div", { cls: "batch-convert-row" });
-      const toggle = new import_obsidian8.Setting(row).setName(item.displayText).setDesc(item.multipleTargets ? t("Multiple targets - will convert to the first target") : item.replacement);
+      const row = listEl.createDiv({ cls: "batch-convert-row" });
+      const toggle = new import_obsidian9.Setting(row).setName(item.displayText).setDesc(item.multipleTargets ? t("Multiple targets - will convert to the first target") : item.replacement);
       const defaultOn = !(item.multipleTargets && this.settings.skipMultipleTargets);
       toggle.addToggle((tc) => tc.setValue(defaultOn).onChange((v) => {
         this.enabled[idx] = v;
       }));
       this.enabled[idx] = defaultOn;
     });
-    const buttonBar = contentEl.createEl("div", { cls: "batch-convert-buttons" });
+    const buttonBar = contentEl.createDiv({ cls: "batch-convert-buttons" });
     const convertBtn = buttonBar.createEl("button", { text: t("Convert"), cls: "mod-cta" });
     convertBtn.onclick = () => this.convert();
     const cancelBtn = buttonBar.createEl("button", { text: t("Cancel") });
@@ -5854,12 +6109,12 @@ var BatchConvertModal = class extends import_obsidian8.Modal {
   }
   convert() {
     var _a2, _b2;
-    const view = (_a2 = this.view) != null ? _a2 : this.app.workspace.getActiveViewOfType(import_obsidian8.MarkdownView);
+    const view = (_a2 = this.view) != null ? _a2 : this.app.workspace.getActiveViewOfType(import_obsidian9.MarkdownView);
     const editor = (_b2 = view == null ? void 0 : view.editor) != null ? _b2 : null;
     if (!editor)
       return;
     if ((view == null ? void 0 : view.file) && this.sourcePath && view.file.path !== this.sourcePath) {
-      new import_obsidian8.Notice(t("The note changed while the dialog was open. Please run the command again."));
+      new import_obsidian9.Notice(t("The note changed while the dialog was open. Please run the command again."));
       return;
     }
     let applied = 0;
@@ -5873,11 +6128,11 @@ var BatchConvertModal = class extends import_obsidian8.Modal {
       editor.replaceRange(item.replacement, editor.offsetToPos(item.from), editor.offsetToPos(item.to));
       applied++;
     }
-    new import_obsidian8.Notice(t("Converted {n} virtual links to real links.").replace("{n}", String(applied)));
+    new import_obsidian9.Notice(t("Converted {n} virtual links to real links.").replace("{n}", String(applied)));
     this.close();
   }
 };
-var BatchConvertFilesModal = class extends import_obsidian8.Modal {
+var BatchConvertFilesModal = class extends import_obsidian9.Modal {
   constructor(app, settings, plugin) {
     super(app);
     this.selectedFiles = [];
@@ -5891,7 +6146,7 @@ var BatchConvertFilesModal = class extends import_obsidian8.Modal {
     contentEl.createEl("p", {
       text: t('Steps: 1) click "Choose notes..."; 2) click each note to process in the search box (you can pick several - the chosen ones are listed below); 3) click "Scan and convert" to convert every virtual link in each note (links inside tables are not processed).')
     });
-    const pickerBar = contentEl.createEl("div", { cls: "batch-convert-buttons" });
+    const pickerBar = contentEl.createDiv({ cls: "batch-convert-buttons" });
     const pickBtn = pickerBar.createEl("button", { text: t("Choose notes..."), cls: "mod-cta" });
     pickBtn.onclick = () => {
       const picker = new FileMultiSuggestModal(this.app);
@@ -5908,7 +6163,7 @@ var BatchConvertFilesModal = class extends import_obsidian8.Modal {
     const existing = contentEl.querySelector(".batch-selected-files");
     if (existing)
       existing.remove();
-    const box = contentEl.createEl("div", { cls: "batch-selected-files" });
+    const box = contentEl.createDiv({ cls: "batch-selected-files" });
     box.createEl("p", { text: t("Selected {n} notes:").replace("{n}", String(this.selectedFiles.length)) });
     const list = box.createEl("ul");
     for (const f of this.selectedFiles) {
@@ -5917,11 +6172,11 @@ var BatchConvertFilesModal = class extends import_obsidian8.Modal {
   }
   async scanAndConvert() {
     if (this.selectedFiles.length === 0) {
-      new import_obsidian8.Notice(t("Select at least one note first."));
+      new import_obsidian9.Notice(t("Select at least one note first."));
       return;
     }
     if (!this.settings.linkerActivated) {
-      new import_obsidian8.Notice(t("Virtual links are currently disabled. Enable them in the settings first."));
+      new import_obsidian9.Notice(t("Virtual links are currently disabled. Enable them in the settings first."));
       return;
     }
     let totalApplied = 0;
@@ -5936,7 +6191,7 @@ var BatchConvertFilesModal = class extends import_obsidian8.Modal {
         const newContent = applyReplacementsToString(content, activeItems);
         const openView = this.app.workspace.getLeavesOfType("markdown").map((l) => l.view).find((v) => {
           var _a2;
-          return v instanceof import_obsidian8.MarkdownView && ((_a2 = v.file) == null ? void 0 : _a2.path) === file.path;
+          return v instanceof import_obsidian9.MarkdownView && ((_a2 = v.file) == null ? void 0 : _a2.path) === file.path;
         });
         if (openView && openView.editor) {
           const editor = openView.editor;
@@ -5956,10 +6211,10 @@ var BatchConvertFilesModal = class extends import_obsidian8.Modal {
       }
     }
     if (errors.length > 0) {
-      new import_obsidian8.Notice(t("Done. {n} links converted ({errors} files failed, see the console).").replace("{n}", String(totalApplied)).replace("{errors}", String(errors.length)));
+      new import_obsidian9.Notice(t("Done. {n} links converted ({errors} files failed, see the console).").replace("{n}", String(totalApplied)).replace("{errors}", String(errors.length)));
       console.error("Batch convert files errors:", errors);
     } else {
-      new import_obsidian8.Notice(t("Done. Converted {n} virtual links across {files} notes.").replace("{n}", String(totalApplied)).replace("{files}", String(this.selectedFiles.length)));
+      new import_obsidian9.Notice(t("Done. Converted {n} virtual links across {files} notes.").replace("{n}", String(totalApplied)).replace("{files}", String(this.selectedFiles.length)));
     }
     this.close();
   }
@@ -5968,7 +6223,7 @@ var BatchConvertFilesModal = class extends import_obsidian8.Modal {
     this.contentEl.empty();
   }
 };
-var FileMultiSuggestModal = class extends import_obsidian8.FuzzySuggestModal {
+var FileMultiSuggestModal = class extends import_obsidian9.FuzzySuggestModal {
   constructor() {
     super(...arguments);
     this.chosen = [];
@@ -5987,13 +6242,13 @@ var FileMultiSuggestModal = class extends import_obsidian8.FuzzySuggestModal {
   onChooseItem(file) {
     if (!this.chosen.includes(file))
       this.chosen.push(file);
-    new import_obsidian8.Notice(t("Added: {path} ({n} total)").replace("{path}", file.path).replace("{n}", String(this.chosen.length)));
+    new import_obsidian9.Notice(t("Added: {path} ({n} total)").replace("{path}", file.path).replace("{n}", String(this.chosen.length)));
     this.cb([...this.chosen]);
   }
 };
 
 // src/settingsTab.ts
-var import_obsidian9 = require("obsidian");
+var import_obsidian10 = require("obsidian");
 function toggleDef(name, key, opts = {}) {
   return { id: key, name, desc: opts.desc, visible: opts.visible, aliases: opts.aliases, control: { type: "toggle", key, disabled: opts.disabled } };
 }
@@ -6018,7 +6273,7 @@ function colorDef(name, key, opts = {}) {
 function groupDef(heading, items, visible) {
   return { type: "group", heading, items, visible };
 }
-var LinkerSettingTab = class extends import_obsidian9.PluginSettingTab {
+var LinkerSettingTab = class extends import_obsidian10.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -6088,13 +6343,6 @@ var LinkerSettingTab = class extends import_obsidian9.PluginSettingTab {
         await this.plugin.updateSettings({
           filenameAffixExclusions: value.split(",").map((x) => x.trim()).filter((x) => x.length > 0)
         });
-        break;
-      case "allowLinksInHeaders":
-        await this.plugin.updateSettings({
-          allowLinksInHeaders: value,
-          ...value ? { excludeLinksToOwnNote: true } : {}
-        });
-        needsFullUpdate = true;
         break;
       case "autoToggleByMode":
         await this.plugin.updateSettings({ autoToggleByMode: value });
@@ -6256,11 +6504,11 @@ var LinkerSettingTab = class extends import_obsidian9.PluginSettingTab {
           visible: adv
         }),
         toggleDef(t("Exclude self-links to the current note"), "excludeLinksToOwnNote", {
-          desc: t('If toggled, links to the note itself are excluded from the linker. Enabling "Allow virtual links in headers" also turns this on automatically.'),
+          desc: t('If toggled, links to the note itself are excluded from the linker: its own name and aliases. Headings are a separate option, "Allow links to headers in the current note" in the Headers group.'),
           visible: adv
         }),
         toggleDef(t("Fix ime typing issues"), "fixIMEProblem", {
-          desc: t("This option is recommended when using ime for typing non-latin scripts such as chinese, japanese, or korean and prevents virtual linking from interfering with ime composition at the start of lines."),
+          desc: t('Recommended when typing non-latin scripts such as Chinese, Japanese or Korean with an IME: it keeps virtual linking from interfering with IME composition at the beginning of lines. Languages written without spaces (Chinese, Japanese, Korean) have no word boundaries, so the "match any part of a word" / beginning / end options do not apply to them - this option is the one that matters there and should stay on.'),
           visible: adv
         }),
         toggleDef(t("Avoid linking in current line"), "excludeLinksInCurrentLine", {
@@ -6271,6 +6519,10 @@ var LinkerSettingTab = class extends import_obsidian9.PluginSettingTab {
       groupDef(t("Headers"), [
         toggleDef(t("Include headers"), "includeHeaders", {
           desc: t("When enabled, Markdown headings (lines starting with #) will also be included for virtual linking.")
+        }),
+        toggleDef(t("Allow links to headers in the current note"), "allowSameNoteHeaderLinks", {
+          desc: t('When enabled, body text can link to the headings of the note it is written in, independently of "Exclude self-links to the current note". A heading line still never links to its own note. Requires "Include headers".'),
+          disabled: () => !this.s.includeHeaders
         }),
         toggleDef(t("Allow virtual links in headers"), "allowLinksInHeaders", {
           desc: t("When enabled, virtual links will be displayed inside Markdown headings. Tip: use with Quick Switcher++ for header navigation.")
@@ -6386,6 +6638,22 @@ var LinkerSettingTab = class extends import_obsidian9.PluginSettingTab {
           desc: t("Directories in which the plugin will not create virtual links (separated by new lines)."),
           placeholder: t("List of directory names (separated by new line)"),
           visible: adv
+        }),
+        toggleDef(t("Limit dictionary by folder"), "folderDictionaryIsolation", {
+          desc: t("Notes inside a folder range only link to notes of the same range, global notes, and the files they reference with a real link.")
+        }),
+        toggleDef(t("Top-level folders have their own range by default"), "scopeTopLevelAsScopes", {
+          desc: t('When on, every top-level folder is its own range. When off, no top-level folder has one - list the folders you want under "Custom range folders" below.'),
+          visible: () => s.folderDictionaryIsolation
+        }),
+        textAreaDef(t("Custom range folders"), "scopeCustom", {
+          desc: t('Folder paths that get their own dictionary range (one per line). A deeper path cancels the range of ALL its parent folders: writing "Work/Project A" turns "Work" and every folder above it back into plain folders (unrelated top-level ranges stay).'),
+          placeholder: t("Folder paths (separated by new line)"),
+          visible: () => s.folderDictionaryIsolation
+        }),
+        toggleDef(t("Notes in a range may link to their real link targets"), "scopeIncludeRealLinkTargets", {
+          desc: t("A note inside a range may also link to a file it references with a real [[link]], even when that file lives in another range. Direct targets only - nothing cascades."),
+          visible: () => s.folderDictionaryIsolation
         }),
         dropdownDef(t("Single-note opt-out"), "linkIgnoreMode", {
           off: t("Off \u2014 no note can opt out"),
@@ -6602,12 +6870,15 @@ var LinkerSettingTab = class extends import_obsidian9.PluginSettingTab {
 };
 
 // src/whatsNew.ts
-var import_obsidian10 = require("obsidian");
-var WHATS_NEW_VERSION = "1.24.22";
+var import_obsidian11 = require("obsidian");
+var WHATS_NEW_VERSION = "1.24.32";
 var WHATS_NEW = [
-  'Fixed: typing "|" at the start of a line (which turns the line into a table) no longer swallows the following keystrokes - the search tracking no longer rebuilds decorations on editor input.'
+  '"Only link once" is now decided from the whole note instead of the current screen: an occurrence is kept only when no earlier occurrence of the same keyword exists in the document, so scrolling no longer makes links appear and disappear, and two occurrences a few screens apart are not both linked.',
+  "Callouts in Live Preview follow the same rule now: a duplicate inside a callout is no longer linked just because the callout keeps its own small ledger, and the body keeps counting after the callout.",
+  'A heading line is no longer counted as the "first occurrence": its own link is never rendered, so counting it used to swallow the first real body link.',
+  "Faster: the duplicate check no longer rebuilds a ledger per block; it reads the note once and reuses that until the text changes."
 ];
-var WhatsNewModal = class extends import_obsidian10.Modal {
+var WhatsNewModal = class extends import_obsidian11.Modal {
   constructor(app, version) {
     super(app);
     this.version = version;
@@ -6622,7 +6893,7 @@ var WhatsNewModal = class extends import_obsidian10.Modal {
     for (const item of WHATS_NEW) {
       list.createEl("li", { text: t(item) });
     }
-    new import_obsidian10.Setting(contentEl).addButton((b) => b.setButtonText(t("See the full release notes")).setCta().onClick(() => {
+    new import_obsidian11.Setting(contentEl).addButton((b) => b.setButtonText(t("See the full release notes")).setCta().onClick(() => {
       window.open(`https://github.com/godfatherlg/fakelink/releases/tag/${this.version}`, "_blank");
     }));
   }
@@ -6632,7 +6903,7 @@ var WhatsNewModal = class extends import_obsidian10.Modal {
 };
 
 // src/lineJump.ts
-var import_obsidian11 = require("obsidian");
+var import_obsidian12 = require("obsidian");
 var import_view3 = require("@codemirror/view");
 async function getLineAnchor(app, file, lineZeroBased) {
   var _a2;
@@ -6659,9 +6930,9 @@ async function copyLineUri(app, settings, file, lineZeroBased) {
   }
   try {
     await navigator.clipboard.writeText(`[${line}](${uri})`);
-    new import_obsidian11.Notice(t("Line link copied"));
+    new import_obsidian12.Notice(t("Line link copied"));
   } catch (e) {
-    new import_obsidian11.Notice(t("Failed to copy line link"));
+    new import_obsidian12.Notice(t("Failed to copy line link"));
   }
 }
 async function resolveLineByAnchor(app, settings, file, line, anchor) {
@@ -6732,7 +7003,7 @@ function alignTallLine(view, line, pass = 0) {
 }
 async function jumpToLine(app, settings, filepath, line, anchor) {
   const file = app.vault.getAbstractFileByPath(filepath);
-  if (!(file instanceof import_obsidian11.TFile))
+  if (!(file instanceof import_obsidian12.TFile))
     return;
   const wasAlreadyOpen = app.workspace.getLeavesOfType("markdown").some((l) => {
     var _a2;
@@ -6742,7 +7013,7 @@ async function jumpToLine(app, settings, filepath, line, anchor) {
   if (!leaf)
     return;
   const view = leaf.view;
-  if (!(view instanceof import_obsidian11.MarkdownView))
+  if (!(view instanceof import_obsidian12.MarkdownView))
     return;
   if (view.getMode() !== "source") {
     await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "source" } });
@@ -6761,7 +7032,7 @@ async function jumpToLine(app, settings, filepath, line, anchor) {
 }
 
 // src/contextMenu.ts
-var import_obsidian12 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 var lastContextMenuEvent = null;
 var lastContextMenuAt = 0;
 function registerContextMenuEventCapture(plugin) {
@@ -6778,7 +7049,7 @@ function addContextMenuItem(plugin, menu, file, _source) {
   const updateManager = plugin.updateManager;
   const settings = plugin.settings;
   const fetcher = new LinkerMetaInfoFetcher(app, settings);
-  const isDirectory = app.vault.getAbstractFileByPath(file.path) instanceof import_obsidian12.TFolder;
+  const isDirectory = app.vault.getAbstractFileByPath(file.path) instanceof import_obsidian13.TFolder;
   if (!isDirectory) {
     const applyContextLock = (event) => {
       var _a2;
@@ -6829,7 +7100,7 @@ function addContextMenuItem(plugin, menu, file, _source) {
         });
       }
     };
-    const excludedByIndex = file instanceof import_obsidian12.TFile ? LinkerCache.getInstance(app, settings).cache.isFileExcluded(file) : true;
+    const excludedByIndex = file instanceof import_obsidian13.TFile ? LinkerCache.getInstance(app, settings).cache.isFileExcluded(file) : true;
     if (!excludedByIndex) {
       menu.addItem((item) => {
         item.setTitle(t("Exclude this file")).setIcon("trash").onClick(async () => {
@@ -6914,7 +7185,7 @@ function addContextMenuItem(plugin, menu, file, _source) {
         item.setTitle(t("Exclude this directory")).setIcon("trash").onClick(async () => {
           const target = file;
           const targetFolder = app.vault.getAbstractFileByPath(target.path);
-          if (!targetFolder || !(targetFolder instanceof import_obsidian12.TFolder)) {
+          if (!targetFolder || !(targetFolder instanceof import_obsidian13.TFolder)) {
             return;
           }
           const newExcludedDirs = Array.from(/* @__PURE__ */ new Set([...settings.excludedDirectories, targetFolder.name]));
@@ -6929,7 +7200,7 @@ function addContextMenuItem(plugin, menu, file, _source) {
         item.setTitle(t("Include this directory")).setIcon("plus").onClick(async () => {
           const target = file;
           const targetFolder = app.vault.getAbstractFileByPath(target.path);
-          if (!targetFolder || !(targetFolder instanceof import_obsidian12.TFolder)) {
+          if (!targetFolder || !(targetFolder instanceof import_obsidian13.TFolder)) {
             return;
           }
           const newExcludedDirs = settings.excludedDirectories.filter((dir) => dir !== targetFolder.name);
@@ -6944,7 +7215,7 @@ function addContextMenuItem(plugin, menu, file, _source) {
 }
 
 // src/embedReserve.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 function registerEmbedReservation(plugin) {
   const CACHE_KEY = "__fakelinkSizeCache2";
   const SIZE_CACHE_LIMIT = 1500;
@@ -7344,7 +7615,7 @@ function registerEmbedReservation(plugin) {
     if (!IMG_EXT.includes(ext))
       return;
     const file = plugin.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian13.TFile))
+    if (!(file instanceof import_obsidian14.TFile))
       return;
     const key = path + "\0" + file.stat.mtime;
     const known = plugin.imageSizes.get(key);
@@ -7543,6 +7814,10 @@ var DEFAULT_SETTINGS = {
   linkerDirectories: ["Glossary"],
   excludedDirectories: [],
   excludedDirectoriesForLinking: [],
+  folderDictionaryIsolation: false,
+  scopeTopLevelAsScopes: false,
+  scopeCustom: [],
+  scopeIncludeRealLinkTargets: true,
   virtualLinkSuffix: "",
   virtualLinkAliasSuffix: "",
   excludedExtensions: [".mp4"],
@@ -7567,6 +7842,7 @@ var DEFAULT_SETTINGS = {
   tagToExcludeFile: "linker-exclude",
   tagToIncludeFile: "linker-include",
   excludeLinksToOwnNote: false,
+  allowSameNoteHeaderLinks: false,
   fixIMEProblem: true,
   excludeLinksInCurrentLine: false,
   tableLinkSuppression: true,
@@ -7627,7 +7903,7 @@ var DEFAULT_SETTINGS = {
   autoExcludeContainedCopies: false,
   filenameAffixExclusions: []
 };
-var _LinkerPlugin = class extends import_obsidian14.Plugin {
+var _LinkerPlugin = class extends import_obsidian15.Plugin {
   constructor() {
     super(...arguments);
     this.updateManager = new ExternalUpdateManager();
@@ -7658,7 +7934,7 @@ var _LinkerPlugin = class extends import_obsidian14.Plugin {
       }
       return;
     }
-    const activeView = this.app.workspace.getActiveViewOfType(import_obsidian14.MarkdownView);
+    const activeView = this.app.workspace.getActiveViewOfType(import_obsidian15.MarkdownView);
     if (!activeView)
       return;
     const isPreviewMode = activeView.getMode() === "preview";
@@ -8139,7 +8415,7 @@ var _LinkerPlugin = class extends import_obsidian14.Plugin {
         this.updateManager.update();
       }, 800);
     };
-    const isNote = (file) => file instanceof import_obsidian14.TFile && file.extension === "md";
+    const isNote = (file) => file instanceof import_obsidian15.TFile && file.extension === "md";
     this.registerEvent(this.app.vault.on("create", (file) => {
       if (isNote(file))
         scheduleIndexRefresh();
@@ -8153,7 +8429,7 @@ var _LinkerPlugin = class extends import_obsidian14.Plugin {
         scheduleIndexRefresh();
     }));
     this.registerEvent(this.app.metadataCache.on("changed", (file) => {
-      if (!(file instanceof import_obsidian14.TFile) || file.extension !== "md")
+      if (!(file instanceof import_obsidian15.TFile) || file.extension !== "md")
         return;
       const linkerCache = LinkerCache.getInstance(this.app, this.settings);
       void linkerCache.cache.updateTree([file.path]).then(() => {
@@ -8198,7 +8474,7 @@ var _LinkerPlugin = class extends import_obsidian14.Plugin {
           return;
         if (!line || line < 1) {
           const file = this.app.vault.getAbstractFileByPath(filepath);
-          if (file instanceof import_obsidian14.TFile)
+          if (file instanceof import_obsidian15.TFile)
             void this.openFileOnly(file);
           return;
         }
@@ -8237,11 +8513,11 @@ var _LinkerPlugin = class extends import_obsidian14.Plugin {
       name: t("Convert all virtual links in selection to real links"),
       editorCallback: (editor, view) => {
         if (!editor.somethingSelected()) {
-          new import_obsidian14.Notice(t("Select some text first, then run this command."));
+          new import_obsidian15.Notice(t("Select some text first, then run this command."));
           return;
         }
         if (!this.settings.linkerActivated) {
-          new import_obsidian14.Notice(t("Virtual links are currently disabled. Enable them in the settings first."));
+          new import_obsidian15.Notice(t("Virtual links are currently disabled. Enable them in the settings first."));
           return;
         }
         const fromPos = editor.getCursor("from");
@@ -8382,7 +8658,7 @@ var _LinkerPlugin = class extends import_obsidian14.Plugin {
       try {
         await this.saveData(settingsToSave);
       } catch (e2) {
-        new import_obsidian14.Notice(t("Failed to save settings. The change may be lost when Obsidian reloads."));
+        new import_obsidian15.Notice(t("Failed to save settings. The change may be lost when Obsidian reloads."));
       }
     }
   }
@@ -8393,7 +8669,7 @@ var _LinkerPlugin = class extends import_obsidian14.Plugin {
       this.previewRerenderTimer = null;
       this.app.workspace.getLeavesOfType("markdown").forEach((leaf) => {
         const view = leaf.view;
-        if (view instanceof import_obsidian14.MarkdownView && view.previewMode) {
+        if (view instanceof import_obsidian15.MarkdownView && view.previewMode) {
           view.previewMode.rerender(true);
         }
       });
@@ -8402,7 +8678,7 @@ var _LinkerPlugin = class extends import_obsidian14.Plugin {
   refreshOpenMarkdownViews() {
     this.app.workspace.iterateAllLeaves((leaf) => {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian14.MarkdownView))
+      if (!(view instanceof import_obsidian15.MarkdownView))
         return;
       if (view.getMode() === "preview" && view.previewMode) {
         view.previewMode.rerender(true);
@@ -8533,6 +8809,7 @@ LinkerPlugin.INDEX_RELEVANT_SETTINGS = /* @__PURE__ */ new Set([
   "matchEndOfWords",
   "matchBeginningOfWords",
   "includeHeaders",
+  "allowSameNoteHeaderLinks",
   "headerMatchSymbols",
   "headerMatchOnlyBetweenSymbols",
   "headerMatchStartSymbol",

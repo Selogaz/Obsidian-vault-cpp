@@ -1,6 +1,6 @@
 {
   "__VERSION__": 11,
-  "release.previous-version": "2.2.1",
+  "release.previous-version": "2.2.4",
   "template.folder": "templates/create/sources/zotero",
   "note.frontmatter-fields": [
     {

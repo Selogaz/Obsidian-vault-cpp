@@ -1,12 +1,12 @@
 ---
 tags:
-  - status/wip
+  - status/drop
   - project/short
   - priority/normal
 aliases: []
 description:
 addition:
-status: 🟦
+status: ⬛
 priority: ◽
 category:
 meta:
@@ -14,7 +14,7 @@ problem:
 creator:
 production:
 start: 2026-11-09
-end:
+end: 2026-11-25
 url:
 cover:
 icon: 🗞️

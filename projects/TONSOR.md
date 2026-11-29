@@ -1,13 +1,13 @@
 ---
 tags:
-  - status/wip
+  - status/done
   - project/short
   - priority/medium
   - category/webdev
 aliases: []
 description:
 addition:
-status: 🟦
+status: 🟩
 priority: 🔼
 category:
   - "[[webdev]]"
@@ -16,7 +16,7 @@ problem:
 creator:
 production:
 start: 2026-09-01T19:27:11+03:00
-end:
+end: 2026-11-28
 url:
 cover:
 icon: 🗞️

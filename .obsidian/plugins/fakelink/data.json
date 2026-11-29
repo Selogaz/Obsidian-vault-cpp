@@ -25,6 +25,10 @@
     "files",
     "periodic"
   ],
+  "folderDictionaryIsolation": false,
+  "scopeTopLevelAsScopes": false,
+  "scopeCustom": [],
+  "scopeIncludeRealLinkTargets": true,
   "virtualLinkSuffix": "",
   "virtualLinkAliasSuffix": "",
   "excludedExtensions": [
@@ -51,10 +55,11 @@
   "tagToExcludeFile": "linker-exclude",
   "tagToIncludeFile": "linker-include",
   "excludeLinksToOwnNote": true,
+  "allowSameNoteHeaderLinks": false,
   "fixIMEProblem": true,
   "excludeLinksInCurrentLine": true,
   "tableLinkSuppression": true,
-  "lastSeenVersion": "1.24.22",
+  "lastSeenVersion": "1.24.32",
   "onlyLinkOnce": false,
   "excludeLinksToRealLinkedFiles": false,
   "includeAliases": true,
@@ -229,6 +234,30 @@
         {
           "w": 700,
           "h": 4017
+        }
+      ],
+      "java endpoint": [
+        {
+          "w": 520,
+          "h": 421
+        }
+      ],
+      "способы внедрения зависимостей": [
+        {
+          "w": 700,
+          "h": 293
+        }
+      ],
+      "принцип единственной ответственности": [
+        {
+          "w": 700,
+          "h": 196
+        }
+      ],
+      "Прогресс — ЕГЭ Математика#🟦 10.03.2026 - 11/100": [
+        {
+          "w": 700,
+          "h": 1554
         }
       ]
     },

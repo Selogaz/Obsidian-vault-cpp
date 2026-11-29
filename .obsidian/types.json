@@ -67,6 +67,8 @@
     "addition": "multitext",
     "cover": "text",
     "prefix": "text",
-    "taskCount": "number"
+    "taskCount": "number",
+    "excalidraw-anchors": "multitext",
+    "excalidraw-thumbnail": "text"
   }
 }

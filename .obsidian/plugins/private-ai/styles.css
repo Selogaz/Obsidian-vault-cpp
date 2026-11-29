@@ -47,69 +47,42 @@
 	/* Important for flex child scrolling */
 }
 
-.local-llm-review-prompt {
-	margin: 10px 10px 0;
-	padding: 10px 12px;
-	border: 1px solid var(--background-modifier-border);
-	border-left: 3px solid var(--interactive-accent);
-	border-radius: 8px;
-	background: var(--background-secondary);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 10px;
-}
-
-.local-llm-review-prompt-text {
-	font-size: 13px;
-	color: var(--text-normal);
-}
-
-.local-llm-review-prompt-actions {
-	display: flex;
-	gap: 8px;
-	flex-shrink: 0;
-}
-
-.local-llm-review-prompt-hidden {
-	display: none;
-}
-
-.local-llm-review-prompt-visible {
-	display: flex;
-}
-
 .local-llm-message {
 	display: flex;
 	flex-direction: column;
-	padding: 10px;
-	border-radius: 8px;
-	max-width: 85%;
 	word-wrap: break-word;
 	position: relative;
 }
 
+/* The user's messages: a rounded bubble on the right. */
 .local-llm-message-user {
 	align-self: flex-end;
-	background-color: var(--interactive-accent);
-	color: var(--text-on-accent);
+	align-items: flex-end;
+	max-width: 85%;
+}
+
+.local-llm-message-bubble {
+	padding: 8px 14px;
+	border-radius: 18px;
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+	white-space: pre-wrap;
 }
 
 .local-llm-message-user .local-llm-message-content {
+	margin-bottom: 0;
 	user-select: text !important;
 	-webkit-user-select: text !important;
 	cursor: text;
 }
 
+/* Assistant replies: inline text on the left, no bubble. */
 .local-llm-message-assistant {
-	align-self: flex-start;
-	background-color: var(--background-secondary);
-	border: 1px solid var(--background-modifier-border);
-	position: relative;
+	align-self: stretch;
+	align-items: stretch;
 }
 
 .local-llm-message-content {
-	margin-bottom: 5px;
 	line-height: 1.5;
 	user-select: text;
 	-webkit-user-select: text;
@@ -291,10 +264,39 @@
 	}
 }
 
+/* Row of actions under each message. It always takes up its height, and only its
+   opacity changes on hover, so hovering never moves anything. */
+.local-llm-message-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 28px;
+	margin-top: 2px;
+}
+
+.local-llm-message-user .local-llm-message-actions {
+	justify-content: flex-end;
+}
+
+/* Line the assistant's copy icon up with the left edge of the reply text. */
+.local-llm-message-assistant .local-llm-message-actions {
+	margin-left: -4px;
+}
+
 .local-llm-message-timestamp {
-	font-size: 0.8em;
-	opacity: 0.7;
-	align-self: flex-end;
+	font-size: var(--font-ui-smaller, 0.8em);
+	color: var(--text-faint);
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+
+.local-llm-message-user .local-llm-message-timestamp {
+	order: -1;
+}
+
+.local-llm-message:hover .local-llm-message-timestamp,
+.local-llm-message:focus-within .local-llm-message-timestamp {
+	opacity: 1;
 }
 
 .local-llm-input-container {
@@ -521,7 +523,7 @@
 
 /* Responsive design */
 @media (max-width: 768px) {
-	.local-llm-message {
+	.local-llm-message-user {
 		max-width: 95%;
 	}
 
@@ -534,16 +536,23 @@
 	}
 }
 
-.local-llm-chat-header h4 {
-	margin: 0;
-	font-size: 1.1em;
-	font-weight: 600;
-}
-
 .local-llm-header-buttons {
 	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	min-width: 0;
 	gap: 8px;
 	align-items: center;
+}
+
+/* Keep the settings gear at the right edge of the header */
+.local-llm-header-buttons .local-llm-new-chat-button {
+	margin-left: auto;
+	margin-right: 0;
+}
+
+.local-llm-header-buttons .local-llm-settings-button {
+	margin-left: 0;
 }
 
 .local-llm-new-chat-button {
@@ -586,24 +595,6 @@
 }
 
 /* Search indicator */
-.local-llm-search-indicator {
-	background: var(--background-secondary);
-	border: 1px solid var(--background-modifier-border);
-	border-radius: 4px;
-	padding: 8px 12px;
-	margin-bottom: 8px;
-	font-size: 12px;
-	color: var(--text-muted);
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	animation: pulse 2s infinite;
-}
-
-.local-llm-search-indicator::before {
-	content: "ðŸ”";
-	font-size: 14px;
-}
 
 @keyframes pulse {
 	0% {
@@ -685,73 +676,41 @@
 	font-size: 11px;
 }
 
-.local-llm-used-note-relevance {
-	color: var(--text-muted);
-	font-size: 11px;
-	font-style: italic;
-}
-
-/* Copy button for assistant messages */
+/* Copy button under each message */
 .local-llm-copy-button {
-	position: absolute;
-	top: 8px;
-	right: 8px;
-	background: var(--background-primary);
-	border: 1px solid var(--background-modifier-border);
-	border-radius: 4px;
-	padding: 4px;
-	cursor: pointer;
-	opacity: 0;
-	transition: opacity 0.2s ease, background-color 0.2s ease;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-}
-
-.local-llm-message:hover .local-llm-copy-button {
-	opacity: 1;
+	width: 26px;
+	height: 26px;
+	padding: 4px;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	border-radius: var(--radius-s, 4px);
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
 .local-llm-copy-button:hover {
-	background-color: var(--background-secondary);
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+/* On the user's bubble the copy button appears only on hover (or keyboard focus). */
+.local-llm-message-user .local-llm-copy-button {
+	opacity: 0;
+}
+
+.local-llm-message-user:hover .local-llm-copy-button,
+.local-llm-message-user:focus-within .local-llm-copy-button,
+.local-llm-copy-button.copied {
+	opacity: 1;
 }
 
 .local-llm-copy-button.copied {
-	background-color: transparent !important;
-	/* Let pseudo handle background */
-	color: var(--text-on-accent);
-	opacity: 1 !important;
-	position: absolute;
-	/* Already absolute but reinforcing for pseudo */
-	z-index: 10;
-	overflow: hidden;
-	/* Ensure pseudo stays within border-radius */
-}
-
-.local-llm-copy-button.copied::before {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background-color: var(--background-primary);
-	/* Base opaque layer */
-	z-index: -2;
-}
-
-.local-llm-copy-button.copied::after {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background-color: var(--interactive-success);
-	/* Tint layer */
-	opacity: 1;
-	/* Ensure tint is visible */
-	z-index: -1;
+	color: var(--color-green, var(--interactive-success));
 }
 
 /* Refresh button for installation messages */
@@ -826,40 +785,6 @@
 }
 
 /* Context mode dropdown */
-.local-llm-context-mode-container {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-}
-
-.local-llm-context-mode-label {
-	font-size: 12px;
-	color: var(--text-muted);
-	font-weight: 500;
-}
-
-.local-llm-context-mode-select {
-	background: var(--background-secondary);
-	border: 1px solid var(--background-modifier-border);
-	border-radius: 4px;
-	padding: 4px 8px;
-	font-size: 12px;
-	color: var(--text-normal);
-	cursor: pointer;
-	transition: all 0.2s ease;
-	min-width: 100px;
-}
-
-.local-llm-context-mode-select:hover {
-	background: var(--background-modifier-hover);
-	border-color: var(--background-modifier-border-hover);
-}
-
-.local-llm-context-mode-select:focus {
-	outline: none;
-	border-color: var(--interactive-accent);
-	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
-}
 
 /* Custom settings slider style */
 .local-llm-settings-slider {
@@ -946,33 +871,42 @@
 	resize: vertical;
 }
 
-/* Exclusion settings layout */
+/* Exclusion settings layout. Sized from the settings pane, not the window, so the
+   text boxes never run past the row: side by side when there is room, stacked otherwise. */
 .local-llm-exclusion-setting {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 20px;
+	gap: 12px 20px;
 	padding: 14px 16px;
 	margin: 10px 0 14px;
 	border: 1px solid var(--background-modifier-border);
 	border-radius: 14px;
 	background: linear-gradient(95deg, var(--background-primary-alt), var(--background-secondary));
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
 }
 
 .local-llm-exclusion-setting .setting-item-info {
-	flex: 1 1 auto;
-	min-width: 220px;
+	flex: 1 1 200px;
+	min-width: 0;
+	margin-right: 0;
 }
 
 .local-llm-exclusion-setting .setting-item-control {
-	flex: 0 0 min(420px, 52vw);
-	width: min(420px, 52vw);
+	flex: 1 1 260px;
+	min-width: 0;
 	max-width: 100%;
 	align-self: stretch;
 }
 
 .local-llm-exclusion-textarea {
+	display: block;
 	width: 100%;
-	min-width: 280px;
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
 	padding: 10px 12px;
 	border-radius: 10px;
 	resize: vertical;
@@ -984,22 +918,6 @@
 
 .local-llm-exclusion-textarea-compact {
 	min-height: 96px;
-}
-
-@media (max-width: 900px) {
-	.local-llm-exclusion-setting {
-		flex-direction: column;
-		align-items: stretch;
-	}
-
-	.local-llm-exclusion-setting .setting-item-control {
-		flex: 1 1 auto;
-		width: 100%;
-	}
-
-	.local-llm-exclusion-textarea {
-		min-width: 0;
-	}
 }
 
 /* For Firefox */
@@ -1014,13 +932,6 @@
 }
 
 /* Add classes for dynamic styles */
-.local-llm-search-indicator-hidden {
-	display: none !important;
-}
-
-.local-llm-search-indicator-visible {
-	display: block !important;
-}
 
 .local-llm-context-menu {
 	position: fixed;
@@ -1051,290 +962,202 @@
 	user-select: text;
 }
 
-/* RAG Progress Floating Dialog Styles */
-.rag-progress-floating-dialog {
-	position: fixed !important;
-	top: 20px;
-	right: 20px;
-	width: 350px;
-	z-index: 1000;
-	font-family: var(--font-interface);
-	background: var(--background-primary);
-	border: 1px solid var(--background-modifier-border);
-	border-radius: 8px;
-	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-	backdrop-filter: blur(8px);
-	transition: all 0.2s ease;
-	padding: 16px;
-	--dialog-left: auto;
-	--dialog-top: auto;
+.local-llm-confirm-change-title {
+	font-weight: var(--font-semibold);
 }
 
-/* Dragging state */
-.rag-progress-floating-dialog.dragging {
-	right: auto;
-	left: var(--dialog-left);
-	top: var(--dialog-top);
-	transition: none;
-}
-
-.rag-progress-floating-dialog:hover {
-	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-}
-
-.rag-progress-title {
-	font-size: 16px;
-	font-weight: 600;
-	margin-bottom: 12px;
-	cursor: move;
-	user-select: none;
-	color: var(--text-normal);
-	padding-right: 30px;
-	/* Space for minimize button */
-	position: relative;
-}
-
-.rag-progress-minimize {
-	position: absolute;
-	right: 0;
-	top: 0;
-	cursor: pointer;
-	width: 20px;
-	height: 20px;
-	text-align: center;
-	line-height: 18px;
-	border-radius: 3px;
-	font-weight: bold;
+.local-llm-confirm-change-label {
+	margin-top: var(--size-4-3);
 	color: var(--text-muted);
-	transition: background-color 0.15s ease;
+	font-size: var(--font-ui-small);
 }
 
-.rag-progress-minimize:hover {
-	background-color: var(--background-modifier-hover);
-	color: var(--text-normal);
+.local-llm-confirm-change-preview {
+	max-height: 240px;
+	overflow: auto;
+	white-space: pre-wrap;
+	word-break: break-word;
+	padding: var(--size-4-2);
+	border-radius: var(--radius-s);
+	background: var(--background-secondary);
+	font-size: var(--font-ui-small);
 }
 
-.rag-progress-message {
-	margin-bottom: 12px;
-	font-size: 14px;
-	color: var(--text-muted);
-	line-height: 1.4;
-}
-
-.rag-progress-container {
-	margin-bottom: 16px;
-}
-
-.rag-progress-container .progress-bar {
-	background: var(--background-modifier-border);
-	border-radius: 4px;
-	overflow: hidden;
-	height: 8px;
-}
-
-.rag-progress-container .progress-bar-line {
-	background: var(--interactive-accent);
-	height: 100%;
-	border-radius: 4px;
-	transition: width 0.3s ease;
-}
-
-.rag-progress-buttons {
-	display: flex;
-	justify-content: flex-end;
-	gap: 8px;
-}
-
-.rag-progress-buttons button {
-	padding: 6px 12px;
-	border-radius: 4px;
-	border: none;
-	font-size: 13px;
-	cursor: pointer;
-	transition: all 0.15s ease;
-}
-
-.rag-progress-buttons button.mod-warning {
-	background: var(--color-orange);
-	color: white;
-}
-
-.rag-progress-buttons button.mod-warning:hover {
-	background: var(--color-orange-hover);
-}
-
-.rag-progress-buttons button.mod-cta {
-	background: var(--interactive-accent);
-	color: var(--text-on-accent);
-}
-
-.rag-progress-buttons button.mod-cta:hover {
-	background: var(--interactive-accent-hover);
-}
-
-/* Animation for smooth entry */
-.rag-progress-floating-dialog {
-	animation: ragDialogSlideIn 0.3s ease-out;
-}
-
-@keyframes ragDialogSlideIn {
-	from {
-		transform: translateX(100%);
-		opacity: 0;
-	}
-
-	to {
-		transform: translateX(0);
-		opacity: 1;
-	}
-}
-
-/* Minimize state animation */
-.rag-progress-floating-dialog.minimized {
-	transition: width 0.2s ease, height 0.2s ease;
-}
-
-/* Make sure the dialog stays above everything */
-.rag-progress-floating-dialog {
-	z-index: 1001;
-}
-
-/* Dark mode adjustments */
-.theme-dark .rag-progress-floating-dialog {
-	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-}
-
-.theme-dark .rag-progress-floating-dialog:hover {
-	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-}
-
-/* Minimized state */
-.rag-progress-floating-dialog.minimized {
-	width: 200px !important;
-}
-
-.rag-progress-floating-dialog.minimized .rag-progress-content {
+/* Saved chats list (History button) */
+.local-llm-messages-hidden,
+.local-llm-history-hidden {
 	display: none;
 }
 
-/* Error state */
-.rag-progress-message.error {
-	color: var(--text-error) !important;
+.local-llm-history {
+	flex: 1;
+	overflow-y: auto;
+	padding: 10px;
 }
 
-/* RAG Status Area */
-.local-llm-rag-status-area {
-	border-top: 1px solid var(--background-modifier-border);
-	background: var(--background-secondary);
-	transition: all 0.3s ease;
-	overflow: hidden;
-}
-
-.local-llm-rag-status-hidden {
-	max-height: 0;
-	opacity: 0;
-}
-
-.local-llm-rag-status-visible {
-	max-height: 120px;
-	opacity: 1;
-}
-
-.local-llm-rag-status-visible.local-llm-rag-status-paused {
-	max-height: 180px;
-}
-
-.local-llm-rag-status-content {
-	padding: 12px 16px;
-}
-
-/* RAG Stats Display */
-.local-llm-rag-stats {
+.local-llm-history-top {
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	font-size: 13px;
-	color: var(--text-muted);
-}
-
-.local-llm-rag-stats-icon {
-	font-size: 14px;
-}
-
-.local-llm-rag-stats-text {
-	line-height: 1.4;
-}
-
-/* RAG Progress Display */
-.local-llm-rag-progress {
-	font-size: 13px;
-}
-
-.local-llm-rag-progress-header {
-	display: flex;
-	align-items: center;
-	gap: 8px;
+	justify-content: space-between;
 	margin-bottom: 8px;
-	font-weight: 500;
+}
+
+.local-llm-history-heading {
+	font-weight: var(--font-semibold);
 	color: var(--text-normal);
 }
 
-.local-llm-rag-progress-icon {
-	font-size: 14px;
-}
-
-.local-llm-rag-paused-pill {
-	margin-left: auto;
-	font-size: 10px;
-	line-height: 1;
-	padding: 3px 6px;
-	border-radius: 999px;
-	background: color-mix(in srgb, var(--color-orange) 25%, transparent);
-	color: var(--text-normal);
-	border: 1px solid color-mix(in srgb, var(--color-orange) 50%, transparent);
-}
-
-.local-llm-rag-progress-details {
-	margin-left: 22px;
-}
-
-.local-llm-rag-progress-message {
+.local-llm-history-empty {
 	color: var(--text-muted);
-	margin-bottom: 6px;
-	font-size: 12px;
+	padding: 8px 0;
 }
 
-.local-llm-rag-progress-bar-container {
-	background: var(--background-modifier-border);
-	border-radius: 8px;
-	height: 6px;
-	overflow: hidden;
+.local-llm-history-item {
+	display: flex;
+	align-items: stretch;
+	gap: 4px;
 	margin-bottom: 4px;
 }
 
-.local-llm-rag-progress-bar {
-	background: var(--interactive-accent);
-	height: 100%;
-	border-radius: 8px;
-	transition: width 0.3s ease;
+.local-llm-history-open {
+	flex: 1;
+	min-width: 0;
+	height: auto;
+	display: block;
+	text-align: left;
+	padding: 6px 8px;
+	white-space: normal;
 }
 
-.local-llm-rag-progress-percentage {
-	font-size: 11px;
+.local-llm-history-item.is-current .local-llm-history-open {
+	border-color: var(--interactive-accent);
+}
+
+.local-llm-history-title {
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.local-llm-history-meta {
+	font-size: var(--font-ui-smaller);
 	color: var(--text-muted);
-	text-align: right;
 }
 
-.local-llm-rag-progress-footer {
-	margin-top: 8px;
+.local-llm-history-delete {
+	height: auto;
+	padding: 0 8px;
+}
+
+.local-llm-history-actions {
 	display: flex;
-	justify-content: flex-end;
+	gap: 6px;
+}
+
+.local-llm-history-retention {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 10px;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+/* History sits next to New chat, on the right */
+.local-llm-header-buttons .local-llm-history-button {
+	margin-left: auto;
+}
+
+.local-llm-header-buttons .local-llm-history-button + .local-llm-new-chat-button {
+	margin-left: 0;
+}
+
+.local-llm-history-button {
+	background: none;
+	border: 1px solid var(--background-modifier-border);
+	padding: 4px 8px;
+	cursor: pointer;
+	color: var(--text-normal);
+}
+
+.local-llm-history-button:hover {
+	background-color: var(--background-modifier-hover);
+	border-color: var(--interactive-accent);
+}
+
+/* Review request modal */
+.local-llm-review-modal {
+	max-width: 440px;
+	text-align: center;
+}
+
+.local-llm-review-modal .modal-content {
+	display: flex;
+	flex-direction: column;
 	align-items: center;
 	gap: 8px;
+	padding: 8px 8px 4px;
 }
 
-.local-llm-rag-retry-button {
+.local-llm-review-modal-stars {
+	font-size: 34px;
+	letter-spacing: 4px;
+	line-height: 1;
+	color: #f5b301;
+	margin-top: 4px;
+}
+
+.local-llm-review-modal-title {
+	margin: 4px 0 0;
+	font-size: 22px;
+}
+
+.local-llm-review-modal-body {
+	margin: 0;
+	color: var(--text-muted);
+	line-height: 1.5;
+}
+
+.local-llm-review-modal-actions {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.local-llm-review-modal-actions button {
+	width: 100%;
+	height: auto;
+	padding: 10px 16px;
+	font-size: 15px;
+}
+
+.local-llm-review-modal-primary {
+	font-weight: 600;
+}
+
+.local-llm-review-modal-footer {
+	display: flex;
+	justify-content: center;
+	gap: 16px;
+	margin-top: 6px;
+}
+
+.local-llm-review-modal-footer .local-llm-review-modal-link {
+	background: none;
+	border: none;
+	box-shadow: none;
+	padding: 4px;
+	height: auto;
 	font-size: 12px;
-	padding: 4px 10px;
-	line-height: 1.2;
+	color: var(--text-faint);
+	cursor: pointer;
+}
+
+.local-llm-review-modal-footer .local-llm-review-modal-link:hover {
+	color: var(--text-muted);
+	text-decoration: underline;
 }

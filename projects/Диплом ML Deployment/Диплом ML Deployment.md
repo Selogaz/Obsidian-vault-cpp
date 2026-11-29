@@ -1,6 +1,6 @@
 ---
 tags:
-  - status/hold
+  - status/drop
   - project/longform
   - priority/normal
   - category/computer_science
@@ -10,7 +10,7 @@ aliases:
   - thesis ml deployment
 description:
 addition:
-status: ❄
+status: ⬛
 priority: ◽
 category:
   - "[[computer science]]"
