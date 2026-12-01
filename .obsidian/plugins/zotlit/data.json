@@ -1,6 +1,6 @@
 {
   "__VERSION__": 11,
-  "release.previous-version": "2.2.4",
+  "release.previous-version": "2.3.0-beta.0",
   "template.folder": "templates/create/sources/zotero",
   "note.frontmatter-fields": [
     {
@@ -129,7 +129,39 @@
       "note.import-annotations-as-template": false
     }
   },
-  "note.template-conversion-pending": true,
-  "welcome.dismissed": false,
-  "welcome.requested": true
+  "note.template-conversion-pending": false,
+  "welcome.steps-shown": false,
+  "welcome.dismissed": true,
+  "welcome.requested": false,
+  "note.template-conversion-result": {
+    "document": "templates/create/sources/zotero/zotlit-profile.default.md",
+    "trashed": 4,
+    "pendingCleanup": []
+  },
+  "library.document": {
+    "node": {
+      "kind": "library",
+      "library": {
+        "type": "personal"
+      }
+    },
+    "facets": [],
+    "tags": [],
+    "search": "",
+    "sort": [],
+    "card": {
+      "allFields": false,
+      "annotations": false
+    },
+    "expanded": [],
+    "treeWidth": 246
+  },
+  "reader.annotation-colors": {
+    "highlight": "#5fb236"
+  },
+  "reader.recent-colors": [
+    "#5fb236"
+  ],
+  "log.level": "info",
+  "log.to-file": false
 }

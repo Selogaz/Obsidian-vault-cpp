@@ -97,6 +97,19 @@ var zhCN = {
   "Callouts in Live Preview follow the same rule now: a duplicate inside a callout is no longer linked just because the callout keeps its own small ledger, and the body keeps counting after the callout.": "\u5B9E\u65F6\u9884\u89C8\u91CC\u7684 callout \u4E5F\u9075\u5B88\u540C\u4E00\u89C4\u5219\uFF1Acallout \u5185\u91CD\u590D\u7684\u8BCD\u4E0D\u518D\u5168\u90E8\u94FE\u63A5\uFF0Ccallout \u4E4B\u540E\u7684\u6B63\u6587\u4E5F\u4E0D\u4F1A\u91CD\u65B0\u5F00\u59CB\u8BA1\u6570\u3002",
   'A heading line is no longer counted as the "first occurrence": its own link is never rendered, so counting it used to swallow the first real body link.': "\u6807\u9898\u884C\u4E0D\u518D\u7B97\u4F5C\u300C\u7B2C\u4E00\u6B21\u51FA\u73B0\u300D\uFF1A\u6807\u9898\u884C\u672C\u8EAB\u4E0D\u4F1A\u6E32\u67D3\u6210\u94FE\u63A5\uFF0C\u8FC7\u53BB\u628A\u5B83\u7B97\u8FDB\u53BB\u4F1A\u541E\u6389\u6B63\u6587\u91CC\u771F\u6B63\u7684\u7B2C\u4E00\u6B21\u51FA\u73B0\u3002",
   "Faster: the duplicate check no longer rebuilds a ledger per block; it reads the note once and reuses that until the text changes.": "\u66F4\u5FEB\uFF1A\u91CD\u590D\u5224\u5B9A\u4E0D\u518D\u6309\u5757\u91CD\u5EFA\u8D26\u672C\uFF0C\u800C\u662F\u8BFB\u4E00\u6B21\u5168\u6587\u5E76\u7F13\u5B58\uFF0C\u6587\u672C\u4E0D\u53D8\u5C31\u4E0D\u91CD\u7B97\u3002",
+  "Callouts: a short keyword (three characters, common in Japanese) was linked on every line instead of once - the lookup skipped anything shorter than four characters.": "callout\uFF1A\u4E09\u4E2A\u5B57\u7684\u5173\u952E\u8BCD\uFF08\u65E5\u6587\u91CC\u5F88\u5E38\u89C1\uFF09\u4F1A\u5728\u6BCF\u4E00\u884C\u90FD\u751F\u6210\u94FE\u63A5\u2014\u2014\u67E5\u627E\u65F6\u8DF3\u8FC7\u4E86\u5C11\u4E8E\u56DB\u4E2A\u5B57\u7684\u5185\u5BB9\u3002",
+  "Callouts: a line starting with a space lost its link, because the position was computed from the trimmed text while the match offset was not.": "callout\uFF1A\u884C\u9996\u5E26\u7A7A\u683C\u7684\u53E5\u5B50\u4F1A\u4E22\u94FE\u63A5\u2014\u2014\u5B9A\u4F4D\u7528\u7684\u662F\u53BB\u6389\u7A7A\u767D\u7684\u6587\u672C\uFF0C\u800C\u5339\u914D\u4F4D\u7F6E\u6CA1\u6709\u53BB\u7A7A\u767D\u3002",
+  "Callouts: identical lines all pointed at the first of them, so a link could move to another line after the callout was rendered.": "callout\uFF1A\u5185\u5BB9\u76F8\u540C\u7684\u884C\u5168\u90E8\u6307\u5411\u7B2C\u4E00\u5904\uFF0C\u6E32\u67D3\u5B8C\u6210\u540E\u94FE\u63A5\u53EF\u80FD\u8DF3\u5230\u53E6\u4E00\u884C\u3002",
+  "Callout text is now located in the note by searching forward from the previous line, so short words, leading spaces and repeated lines behave exactly like body text.": "callout \u6587\u672C\u73B0\u5728\u4ECE\u4E0A\u4E00\u5904\u7684\u4F4D\u7F6E\u7EE7\u7EED\u5F80\u540E\u5B9A\u4F4D\uFF0C\u77ED\u8BCD\u3001\u884C\u9996\u7A7A\u683C\u3001\u91CD\u590D\u884C\u90FD\u4E0E\u6B63\u6587\u8868\u73B0\u4E00\u81F4\u3002",
+  "Maintenance release: nothing changes on screen. The two remaining warnings from the community review are cleared - the reading-view path now narrows its editor view with instanceof instead of a type cast, so nothing in it is any-typed any more.": "\u7EF4\u62A4\u7248\u672C\uFF1A\u754C\u9762\u65E0\u53D8\u5316\u3002\u793E\u533A\u5BA1\u6838\u5269\u4E0B\u7684\u4E24\u6761\u8B66\u544A\u5DF2\u6E05\u9664\u2014\u2014\u9605\u8BFB\u89C6\u56FE\u6539\u4E3A\u7528 instanceof \u6536\u7A84\u7F16\u8F91\u5668\u89C6\u56FE\u7684\u7C7B\u578B\uFF0C\u4E0D\u518D\u6709 any \u7C7B\u578B\u3002",
+  "A leftover unused import and a dead settings flag were removed along the way.": "\u987A\u5E26\u5220\u6389\u4E86\u4E00\u4E2A\u672A\u4F7F\u7528\u7684\u5BFC\u5165\u548C\u4E00\u4E2A\u5DF2\u5E9F\u5F03\u7684\u8BBE\u7F6E\u6807\u5FD7\u3002",
+  "Maintenance release: nothing changes on screen. One callout helper used String.prototype.trimStart, which the review environment does not declare in its lib - there it resolves to an error type and produced the two remaining no-unsafe-* warnings. It is replaced by a regex that counts the same leading whitespace.": "\u7EF4\u62A4\u7248\u672C\uFF1A\u754C\u9762\u65E0\u53D8\u5316\u3002callout \u91CC\u6709\u4E00\u5904\u7528\u4E86 String.prototype.trimStart\uFF0C\u5BA1\u6838\u73AF\u5883\u7684 lib \u6CA1\u6709\u58F0\u660E\u5B83\uFF0C\u5728\u90A3\u8FB9\u4F1A\u662F error \u7C7B\u578B\uFF0C\u4E8E\u662F\u62A5\u51FA\u6700\u540E\u4E24\u6761 no-unsafe-* \u8B66\u544A\u3002\u73B0\u5DF2\u6539\u4E3A\u7528\u6B63\u5219\u7EDF\u8BA1\u540C\u6837\u7684\u524D\u5BFC\u7A7A\u767D\u3002",
+  "Behaviour is unchanged: the same whitespace (including the ideographic space) is skipped.": "\u884C\u4E3A\u4E0D\u53D8\uFF1A\u8DF3\u8FC7\u7684\u7A7A\u767D\u4E0E\u539F\u6765\u4E00\u81F4\uFF08\u542B\u5168\u89D2\u7A7A\u683C\uFF09\u3002",
+  "Fixed a regression from 1.24.33: a keyword already linked in the body was linked again inside a bold bullet of a callout (Live Preview). Bold text is rendered after the list items, so the forward lookup had already passed it and gave up - it now falls back to the start of the note.": "\u4FEE\u590D 1.24.33 \u5F15\u5165\u7684\u56DE\u5F52\uFF1A\u6B63\u6587\u5DF2\u7ECF\u94FE\u8FC7\u7684\u8BCD\uFF0C\u5728 callout \u7684\u52A0\u7C97\u5217\u8868\u9879\u91CC\u4F1A\u88AB\u518D\u94FE\u4E00\u6B21\u3002\u539F\u56E0\u662F\u52A0\u7C97\u5185\u5BB9\u5728\u5217\u8868\u9879\u4E4B\u540E\u624D\u5904\u7406\uFF0C\u5F80\u540E\u67E5\u627E\u5DF2\u7ECF\u8D8A\u8FC7\u5B83\u2014\u2014\u73B0\u5728\u4F1A\u9000\u56DE\u7B14\u8BB0\u5F00\u5934\u518D\u627E\u3002",
+  "Nothing else changes: the earlier callout fixes (short keywords, leading spaces, repeated lines) still hold.": "\u5176\u4F59\u4E0D\u53D8\uFF1A\u4E4B\u524D\u4FEE\u597D\u7684 callout \u95EE\u9898\uFF08\u77ED\u8BCD\u3001\u884C\u9996\u7A7A\u683C\u3001\u91CD\u590D\u884C\uFF09\u5747\u65E0\u56DE\u9000\u3002",
+  '"Only link once" now behaves the same in the reading view and the editor: the reading view decides from the note text as well, so a keyword repeated in a later paragraph, a callout, a short word or a line starting with a space is linked exactly where the editor links it.': "\u300C\u53EA\u94FE\u4E00\u6B21\u300D\u5728\u9605\u8BFB\u89C6\u56FE\u4E0E\u7F16\u8F91\u89C6\u56FE\u7684\u8868\u73B0\u73B0\u5728\u5B8C\u5168\u4E00\u81F4\uFF1A\u9605\u8BFB\u89C6\u56FE\u4E5F\u6309\u6574\u7BC7\u7B14\u8BB0\u6587\u672C\u5224\u65AD\uFF0C\u8DE8\u6BB5\u91CD\u590D\u3001callout\u3001\u77ED\u8BCD\u3001\u884C\u9996\u7A7A\u683C\u7684\u94FE\u63A5\u4F4D\u7F6E\u90FD\u4E0E\u7F16\u8F91\u89C6\u56FE\u76F8\u540C\u3002",
+  'The reading view no longer keeps its own "already linked" ledger. That bookkeeping is what occasionally made a whole note render without any link, so it is gone.': "\u9605\u8BFB\u89C6\u56FE\u4E0D\u518D\u7EF4\u62A4\u81EA\u5DF1\u7684\u300C\u5DF2\u94FE\u63A5\u300D\u8BB0\u8D26\uFF1B\u8FD9\u5957\u8BB0\u8D26\u4E5F\u662F\u6B64\u524D\u300C\u6574\u7BC7\u7B14\u8BB0\u4E00\u4E2A\u94FE\u63A5\u90FD\u6CA1\u6709\u300D\u7684\u6765\u6E90\uFF0C\u73B0\u5DF2\u79FB\u9664\u3002",
+  "Nothing changes in the editor, and callouts in Live Preview keep their text-based lookup.": "\u7F16\u8F91\u89C6\u56FE\u65E0\u6539\u52A8\uFF1B\u5B9E\u65F6\u9884\u89C8\u91CC\u7684 callout \u4ECD\u4F7F\u7528\u539F\u6765\u7684\u6587\u672C\u5B9A\u4F4D\u65B9\u5F0F\u3002",
   'When enabled, body text can link to the headings of the note it is written in, independently of "Exclude self-links to the current note". A heading line still never links to its own note. Requires "Include headers".': "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF0C\u4E0E\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u4E92\u4E0D\u5F71\u54CD\u3002\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002\u6B64\u9879\u9700\u8981\u5F00\u542F\u300C\u5305\u542B\u6807\u9898\u300D\u3002",
   "When enabled, body text can link to the headings of the note it is written in. A heading line still never links to its own note.": "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF1B\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002",
   'When enabled, body text can link to the headings of the note it is written in. A heading line still never links to its own note. Requires "Include headers", and has no effect while "Exclude self-links to the current note" is on.': "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF1B\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002\u6B64\u9879\u9700\u8981\u5F00\u542F\u300C\u5305\u542B\u6807\u9898\u300D\uFF0C\u5E76\u4E14\u5728\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u5F00\u542F\u65F6\u4E0D\u751F\u6548\u3002",
@@ -4356,6 +4369,42 @@ function isFirstOccurrence(ctx, from, keyword) {
   }
   return true;
 }
+var lineOffsets = /* @__PURE__ */ new Map();
+function lineStartOffset(text, line) {
+  let offsets = lineOffsets.get(text);
+  if (!offsets) {
+    if (lineOffsets.size > 8)
+      lineOffsets.clear();
+    offsets = [0];
+    for (let i = 0; i < text.length; i++) {
+      if (text.charCodeAt(i) === 10)
+        offsets.push(i + 1);
+    }
+    lineOffsets.set(text, offsets);
+  }
+  const index = Math.max(0, Math.min(line, offsets.length - 1));
+  return offsets[index];
+}
+function containsAcceptedOccurrence(text, keyword, settings) {
+  if (keyword.length === 0 || text.length === 0)
+    return false;
+  const caseSensitive = settings.matchCaseSensitive;
+  const haystack = caseSensitive ? text : text.toLowerCase();
+  const needle = caseSensitive ? keyword : keyword.toLowerCase();
+  let index = haystack.indexOf(needle);
+  while (index !== -1) {
+    const end = index + needle.length;
+    const before = index === 0 ? "" : text[index - 1];
+    const after = end >= text.length ? "" : text[end];
+    const startsAtWordBoundary = index === 0 || PrefixTree.checkWordBoundary(before);
+    const endsAtWordBoundary = end >= text.length || PrefixTree.checkWordBoundary(after);
+    if (PrefixTree.shouldAcceptWordMatch(settings, needle, startsAtWordBoundary, endsAtWordBoundary)) {
+      return true;
+    }
+    index = haystack.indexOf(needle, index + 1);
+  }
+  return false;
+}
 function isExcluded(ctx, from, to) {
   return ctx.excluded.search([from, Math.max(from, to - 1)]).length > 0;
 }
@@ -4407,6 +4456,40 @@ var _GlossaryLinker = class extends import_obsidian7.MarkdownRenderChild {
       return fresh();
     existing.at = now;
     return existing;
+  }
+  resolveSectionInfo() {
+    let el = this.containerEl;
+    for (let depth = 0; depth < 4 && el; depth++, el = el.parentElement) {
+      const info = this.ctx.getSectionInfo(el);
+      if (info)
+        return { info, root: el };
+    }
+    return null;
+  }
+  static locateCalloutText(text, sourcePath, probe) {
+    var _a2;
+    const now = Date.now();
+    let state = _GlossaryLinker.calloutScan.get(sourcePath);
+    if (!state || state.text !== text || now - state.at > 400) {
+      state = { text, cursor: 0, at: now };
+      _GlossaryLinker.calloutScan.set(sourcePath, state);
+    }
+    state.at = now;
+    const findFrom = (from) => {
+      let index2 = text.indexOf(probe, from);
+      while (index2 !== -1) {
+        const lineStart = text.lastIndexOf("\n", index2 - 1) + 1;
+        if (/^\s*>/.test(text.slice(lineStart, index2 + 1)))
+          return index2;
+        index2 = text.indexOf(probe, index2 + 1);
+      }
+      return null;
+    };
+    const index = (_a2 = findFrom(state.cursor)) != null ? _a2 : findFrom(0);
+    if (index === null)
+      return null;
+    state.cursor = Math.max(state.cursor, index + probe.length);
+    return index;
   }
   clearExistingLinks() {
     const virtualLinks = this.containerEl.querySelectorAll(".virtual-link");
@@ -4496,7 +4579,7 @@ var _GlossaryLinker = class extends import_obsidian7.MarkdownRenderChild {
     return entry.prefix + (targetNode.textContent || "").slice(0, targetOffset);
   }
   onload() {
-    var _a2, _b2, _c, _d, _e, _f, _g;
+    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j;
     if (!this.settings.linkerActivated) {
       this.clearExistingLinks();
       return;
@@ -4532,12 +4615,6 @@ var _GlossaryLinker = class extends import_obsidian7.MarkdownRenderChild {
     const shared = this.sharedFor(this.ctx.sourcePath);
     const linkedFiles = shared.linkedFiles;
     const explicitlyLinkedFiles = shared.explicitlyLinkedFiles;
-    const linkedTargets = /* @__PURE__ */ new Set();
-    (_d = this.containerEl.closest(".markdown-preview-view")) == null ? void 0 : _d.querySelectorAll(".virtual-link a").forEach((anchor) => {
-      const raw = getVirtualLinkRawPath(anchor);
-      if (raw)
-        linkedTargets.add(raw);
-    });
     const realLinks = this.containerEl.querySelectorAll("a.internal-link");
     realLinks.forEach((a) => {
       const href = a.getAttribute("href") || "";
@@ -4550,7 +4627,7 @@ var _GlossaryLinker = class extends import_obsidian7.MarkdownRenderChild {
     for (const tag of tags) {
       const nodeList = Array.from(this.containerEl.getElementsByTagName(tag));
       for (let index = 0; index <= nodeList.length; index++) {
-        const item = index === nodeList.length ? this.containerEl : (_e = nodeList[index]) != null ? _e : null;
+        const item = index === nodeList.length ? this.containerEl : (_d = nodeList[index]) != null ? _d : null;
         if (!item || item.closest(".virtual-link")) {
           continue;
         }
@@ -4666,8 +4743,8 @@ var _GlossaryLinker = class extends import_obsidian7.MarkdownRenderChild {
                         return false;
                       }
                     });
-                    const bestOffset = (_f = scored == null ? void 0 : scored.bestOffset) != null ? _f : -1;
-                    const bestResults = (_g = scored == null ? void 0 : scored.bestResults) != null ? _g : null;
+                    const bestOffset = (_e = scored == null ? void 0 : scored.bestOffset) != null ? _e : -1;
+                    const bestResults = (_f = scored == null ? void 0 : scored.bestResults) != null ? _f : null;
                     if (bestOffset >= 0) {
                       emitWinner: {
                         const offset = bestOffset;
@@ -4800,21 +4877,24 @@ var _GlossaryLinker = class extends import_obsidian7.MarkdownRenderChild {
             if (this.settings.excludeLinksToRealLinkedFiles) {
               matches = VirtualMatch.filterAlreadyLinked(matches, explicitlyLinkedFiles);
             }
-            if (this.settings.onlyLinkOnce) {
+            const section = this.settings.onlyLinkOnce ? this.resolveSectionInfo() : null;
+            if (this.settings.onlyLinkOnce && !section) {
+              const nodeText = (_g = childNode.textContent) != null ? _g : "";
+              const probe = nodeText.trim().slice(0, 40);
               const owner = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((view) => {
                 var _a3;
-                return ((_a3 = view.file) == null ? void 0 : _a3.path) === this.ctx.sourcePath;
+                return view instanceof import_obsidian7.MarkdownView && ((_a3 = view.file) == null ? void 0 : _a3.path) === this.ctx.sourcePath;
               });
-              if (owner == null ? void 0 : owner.editor) {
+              if (probe.length > 0 && owner) {
                 const text2 = owner.editor.getValue();
-                const probe = (childNode.textContent || "").trim().slice(0, 30);
-                const at = probe.length >= 4 ? text2.indexOf(probe) : -1;
-                const lineStart = at > 0 ? text2.lastIndexOf("\n", at - 1) + 1 : 0;
-                if (at >= 0 && /^\s*>\s?/.test(text2.slice(lineStart, at + 40))) {
+                const located = _GlossaryLinker.locateCalloutText(text2, this.ctx.sourcePath, probe);
+                if (located !== null) {
                   const cache = _GlossaryLinker.firstOccurrenceCache;
                   const ctx = cache && cache.text === text2 ? cache.ctx : buildFirstOccurrenceContext(text2, this.settings);
                   _GlossaryLinker.firstOccurrenceCache = { text: text2, ctx };
-                  matches = matches.filter((match) => isFirstOccurrence(ctx, at + match.from, match.originText));
+                  const leading = (_i = (_h = nodeText.match(/^\s*/)) == null ? void 0 : _h[0].length) != null ? _i : 0;
+                  const base = located - leading;
+                  matches = matches.filter((match) => isFirstOccurrence(ctx, base + match.from, match.originText));
                 }
               }
             }
@@ -4825,8 +4905,20 @@ var _GlossaryLinker = class extends import_obsidian7.MarkdownRenderChild {
                 return match.files.length > 0;
               });
             }
-            if (this.settings.onlyLinkOnce) {
-              matches = matches.filter((match) => !match.targetKeys().every((key) => linkedTargets.has(key)));
+            if (this.settings.onlyLinkOnce && section) {
+              const text2 = section.info.text;
+              const cache = _GlossaryLinker.firstOccurrenceCache;
+              const ctx = cache && cache.text === text2 ? cache.ctx : buildFirstOccurrenceContext(text2, this.settings);
+              _GlossaryLinker.firstOccurrenceCache = { text: text2, ctx };
+              const sectionStart = lineStartOffset(text2, section.info.lineStart);
+              const nodeText = (_j = childNode.textContent) != null ? _j : "";
+              const prefixBefore = this.getTextBeforeNode(section.root, childNode, 0);
+              matches = matches.filter((match) => {
+                if (!isFirstOccurrence(ctx, sectionStart, match.originText))
+                  return false;
+                const prefix = prefixBefore + nodeText.slice(0, match.from);
+                return !containsAcceptedOccurrence(prefix, match.originText, this.settings);
+              });
             }
             matches = VirtualMatch.filterOverlapping(matches, this.settings.onlyLinkOnce, excludedIntervalTree);
             if (internalMatches.length > 0) {
@@ -4867,6 +4959,7 @@ var _GlossaryLinker = class extends import_obsidian7.MarkdownRenderChild {
 var GlossaryLinker = _GlossaryLinker;
 GlossaryLinker.sharedTtlMs = 250;
 GlossaryLinker.firstOccurrenceCache = null;
+GlossaryLinker.calloutScan = /* @__PURE__ */ new Map();
 GlossaryLinker.sharedSets = /* @__PURE__ */ new Map();
 
 // linker/liveLinker.ts
@@ -6307,7 +6400,6 @@ var LinkerSettingTab = class extends import_obsidian10.PluginSettingTab {
     }
   }
   async setControlValue(key, value) {
-    let needsFullUpdate = false;
     switch (key) {
       case "useWikilinks":
         await this.plugin.updateSettings({ useMarkdownLinks: !value });
@@ -6422,11 +6514,7 @@ var LinkerSettingTab = class extends import_obsidian10.PluginSettingTab {
       default:
         await this.plugin.updateSettings({ [key]: value });
     }
-    if (needsFullUpdate) {
-      this.update();
-    } else {
-      this.refreshDomState();
-    }
+    this.refreshDomState();
   }
   splitLines(value) {
     return value.split("\n").map((x) => x.trim()).filter((x) => x.length > 0);
@@ -6871,12 +6959,11 @@ var LinkerSettingTab = class extends import_obsidian10.PluginSettingTab {
 
 // src/whatsNew.ts
 var import_obsidian11 = require("obsidian");
-var WHATS_NEW_VERSION = "1.24.32";
+var WHATS_NEW_VERSION = "1.24.37";
 var WHATS_NEW = [
-  '"Only link once" is now decided from the whole note instead of the current screen: an occurrence is kept only when no earlier occurrence of the same keyword exists in the document, so scrolling no longer makes links appear and disappear, and two occurrences a few screens apart are not both linked.',
-  "Callouts in Live Preview follow the same rule now: a duplicate inside a callout is no longer linked just because the callout keeps its own small ledger, and the body keeps counting after the callout.",
-  'A heading line is no longer counted as the "first occurrence": its own link is never rendered, so counting it used to swallow the first real body link.',
-  "Faster: the duplicate check no longer rebuilds a ledger per block; it reads the note once and reuses that until the text changes."
+  '"Only link once" now behaves the same in the reading view and the editor: the reading view decides from the note text as well, so a keyword repeated in a later paragraph, a callout, a short word or a line starting with a space is linked exactly where the editor links it.',
+  'The reading view no longer keeps its own "already linked" ledger. That bookkeeping is what occasionally made a whole note render without any link, so it is gone.',
+  "Nothing changes in the editor, and callouts in Live Preview keep their text-based lookup."
 ];
 var WhatsNewModal = class extends import_obsidian11.Modal {
   constructor(app, version) {

@@ -5,16 +5,18 @@ filters:
     - '!file.inFolder("files")'
     - '!file.inFolder("home")'
 formulas:
-  fm_out: this.file.properties.values() .map(list(value)).flat() .map(value.toString()) .filter(value.contains("[[")) .map(link(value)) .map(file(value)) .contains(file)
+  fm_out: this.formula.fm_links.contains(file)
   in_any: file.links.contains(this.file)
   out_any: this.file.links.contains(file)
-  out_2hop: this.file.links.filter(file(value).links.contains(file)).length > 0
+  out_2hop: this.formula.outgoing_second_hop.contains(file)
   in_2hop: file.links.filter(file(value).links.contains(this.file)).length > 0
   is_2hop: (file.inFolder("base") || file.inFolder("sources") || file.inFolder("projects")) && !formula.in_any && !formula.out_any && !formula.fm_out && (formula.out_2hop || formula.in_2hop)
   is_milestone: list(milestone).contains(this.file)
   rank: if(formula.fm_out, -1, if(formula.is_milestone, 0, if(formula.in_any && formula.out_any, 1, if(formula.in_any, 2, if(formula.out_any, 3, 4)))))
   icon: if(formula.fm_out, "📋️", if(formula.is_milestone, "📍", if(formula.in_any && formula.out_any, "🖇️", if(formula.in_any, "🔽", if(formula.out_any, "⬆️", "🥢")))))
   pseudo_random: random()
+  fm_links: file.properties.values() .map(list(value)).flat() .map(value.toString()) .filter(value.contains("[[")) .map(link(value)) .map(file(value))
+  outgoing_second_hop: file.links.map(file(value).links).flat()
 properties:
   formula.icon:
     displayName: 🔗
@@ -54,12 +56,7 @@ views:
       formula.icon: 1
   - type: structure
     name: 🌳 structure
-    filters:
-      or:
-        - file.inFolder("base/categories")
-        - file.inFolder("base/_meta-notes")
-        - file.inFolder("base/_problems")
-        - file.inFolder("base/_hierarchy")
+    filters: /^(base\/categories|base\/_meta\-notes|base\/_problems|base\/_hierarchy)\//.matches(file.path)
     layout: outline
     inherit:
       - category
@@ -89,16 +86,7 @@ views:
           Hierarchy: file.backlinks
   - type: table
     name: 🎲 random
-    filters:
-      or:
-        - file.inFolder("base/_hierarchy")
-        - file.inFolder("base/_meta-notes")
-        - file.inFolder("base/_problems")
-        - file.inFolder("base/contacts")
-        - file.inFolder("base/notes")
-        - file.inFolder("base/productions")
-        - file.inFolder("sources")
-        - file.inFolder("projects")
+    filters: /^(base\/_hierarchy|base\/_meta\-notes|base\/_problems|base\/contacts|base\/notes|base\/productions|sources|projects)\//.matches(file.path)
     order:
       - file.name
     sort:
@@ -122,9 +110,7 @@ views:
     name: ➕️ addition
     filters:
       and:
-        - or:
-            - file.hasTag("mark/addition")
-            - file.hasTag("mark/log")
+        - file.hasTag("mark/addition", "mark/log")
         - or:
             - file.hasLink(this.asLink())
             - this.file.hasLink(file.asLink())

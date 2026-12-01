@@ -1,9 +1,6 @@
 filters:
   and:
-    - or:
-        - file.inFolder("base/contacts")
-        - file.inFolder("base/creators")
-        - file.inFolder("base/productions")
+    - /^(base\/contacts|base\/creators|base\/productions)\//.matches(file.path)
     - or:
         - '!this.file.hasTag("system/category")'
         - or:

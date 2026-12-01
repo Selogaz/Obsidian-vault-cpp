@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "phone": [
+    {
+      "kind": "native",
+      "id": "back",
+      "visible": true
+    },
+    {
+      "kind": "native",
+      "id": "forward",
+      "visible": true
+    },
+    {
+      "kind": "custom",
+      "id": "custom-mwt1g49z-6m3b2k",
+      "commandId": "obsidian-another-quick-switcher:search-command_landmark-search",
+      "icon": "lucide-search",
+      "label": "Another Quick Switcher: Landmark search",
+      "visible": true
+    },
+    {
+      "kind": "native",
+      "id": "quick-switcher",
+      "visible": false
+    },
+    {
+      "kind": "custom",
+      "id": "custom-mwt1gnwy-ceuhqk",
+      "commandId": "quickadd:choice:fb471f8f-0e4b-4fd1-abe3-813e58c23797",
+      "icon": "lucide-check",
+      "label": "QuickAdd: ✅ add `#task/inbox`",
+      "visible": true
+    },
+    {
+      "kind": "native",
+      "id": "new-tab",
+      "visible": true
+    },
+    {
+      "kind": "native",
+      "id": "tabs",
+      "visible": true
+    },
+    {
+      "kind": "native",
+      "id": "menu",
+      "visible": true
+    }
+  ],
+  "tablet": [
+    {
+      "kind": "native",
+      "id": "back",
+      "visible": false
+    },
+    {
+      "kind": "native",
+      "id": "forward",
+      "visible": false
+    },
+    {
+      "kind": "native",
+      "id": "quick-switcher",
+      "visible": false
+    },
+    {
+      "kind": "native",
+      "id": "new-tab",
+      "visible": false
+    },
+    {
+      "kind": "native",
+      "id": "tabs",
+      "visible": false
+    },
+    {
+      "kind": "native",
+      "id": "menu",
+      "visible": false
+    }
+  ]
+}

@@ -10,9 +10,11 @@
 }
 
 /* HIDE ELEMENTS */
-/* Hide the tab strip when there's only one tab */
-body:not(.is-mobile) .mod-root
-	.workspace-tab-header-container:not(:has(.workspace-tab-header + .workspace-tab-header)),
+/* Hide a lone tab only when the central workspace has one unsplit tab group.
+   Root resize handles are <hr>; :only-of-type counts the group <div>s.
+   Keep the existing :has() tab count: Obsidian exposes no single-tab class. */
+body:not(.is-mobile) .mod-root > :where(.workspace-tabs:only-of-type)
+	> .workspace-tab-header-container:not(:has(.workspace-tab-header + .workspace-tab-header)),
 /* status bar */
 .status-bar-item.plugin-backlink.mod-clickable,
 .status-bar-item.plugin-properties.mod-clickable,
@@ -44,6 +46,13 @@ body:not(.is-mobile) .mod-root
 /* just simple calendar help */
 .jsc-status,
 .jsc-help,
+/* calendar */
+#calendar-container .hollow,
+/* ZotLit library tree: hide library and folder icons, keep expand arrows. */
+.zt-library-view [data-library-tree] :is(
+  [data-library-icon='library'],
+  [data-library-icon='folder']
+),
 /* properties */
 [data-property-key='sr-due'],
 [data-property-key='sr-interval'],
@@ -71,8 +80,4 @@ body:not(.is-mobile) .mod-root
 .menu-group:has(.menu-item:not(.custom-menu-hide-item))
   + .menu-separator:has(~ .menu-group .menu-item:not(.custom-menu-hide-item)) {
   display: block !important;
-}
-
-#calendar-container .hollow {
-  display: none;
 }

@@ -16,7 +16,7 @@ problem:
 icon: 🧬
 color: "#b089c4"
 created: 2026-03-21T00:00:00+07:00
-updated: 2026-03-21T00:00:00+07:00
+updated: 2026-12-01T00:10:53+04:00
 ---
 
 # Roadmap: MLOps
@@ -33,32 +33,37 @@ MLOps объединяет DevOps практики с ML спецификой. �
 ## Что изучать
 
 ### ML Monitoring (Неделя 1-3)
+
 - [ ] Data drift detection
 - [ ] Model drift
 - [ ] Feature drift
 - [ ] Evidently AI
 
 ### Metrics & Logging (Неделя 4-5)
+
 - [ ] Prometheus metrics for ML
-  - Latency
-  - Throughput
-  - Prediction distribution
+	- Latency
+	- Throughput
+	- Prediction distribution
 - [ ] Structured logging
 - [ ] Distributed tracing (Jaeger)
 
 ### Alerting (Неделя 6-7)
+
 - [ ] Prometheus Alertmanager
 - [ ] Anomaly detection
 - [ ] SLA/SLO definitions
 - [ ] Incident response
 
 ### ML Pipelines (Неделя 8-10)
+
 - [ ] Kubeflow Pipelines
 - [ ] Airflow for ML
 - [ ] ZenML
 - [ ] Pipeline orchestration
 
 ### Experiment Tracking (Неделя 11-12)
+
 - [ ] MLflow
 - [ ] Weights & Biases
 - [ ] Neptune
@@ -66,27 +71,27 @@ MLOps объединяет DevOps практики с ML спецификой. �
 
 ## Tools
 
-| Category | Tools |
-|----------|-------|
+| Category   | Tools                          |
+|------------|--------------------------------|
 | Monitoring | Prometheus, Grafana, Evidently |
-| Logging | ELK Stack, Loki |
-| Tracing | Jaeger, Zipkin |
-| Pipelines | Kubeflow, Airflow, ZenML |
-| Experiment | MLflow, W&B |
+| Logging    | ELK Stack, Loki                |
+| Tracing    | Jaeger, Zipkin                 |
+| Pipelines  | Kubeflow, Airflow, ZenML       |
+| Experiment | MLflow, W&B                    |
 
 ## Проекты
 
-1. **Grafana dashboards** — ML-specific metrics
-2. **Drift detection system** — мониторинг качества
-3. **Full MLOps pipeline** — от данных до deployment
+1. **Grafana dashboards** – ML-specific metrics
+2. **Drift detection system** – мониторинг качества
+3. **Full MLOps pipeline** – от данных до deployment
 
 ## Ресурсы
 
-| Тип | Название | Приоритет |
-|-----|----------|-----------|
-| Книга | Introducing MLOps (Mark Treveil et al.) | 🇦 |
-| Книга | Practical MLOps (Noel Cressy) | 🇦 |
-| Курс | Coursera MLOps Specialization | 🇧 |
+| Тип     | Название                        | Приоритет |
+|------------|-----------------------------------------|--------------------|
+| Книга | Introducing MLOps (Mark Treveil et al.) | 🇦                  |
+| Книга | Practical MLOps (Noel Cressy)           | 🇦                  |
+| Курс   | Coursera MLOps Specialization           | 🇧                  |
 
 ## Критерии завершения
 
@@ -97,4 +102,4 @@ MLOps объединяет DevOps практики с ML спецификой. �
 
 ## Связь с дипломом
 
-Monitoring и observability — критическая часть для защиты диплома. Показывает production-readiness системы.
+Monitoring и observability – критическая часть для защиты диплома. Показывает production-readiness системы.

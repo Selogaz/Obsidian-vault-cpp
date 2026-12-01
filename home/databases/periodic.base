@@ -1,11 +1,6 @@
 filters:
   and:
-    - or:
-        - file.inFolder("periodic/daily")
-        - file.inFolder("periodic/weekly")
-        - file.inFolder("periodic/monthly")
-        - file.inFolder("periodic/quarterly")
-        - file.inFolder("periodic/yearly")
+    - /^(periodic\/daily|periodic\/weekly|periodic\/monthly|periodic\/quarterly|periodic\/yearly)\//.matches(file.path)
     - '!file.hasTag("mark/ignore")'
 formulas:
   month_group: file.name.slice(0, 7)

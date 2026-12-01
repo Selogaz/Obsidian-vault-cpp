@@ -127,8 +127,6 @@ views:
       - tags
       - aliases
     sort:
-      - property: start
-        direction: DESC
       - property: formula.kanban
         direction: ASC
       - property: status
@@ -191,8 +189,7 @@ views:
     name: "📋 Workflow: Kanban (v)"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     groupBy:
       property: formula.kanban
       direction: ASC
@@ -223,12 +220,15 @@ views:
     name: "📋 Workflow: Kanban (h)"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     order:
       - file.name
       - priority
       - category
+    sort:
+      - property: order
+        direction: ASC
+    orderProperty: note.order
     groupProperty: note.status
     hiddenGroups:
       - Empty Group
@@ -292,12 +292,15 @@ views:
     name: "📋 Workflow: Kanban-i (h)"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     order:
       - file.name
       - priority
       - category
+    sort:
+      - property: order
+        direction: ASC
+    orderProperty: note.order
     groupProperty: note.priority
     hideEmptyGroups: false
     hiddenGroups:
@@ -346,8 +349,7 @@ views:
     name: "🕛 Workflow: Timeline"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
         - start
         - end
     startDate: note.start
@@ -366,8 +368,7 @@ views:
     name: "🗓️ Workflow: Calendar"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
         - or:
             - start
             - end
@@ -378,8 +379,7 @@ views:
     name: "✅ Workflow: Inline Tasks"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     filterTasks: true
     filterQuotes: false
     filterTasksType: incomplete
@@ -387,8 +387,7 @@ views:
     name: "🗄️ Workflow: Group By Type"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     groupBy:
       property: formula.type
       direction: ASC
@@ -419,8 +418,7 @@ views:
     name: "🔺 Workflow: Group By Priority"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     groupBy:
       property: formula.priority
       direction: ASC
@@ -451,9 +449,7 @@ views:
     name: "🔺 Workflow: Prioritize"
     filters:
       or:
-        - status.contains("🟦")
-        - status.contains("🟥")
-        - status.contains("📥")
+        - status.containsAny("🟦", "🟥", "📥")
     groupBy:
       property: formula.priority
       direction: ASC
@@ -847,9 +843,7 @@ views:
         - end
         - end < today()
         - and:
-            - '!status.contains("⬛")'
-            - '!status.contains("🟩")'
-            - '!status.contains("📢")'
+            - '!status.containsAny("⬛", "🟩", "📢")'
     groupBy:
       property: formula.priority
       direction: ASC
@@ -916,7 +910,7 @@ views:
     filters:
       and:
         - "!end.isEmpty()"
-        - status.contains("🟩") || status.contains("📢")
+        - status.containsAny("🟩", "📢")
     sort:
       - property: end
         direction: ASC

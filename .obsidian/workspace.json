@@ -8,23 +8,13 @@
         "type": "tabs",
         "children": [
           {
-            "id": "bda9ef25e60d256c",
-            "type": "leaf",
-            "state": {
-              "type": "task-calendar-panel",
-              "state": {},
-              "icon": "calendar-days",
-              "title": "Abyss Tasks"
-            }
-          },
-          {
-            "id": "c6cc031976028b8a",
+            "id": "5c12ef97b714862e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "base/additions/conspectuses/конспект AI dev.md",
-                "mode": "source",
+                "file": "home/index.md",
+                "mode": "preview",
                 "source": false,
                 "backlinks": true,
                 "backlinkOpts": {
@@ -38,17 +28,17 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "конспект AI dev"
+              "title": "index"
             }
           },
           {
-            "id": "78f0a332b86eca56",
+            "id": "037964dbb656f20b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "periodic/daily/2026-11-29.md",
-                "mode": "source",
+                "file": "home/fleetings.md",
+                "mode": "preview",
                 "source": false,
                 "backlinks": true,
                 "backlinkOpts": {
@@ -62,11 +52,11 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-11-29"
+              "title": "fleetings"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -188,7 +178,7 @@
       "hybrid-search:Hybrid search": false,
       "zotlit:Open Zotero library": false,
       "life-tracker:Life Tracker: quick add": false,
-      "obsidian-local-images-plus:Local Images Plus  0.19.8\r\nLocalize attachments (plugin folder)": false,
+      "obsidian-local-images-plus:Local Images Plus  0.20.6\r\nLocalize attachments (plugin folder)": false,
       "periodic-notes:Open today's daily note": false,
       "zotlit:Open Zotero annotations": false,
       "dynamic-views:Create new Grid base": false,
@@ -208,63 +198,63 @@
       "graph:Open graph view": false
     }
   },
-  "active": "78f0a332b86eca56",
+  "active": "037964dbb656f20b",
   "lastOpenFiles": [
-    "files/2026-11-29 20261129155340065.png",
-    "files/2026-11-29 20261129151337525.png",
-    "files/2026-11-29 20261129151034595.png",
-    "files/2026-11-29 20261129150945843.png",
-    "base/additions/conspectuses/конспект AI dev.md",
-    "base/additions/aggregators/AI dev конференция - conspectuses.md",
-    "periodic/daily/2026-11-29.md",
-    "periodic/weekly/2026-W49.md",
-    "periodic/weekly/2026-W48.md",
-    "base/additions/conspectuses/конспект - заменил менеджеров на ИИ в суши-баре.md",
-    "base/additions/aggregators/Заменил менеджеров на ИИ в переписке. Сеть суши-баров, 8 точек - attachments.md",
-    "sources/Заменил менеджеров на ИИ в переписке. Сеть суши-баров, 8 точек.md",
-    "files/sushi-scheme.pdf",
-    "base/additions/aggregators/Заменил менеджеров на ИИ в переписке. Сеть суши-баров, 8 точек - conspectuses.md",
-    "projects/Career advancement.md",
-    "projects/Собеседование в BOS.PRO — демо Sladko.md",
-    "base/tasks/Разобрать модель пользователя в schema.prisma.md",
-    "periodic/quarterly/2026-Q4.md",
-    "home/databases/projects.base",
-    "projects/Career advancement.md.tmp.628456.20fa14199a24",
-    "periodic/monthly/2026-11.md",
-    "periodic/daily/2026-11-28.md",
-    "base/notes/формула ответа на собеседовании.md",
-    "projects/Диплом ML Deployment/Диплом ML Deployment.md",
-    "projects/Переезд в Японию/Карьера и профессия.md",
-    "projects/Лечение похолодания конечностей, тремора и дискомфорта в груди и теле после физической нагрузки/5-план-действий.md",
-    "projects/ЕГЭ Математика/ЕГЭ Математика.md",
-    "base/_meta-notes/ЕГЭ.md",
-    "periodic/daily/2026-11-27.md",
-    "base/notes/пайплайн входящей информации.md",
-    "base/tasks/Сравнить модель пользователя с ответом GET me.md",
-    "projects/Подземелья Максвелла.md",
+    "base/notes/профилирование тормозов Obsidian.md",
+    "home/databases/periodic.base",
+    "home/fleetings.md",
+    "home/index.md",
+    "periodic/daily/2026-12-01.md",
+    "periodic/daily/sedDTp8XG",
+    "base/additions/conversations/созвон без балдурика 30.11.md",
+    "periodic/daily/2026-11-30.md",
+    "base/contacts/flowing-abbyss.md",
+    "base/additions/aggregators/flowing-abbyss - conversations.md",
+    "base/contacts/Владимир Кравчук психолог.md",
+    "base/additions/conversations/созвон 30.11.md",
+    "base/additions/aggregators/Владимир Кравчук психолог - conversations.md",
+    "projects/Switch to AmoCRM.md",
     "home/databases/breadcrumbs.base",
-    "base/tasks/Пройтись по каждой спеке и выявить косяки.md.tmp",
-    "templates/create/periodic/day/template.md.tmp.3192571.a6466acdf378",
-    "periodic/daily/2026-11-23.md.tmp.2922351.2962712ef142",
-    "periodic/daily/2026-11-22.md.tmp.141008.d2bebdb0e441",
-    "projects/sed2AWsOF",
-    "projects/BOS-PM/Sladko",
-    "files/2026-11-17 20261117153946728.png",
-    "files/Pasted image 20261112214335.png",
-    "files/Pasted image 20261112214319.png",
-    "files/Pasted image 20261112214153.png",
-    "files/Pasted image 20261112214143.png",
-    "files/Pasted image 20261112214120.png",
-    "files/Pasted image 20261112214042.png",
-    "periodic/tasks (grouped by priority).canvas",
-    "base/notes/zz convtest canvas.canvas",
-    "files/Редизайн мобильного приложения для покупки билетов в S7 (2026-04-21) - roadmap.canvas",
-    "periodic/2025.canvas",
     "periodic/2026.canvas",
+    "home/databases/sources.base",
+    "home/databases/projects.base",
+    "periodic/2025.canvas",
+    "periodic/daily/2025-04-21.md",
+    "periodic/today.md",
+    "base/_hierarchy/roadmap-java-core.md",
+    "base/_hierarchy/roadmap-docker.md",
+    "base/_hierarchy/roadmap-diploma-writing.md",
+    "base/_hierarchy/диплом-roadmap-обучения.md",
+    "base/_hierarchy/roadmap-mlops.md",
+    "base/_hierarchy/roadmap-spring-boot.md",
+    "projects/Стратегия без иллюзий — чтение и практика.md",
+    "periodic/statuses/inbox.md",
+    "base/notes/DATE_2026-12-01 TIME_00-03-17.md",
+    "base/notes/DATE_2026-12-01 TIME_00-03-43.md",
+    "home/prefixes.md",
+    "base/categories/study.md",
+    "files/2026-11-30 20261130174252623.png",
+    "projects/Switch to AmoCRM.md.tmp.1834781.44f9c8aba538",
+    "templates/views/pulse/view.js",
+    "templates/views/pulse/view.css",
+    "templates/views/pulse/data.json",
+    "templates/views/pulse",
+    "files/инструкция по трассировке 20260922132913087.png",
+    "files/инструкция по трассировке 20260922132820622.png",
+    "files/DATE_2026-09-22 TIME_13-22-53 20260922132805276.png",
+    "files/инструкция по трассировке 20260922132708440.png",
+    "files/DATE_2026-09-22 TIME_06-38-09 20260922063810502.png",
+    "files/Редизайн мобильного приложения для покупки билетов в S7 (2026-04-21) - roadmap.canvas",
     "periodic/2027.canvas",
     "periodic/tasks (grouped by effort)_1.canvas",
     "periodic/2024_1.canvas",
     "periodic/2025_1.canvas",
-    "periodic/tasks (grouped by time)_1.canvas"
+    "periodic/tasks (grouped by time)_1.canvas",
+    "periodic/2026_1.canvas",
+    "periodic/tasks (grouped by priority)_1.canvas",
+    "files/test.png",
+    "files/test.jpg",
+    "files/Pasted Image 20260107000747_014.png",
+    "files/japan_1.png"
   ]
 }

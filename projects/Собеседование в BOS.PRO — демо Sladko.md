@@ -54,7 +54,7 @@ tab: ✅ Task notes
 
 # Tasks
 
-- [ ] #task/waiting_for Ждать оффера ➕ 2026-11-25
+- [x] #task/waiting_for Ждать оффера ➕ 2026-11-25 ✅ 2026-12-01
 
 # 🟦 Демо для BOS.PRO
 

@@ -1,5 +1,13 @@
 {
+  "commandMode": {
+    "provider": "chatgpt-plan",
+    "voice": "disabled",
+    "search": "disabled",
+    "voiceInputMode": "manual",
+    "model": "gpt-6.2-sol"
+  },
   "firstDayOfWeek": 1,
+  "timeTrackingReminderMinutes": 30,
   "taskPrefix": "#task/one-off",
   "applyTaskPrefixToSubtasks": false,
   "parseDatesInQuickCapture": true,
@@ -14,7 +22,8 @@
   },
   "pinnedTags": [
     "#task/next_action",
-    "#task/multistep"
+    "#task/multistep",
+    "#context/work/dev"
   ],
   "archivedTags": [],
   "archivedTagPrefixes": [],
@@ -177,12 +186,44 @@
       "core": true
     },
     {
+      "id": "status-5",
+      "symbol": "!",
+      "name": "Important",
+      "type": "todo",
+      "icon": "triangle-alert",
+      "core": false
+    },
+    {
+      "id": "status-6",
+      "symbol": "?",
+      "name": "Question",
+      "type": "todo",
+      "icon": "circle-help",
+      "core": false
+    },
+    {
       "id": "status-2",
       "symbol": "/",
       "name": "In progress",
       "type": "in-progress",
       "icon": "",
       "core": true
+    },
+    {
+      "id": "status-7",
+      "symbol": "w",
+      "name": "Waiting",
+      "type": "in-progress",
+      "icon": "circle-pause",
+      "core": false
+    },
+    {
+      "id": "status-8",
+      "symbol": "r",
+      "name": "Review",
+      "type": "in-progress",
+      "icon": "eye",
+      "core": false
     },
     {
       "id": "status-3",
@@ -193,12 +234,44 @@
       "core": true
     },
     {
+      "id": "status-9",
+      "symbol": "a",
+      "name": "Approved",
+      "type": "done",
+      "icon": "thumbs-up",
+      "core": false
+    },
+    {
+      "id": "status-10",
+      "symbol": "d",
+      "name": "Delivered",
+      "type": "done",
+      "icon": "package",
+      "core": false
+    },
+    {
       "id": "status-4",
       "symbol": "-",
       "name": "Cancelled",
       "type": "cancelled",
       "icon": "x",
       "core": true
+    },
+    {
+      "id": "status-11",
+      "symbol": "b",
+      "name": "Blocked",
+      "type": "cancelled",
+      "icon": "ban",
+      "core": false
+    },
+    {
+      "id": "status-12",
+      "symbol": ">",
+      "name": "Skipped",
+      "type": "cancelled",
+      "icon": "skip-forward",
+      "core": false
     }
   ],
   "taskLifecycle": {

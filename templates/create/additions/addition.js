@@ -10,12 +10,17 @@ module.exports = {
       }
 
       const activeFile = app.workspace.getActiveFile();
-      if (!activeFile) {
+      if (!isMarkdownFile(activeFile)) {
         new Notice('Open a parent note before creating an addition.');
         return;
       }
 
-      const tp = getTemplaterFunctions(app);
+      const parentPath = activeFile.path;
+      let contextRule;
+      const validateContext = () =>
+        assertParentContext(app, activeFile, parentPath, contextRule);
+      validateContext();
+      const tp = getTemplaterFunctions(app, validateContext, parentPath);
       const definitions = await loadAdditionDefinitions(
         app,
         'templates/create/additions'
@@ -40,6 +45,11 @@ module.exports = {
         new Notice('Addition creation cancelled.');
         return;
       }
+      if (!visible.includes(selected)) {
+        throw new Error('The selected addition is not available in this context.');
+      }
+      contextRule = selected.contextFolder;
+      validateContext();
 
       if (selected.targetKind === 'canvas') {
         const targetFolder = selected.folder || 'files';
@@ -57,11 +67,13 @@ module.exports = {
         );
 
         const canvasTarget = canvasPath.split('/').pop();
+        validateContext();
         await ensureParentHasDirectLink(
           app,
           activeFile,
           canvasTarget,
-          selected.emoji
+          selected.emoji,
+          validateContext
         );
 
         const leaf = app.workspace.getLeaf(true);
@@ -86,6 +98,7 @@ module.exports = {
           return;
         }
       }
+      validateContext();
 
       const aggregatorFolder = hasConcreteTemplate
         ? 'base/additions/aggregators'
@@ -93,15 +106,11 @@ module.exports = {
       const aggregatorBaseName = `${activeFile.basename} - ${selected.id}`;
       const aggregatorPath = `${aggregatorFolder}/${aggregatorBaseName}.md`;
 
-      await ensureParentHasAggregatorLink(
-        app,
-        activeFile,
-        aggregatorBaseName,
-        selected.emoji
-      );
-
       let aggregatorFile = app.vault.getAbstractFileByPath(aggregatorPath);
-      if (!isMarkdownFile(aggregatorFile)) {
+      if (aggregatorFile && !isMarkdownFile(aggregatorFile)) {
+        throw new Error(`Aggregator path is occupied: ${aggregatorPath}`);
+      }
+      if (!aggregatorFile) {
         aggregatorFile = await tp.file.create_new(
           selected.aggregatorTemplateFile,
           aggregatorBaseName,
@@ -110,12 +119,20 @@ module.exports = {
         );
       }
 
-      if (!isMarkdownFile(aggregatorFile)) {
-        aggregatorFile = app.vault.getAbstractFileByPath(aggregatorPath);
-      }
-      if (!isMarkdownFile(aggregatorFile)) {
+      if (!isLiveMarkdownInFolder(app, aggregatorFile, aggregatorFolder)) {
         throw new Error(`Cannot create aggregator: ${aggregatorPath}`);
       }
+      if (aggregatorFile.path !== aggregatorPath) {
+        throw new Error(`Aggregator templates must keep the name "${aggregatorBaseName}" so the aggregator can be reused. Created file: ${aggregatorFile.path}`);
+      }
+
+      await ensureParentHasAggregatorLink(
+        app,
+        activeFile,
+        aggregatorBaseName,
+        selected.emoji,
+        validateContext
+      );
 
       if (!hasConcreteTemplate) {
         const leaf = app.workspace.getLeaf(true);
@@ -143,10 +160,7 @@ module.exports = {
         targetFolder
       );
 
-      if (!isMarkdownFile(createdFile)) {
-        createdFile = app.vault.getAbstractFileByPath(concretePath);
-      }
-      if (!isMarkdownFile(createdFile)) {
+      if (!isLiveMarkdownInFolder(app, createdFile, targetFolder)) {
         throw new Error(`Cannot create concrete note: ${concretePath}`);
       }
 
@@ -162,7 +176,23 @@ module.exports = {
   },
 };
 
-function getTemplaterFunctions(app) {
+function assertParentContext(app, parent, originalPath, contextFolder) {
+  if (!isMarkdownFile(parent) || parent.path !== originalPath ||
+      app.vault.getAbstractFileByPath(originalPath) !== parent ||
+      app.workspace.getActiveFile() !== parent) {
+    throw new Error('Addition context changed. Return to the parent note and try again.');
+  }
+  // Vault protection boundaries; addition-specific rules come only from profiles.
+  if (/^(templates|base\/categories|home\/databases|periodic\/statuses)(\/|$)/.test(originalPath) ||
+      originalPath === 'home/prefixes.md') {
+    throw new Error('Open a parent note outside the protected vault configuration.');
+  }
+  if (contextFolder !== undefined && !matchesContext(contextFolder, getFileFolder(originalPath))) {
+    throw new Error('This addition is not allowed in the current context.');
+  }
+}
+
+function getTemplaterFunctions(app, validateContext, parentPath) {
   const templater = app.plugins.plugins['templater-obsidian']?.templater;
 
   if (!templater?.create_new_note_from_template) {
@@ -171,13 +201,37 @@ function getTemplaterFunctions(app) {
 
   return {
     file: {
-      create_new: (template, filename, openNew, folder) =>
-        templater.create_new_note_from_template(
-          template,
-          folder,
+      create_new: async (template, filename, openNew, folder) => {
+        if (!isMarkdownFile(template)) {
+          throw new Error('Addition templates must be Markdown files.');
+        }
+        const targetFolder = app.vault.getAbstractFileByPath(folder);
+        if (!isFolder(targetFolder)) {
+          throw new Error(`Addition folder not found: ${folder}`);
+        }
+        const content = await app.vault.read(template);
+        validateContext();
+        // Templater awaits file creation before rendering. Check again inside
+        // that render, and at its end, so a tab switch cannot save an addition
+        // using another parent's context. The on-disk template stays unchanged.
+        const parent = `tp.app.vault.getAbstractFileByPath(${JSON.stringify(parentPath)})`;
+        const check = `if (${parent}?.extension !== "md" || tp.app.workspace.getActiveFile() !== ${parent} || tp.config.active_file !== ${parent}) throw new Error("Addition context changed. Please retry from the parent note.");`;
+        const guardedTemplate = `<%* ${check} tp.config.template_file = tp.app.vault.getAbstractFileByPath(${JSON.stringify(template.path)}); -%>\n${content}\n<%* ${check} -%>`;
+        const existingFiles = new Set(app.vault.getFiles());
+        const created = await templater.create_new_note_from_template(
+          guardedTemplate,
+          targetFolder,
           filename,
           openNew
-        ),
+        );
+        validateContext();
+        // A template may rename its own note, but must return the new live
+        // Markdown file in the configured folder, never an existing/foreign file.
+        if (!isLiveMarkdownInFolder(app, created, targetFolder.path) || existingFiles.has(created)) {
+          throw new Error(`Templater did not return a new Markdown note in ${targetFolder.path}.`);
+        }
+        return created;
+      },
     },
   };
 }
@@ -225,6 +279,11 @@ async function loadAdditionDefinitions(app, rootPath) {
     }
 
     const manifest = await readManifest(app, profileFile);
+    if (!Object.prototype.hasOwnProperty.call(manifest, 'contextFolder') ||
+        typeof manifest.contextFolder !== 'string') {
+      new Notice(`Skipped addition profile: ${profileFile.path}. Set contextFolder explicitly; use an empty string for a universal addition.`);
+      continue;
+    }
     const id = child.name;
     const targetKind = String(manifest.targetKind || 'note').toLowerCase();
 
@@ -307,9 +366,12 @@ async function ensureParentHasAggregatorLink(
   app,
   activeFile,
   aggregatorBaseName,
-  emoji
+  emoji,
+  validateContext
 ) {
+  validateContext();
   await app.fileManager.processFrontMatter(activeFile, (frontmatter) => {
+    validateContext();
     const existingTargets = normalizeLinks(frontmatter.addition);
     const hasLink = existingTargets.some(
       (target) => target.toLowerCase() === aggregatorBaseName.toLowerCase()
@@ -326,8 +388,10 @@ async function ensureParentHasAggregatorLink(
   });
 }
 
-async function ensureParentHasDirectLink(app, activeFile, targetName, emoji) {
+async function ensureParentHasDirectLink(app, activeFile, targetName, emoji, validateContext) {
+  validateContext();
   await app.fileManager.processFrontMatter(activeFile, (frontmatter) => {
+    validateContext();
     const existingTargets = normalizeLinks(frontmatter.addition);
     const hasLink = existingTargets.some(
       (target) => target.toLowerCase() === targetName.toLowerCase()
@@ -383,4 +447,12 @@ function isMarkdownFile(node) {
   return Boolean(
     node && node.extension === 'md' && typeof node.path === 'string'
   );
+}
+
+function isLiveMarkdownInFolder(app, file, folder) {
+  if (!isMarkdownFile(file) || app.vault.getAbstractFileByPath(file.path) !== file) {
+    return false;
+  }
+  const expectedFolder = folder === '/' ? '' : folder.replace(/\/$/, '');
+  return file.path.slice(0, Math.max(0, file.path.lastIndexOf('/'))) === expectedFolder;
 }

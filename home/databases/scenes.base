@@ -15,6 +15,10 @@ views:
       - file.name
   - type: board-view
     name: 📋 Kanban
+    sort:
+      - property: order
+        direction: ASC
+    orderProperty: note.order
     groupProperty: note.status
     newNoteTemplate:
       - templates/create/projects/longform/scene board.md

@@ -2,14 +2,7 @@ filters:
   and:
     - file.inFolder("base/tasks")
     - or:
-        - and:
-            - '!this.file.hasTag("system/category")'
-            - '!this.file.hasTag("mark/addition/aggregator")'
-            - '!this.file.inFolder("projects")'
-        - and:
-            - this.file.inFolder("projects")
-            - project
-            - project.contains(link(this.file.name))
+        - if(this.file.inFolder("projects"), project && project.contains(link(this.file.name)), !this.file.hasTag("system/category", "mark/addition/aggregator"))
         - and:
             - this.file.hasTag("system/category")
             - or:
@@ -27,19 +20,20 @@ formulas:
   outlinks: file.links.length
   created_relative: created.relative()
   updated_relative: updated.relative()
-  stats_duration: if(!start.isEmpty() && !end.isEmpty(), (date(date(end).format("YYYY-MM-DD")) - date(date(start).format("YYYY-MM-DD"))).days.round(0), null)
+  stats_duration: if(!start.isEmpty() && !end.isEmpty(), (date(end).date() - date(start).date()).days.round(0), null)
   stats_duration_group: if(formula.stats_duration.isEmpty(), "Unknown", if(formula.stats_duration == 0, "0 d", if(formula.stats_duration <= 7, "1–7 d", if(formula.stats_duration <= 30, "8–30 d", if(formula.stats_duration <= 90, "31–90 d", "91+ d")))))
   stats_outcome: if(status.contains("⬛"), "⬛ Drop", "🟩 Done")
-  stats_status: if(status.isEmpty(), "⑧ Unset", if(status.contains("⬛"), "⑦ ⬛ Drop", if(status.contains("🟦") || status.contains("🟥") || status.contains("📥") || status.contains("❄") || status.contains("🟩") || status.contains("📢"), formula.kanban, "⑨ Other")))
+  stats_status: if(status.isEmpty(), "⑧ Unset", if(status.contains("⬛"), "⑦ ⬛ Drop", if(status.containsAny("🟦", "🟥", "📥", "❄", "🟩", "📢"), formula.kanban, "⑨ Other")))
   stats_priority: formula.priority
   stats_attribute: if(attribute.isEmpty(), "Unspecified", attribute)
   project_valid: if(project.isEmpty(), "❌", if(list(project).filter(value.isType("link") && value.asFile().tags.filter(value.startsWith("#project/")).length > 0).length == list(project).length, "✅", "❌"))
   milestone_valid: if(milestone.isEmpty(), "✅", if(list(milestone).filter(value.isType("link") && value.asFile().hasTag("task/milestone")).length == list(milestone).length, "✅", "❌"))
   milestone: if(file.hasTag("task/milestone"), file.name, if(milestone.isEmpty(), "∅ No milestone", list(milestone)[0].toString().replace("[[", "").replace("]]", "")))
   ms_sort: if(file.hasTag("task/milestone"), "0", "1")
-  ms_tasks_total: if(file.hasTag("task/milestone"), file.backlinks.filter(value.asFile().inFolder("base/tasks")).filter(!value.asFile().hasTag("task/milestone")).filter(!value.asFile().properties.status.contains("⬛")).length, 0)
-  ms_tasks_done: if(file.hasTag("task/milestone"), file.backlinks.filter(value.asFile().inFolder("base/tasks")).filter(!value.asFile().hasTag("task/milestone")).filter(!value.asFile().properties.status.contains("⬛")).filter(value.asFile().properties.status.contains("🟩") || value.asFile().properties.status.contains("📢")).length, 0)
+  ms_tasks_total: formula.ms_tasks.length
+  ms_tasks_done: formula.ms_tasks.filter(value.asFile().properties.status.containsAny("🟩", "📢")).length
   ms_progress: if(!file.hasTag("task/milestone"), "", if(formula.ms_tasks_total == 0, html("<progress value='0' max='100'></progress> 0 / 0"), html("<progress value='" + formula.ms_tasks_done / formula.ms_tasks_total * 100 + "' max='100'></progress> " + formula.ms_tasks_done + " / " + formula.ms_tasks_total)))
+  ms_tasks: if(file.hasTag("task/milestone"), file.backlinks.filter(value.asFile().inFolder("base/tasks")).filter(!value.asFile().hasTag("task/milestone")).filter(!value.asFile().properties.status.contains("⬛")), [])
 properties:
   formula.stats_task:
     displayName: ✅ tasks
@@ -256,8 +250,7 @@ views:
     filters:
       and:
         - '!file.hasTag("task/milestone")'
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     groupBy:
       property: formula.kanban
       direction: ASC
@@ -286,11 +279,14 @@ views:
     filters:
       and:
         - '!file.hasTag("task/milestone")'
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     order:
       - file.name
       - milestone
+    sort:
+      - property: order
+        direction: ASC
+    orderProperty: note.order
     groupProperty: note.status
     hiddenGroups:
       - Empty Group
@@ -387,16 +383,20 @@ views:
     collapsedSubGroups:
       - 🔽
       - ⏬
+    imageProperty: note.cover
   - type: board-view
     name: "📋 Workflow: Kanban-i (h)"
     filters:
       and:
         - '!file.hasTag("task/milestone")'
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     order:
       - file.name
       - milestone
+    sort:
+      - property: order
+        direction: ASC
+    orderProperty: note.order
     groupProperty: note.priority
     idProperty: note.id
     hideEmptyGroups: false
@@ -482,14 +482,16 @@ views:
     filters:
       and:
         - '!file.hasTag("task/milestone")'
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     order:
       - file.name
       - priority
     sort:
+      - property: order
+        direction: ASC
       - property: formula.priority
         direction: ASC
+    orderProperty: note.order
     groupProperty: note.status
     hiddenGroups:
       - Empty Group
@@ -576,9 +578,7 @@ views:
     name: "📍 Workflow: Timeline"
     filters:
       and:
-        - '!status.contains("📥")'
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("📥", "⬛", "📢")'
     groupBy:
       property: formula.milestone
       direction: ASC
@@ -611,8 +611,7 @@ views:
     filters:
       and:
         - '!file.hasTag("task/milestone")'
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
         - or:
             - start
             - end
@@ -623,8 +622,7 @@ views:
     name: "✅ Workflow: Inline Tasks"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     filterTasks: true
     filterQuotes: false
     filterTasksType: incomplete
@@ -632,8 +630,7 @@ views:
     name: "🗄️ Workflow: Group By Type"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     groupBy:
       property: formula.type
       direction: DESC
@@ -662,8 +659,7 @@ views:
     filters:
       and:
         - '!file.hasTag("task/milestone")'
-        - '!status.contains("⬛")'
-        - '!status.contains("📢")'
+        - '!status.containsAny("⬛", "📢")'
     groupBy:
       property: formula.priority
       direction: ASC
@@ -991,9 +987,7 @@ views:
         - end
         - end < today()
         - and:
-            - '!status.contains("⬛")'
-            - '!status.contains("🟩")'
-            - '!status.contains("📢")'
+            - '!status.containsAny("⬛", "🟩", "📢")'
     groupBy:
       property: formula.priority
       direction: ASC
@@ -1059,7 +1053,7 @@ views:
     filters:
       and:
         - '!file.hasTag("task/milestone")'
-        - status.contains("🟩") || status.contains("📢")
+        - status.containsAny("🟩", "📢")
         - "!end.isEmpty()"
     sort:
       - property: end
@@ -1083,7 +1077,7 @@ views:
     filters:
       and:
         - '!file.hasTag("task/milestone")'
-        - status.contains("🟩") || status.contains("📢") || status.contains("⬛")
+        - status.containsAny("🟩", "📢", "⬛")
         - "!formula.stats_duration.isEmpty()"
         - formula.stats_duration >= 0
     groupBy:

@@ -26,12 +26,17 @@ updated: 2026-11-28T14:10:30+04:00
 ---
 
 # Tasks
+- [ ] Купить hh.pro #task/one-off ➕ 2026-11-29
+- [ ] Собирать список вакансий и сопроводительные под них с помощью codex/claude. Операции с браузером на opencode, но анкеты делегировать  codex/claude. #task/multistep ➕ 2026-11-29
+- [ ] спроектировать автоматизированные отклики и на других платформах(хабр, getmatch и другие) #task/multistep ➕ 2026-11-29
+- [ ] Ответить на hh #task/next_action ➕ 2026-11-30
 
+![[отклики каждые 30 минут с codex]]
 https://claude.ai/artifact/PDmEzfBwFdPY3zTVJADU4h
 
 - [-] #task/one-off #context/work/self-product Посмотреть записи собесов React + TS ➕ 2026-10-01 ❌ 2026-11-25
 - [-] #task/one-off #context/work/self-product Пооткликаться на вакансии React + TS ➕ 2026-10-01 ❌ 2026-11-25
-- [ ] #task/one-off #context/work/self-product Завести Linkedin ➕ 2026-10-01
+- [b] #task/one-off #context/work/self-product Завести Linkedin ➕ 2026-10-01 ❌ 2026-11-29
 	- [ ] заполнить linkedin ➕ 2026-10-19
 - [-] #task/regular #category/productivity #context/work/self-product #task/someday Пробное интервью по [[подготовка к собеседованиям]] ⏰ 08:00 ⏱️ 40m 🔁 every week on Friday and Tuesday ➕ 2026-10-22 ❌ 2026-11-25
 	- Отменено 2026-11-25
@@ -95,7 +100,7 @@ tab: ✅ Task notes
 - [x] #task/regular #category/webdev 5 откликов на hh, все полученные тестовые – в работу 🔁 every week on Monday, Tuesday, Wednesday, Thursday, Friday and Saturday ➕ 2026-11-06 📅 2026-11-10 ✅ 2026-11-11
 - [-] #task/regular #category/webdev 5 откликов на hh, все полученные тестовые – в работу 🔁 every week on Monday, Tuesday, Wednesday, Thursday, Friday, Saturday ➕ 2026-11-06 📅 2026-11-09 ❌ 2026-11-10
 - [x] #task/regular #category/webdev 5 откликов на hh, все полученные тестовые – в работу 🔁 every week on Monday, Tuesday, Wednesday, Thursday, Friday and Saturday ➕ 2026-11-06 📅 2026-11-05 ✅ 2026-11-06
-- [x] #task/regular #category/webdev 5 откликов на hh, все полученные тестовые – в работу 🔁 every week on Monday, Tuesday, Wednesday, Thursday, Friday and Saturday ➕ 2026-11-03 📅 2026-11-04 ✅ 2026-11-06
+- [x] #task/regular #category/webdev 5 откликов на hh, все полученные тестовые – в работу 🔁 every week on Monday, Tuesday, Wednesday, Thursday, Friday and Saturday ➕ 2026-11-03 📅 2026-11-06 ✅ 2026-11-06
 - [x] #task/one-off #category/webdev Переписать резюме под "фронтенд + ИИ-интеграции" ➕ 2026-11-03 📅 2026-11-13 ✅ 2026-11-13
 - [x] #category/webdev #task/next_action Доделать репозиторий с разбором [[Sladko brno]] для собеседований ➕ 2026-11-03 ✅ 2026-11-25
 - [-] #task/one-off #category/webdev Назвать новую ставку хотя бы одному текущему клиенту ➕ 2026-11-03 📅 2026-11-20 ❌ 2026-11-22

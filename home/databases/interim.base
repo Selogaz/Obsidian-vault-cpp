@@ -1,0 +1,378 @@
+filters:
+  and:
+    - file.inFolder("base/additions")
+    - status
+    - or:
+        - |-
+          if(
+            /^(sources|projects|base\/(contacts|creators|productions))\//.matches(this.file.path),
+            (project && project.contains(link(this.file.name))) ||
+            (source && source.contains(link(this.file.name))) ||
+            (contact && contact.contains(link(this.file.name))) ||
+            (creator && creator.contains(link(this.file.name))) ||
+            (production && production.contains(link(this.file.name))),
+            !this.file.hasTag("system/category", "mark/addition/aggregator")
+          )
+        - and:
+            - this.file.hasTag("system/category")
+            - or:
+                - file.hasTag("category/" + this.file.name.replace(/ /g, "_"))
+                - category.contains(link(this.file.name))
+        - and:
+            - this.file.hasTag("mark/addition/aggregator")
+            - or:
+                - and:
+                    - project
+                    - this.project
+                    - project.contains(this.project[0])
+                - and:
+                    - source
+                    - this.source
+                    - source.contains(this.source[0])
+                - and:
+                    - contact
+                    - this.contact
+                    - contact.contains(this.contact[0])
+                - and:
+                    - production
+                    - this.production
+                    - production.contains(this.production[0])
+                - and:
+                    - creator
+                    - this.creator
+                    - creator.contains(this.creator[0])
+formulas:
+  type: file.tags.filter(value.startsWith("#mark/"))[0].replace(/^.*\//, '')
+  kanban: if(status.contains("⚛️") || status.contains("⚛"), "① ⚛️ Atomizing", if(status.contains("🟦"), "② 🟦 In Progress", if(status.contains("🟥"), "③ 🟥 ToDo", if(status.contains("📥"), "④ 📥 Inbox", if(status.contains("❄"), "⑤ ❄ Hold", if(status.contains("🟩"), "⑥ 🟩 Done", if(status.contains("📢"), "⑦ 📢 Published", if(status.contains("⬛"), "⑧ ⬛ Drop", "⑨ Other"))))))))
+  context: if(list(project).length > 0, list(project)[0], if(list(source).length > 0, list(source)[0], if(list(contact).length > 0, list(contact)[0], if(list(production).length > 0, list(production)[0], if(list(creator).length > 0, list(creator)[0], "")))))
+properties:
+  formula.kanban:
+    displayName: 💯 status
+  formula.type:
+    displayName: 🗄️ type
+  formula.context:
+    displayName: 🧭 context
+  note.project:
+    displayName: 🏢 project
+  file.name:
+    displayName: 🗣️ interim
+  note.status:
+    displayName: 💯
+  note.input:
+    displayName: ⬇️ input
+  note.output:
+    displayName: ⬆️ output
+  note.description:
+    displayName: ✍️ description
+  note.summary:
+    displayName: 🧾 summary
+  note.attribute:
+    displayName: 🔖 attribute
+  note.order:
+    displayName: "#"
+views:
+  - type: table
+    name: 🗣️ All
+    order:
+      - file.name
+      - status
+      - formula.type
+      - formula.context
+      - attribute
+      - input
+      - output
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: ———
+    filters:
+      and:
+        - "false"
+    order:
+      - file.name
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: "📋 Workflow: Kanban (v)"
+    filters:
+      and:
+        - '!status.containsAny("⬛", "📢", "🟩")'
+    groupBy:
+      property: formula.kanban
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - formula.type
+      - formula.context
+      - attribute
+      - input
+      - output
+      - description
+      - summary
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: "🧭 Workflow: By Context"
+    filters:
+      and:
+        - '!status.containsAny("⬛", "📢", "🟩")'
+    groupBy:
+      property: formula.context
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - formula.type
+      - formula.context
+      - attribute
+      - input
+      - output
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: ———
+    filters:
+      and:
+        - "false"
+    order:
+      - file.name
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: 📓 Conspectuses
+    filters:
+      and:
+        - file.inFolder("base/additions/conspectuses")
+    order:
+      - order
+      - file.name
+      - status
+      - formula.context
+      - description
+      - summary
+    sort:
+      - property: order
+        direction: ASC
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+    columnSize:
+      note.order: 30
+  - type: table
+    name: 🧪 Experiments
+    filters:
+      and:
+        - file.inFolder("base/additions/experiments")
+    order:
+      - file.name
+      - status
+      - formula.context
+      - attribute
+      - input
+      - output
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: 🤖 Generated
+    filters:
+      and:
+        - file.inFolder("base/additions/generated")
+    order:
+      - file.name
+      - status
+      - formula.context
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: 🗣️ Meetings
+    filters:
+      and:
+        - file.inFolder("base/additions/meetings")
+    order:
+      - file.name
+      - status
+      - formula.context
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: 👅 Conversations
+    filters:
+      and:
+        - file.inFolder("base/additions/conversations")
+    order:
+      - file.name
+      - status
+      - formula.context
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: 🤝 Negotiations
+    filters:
+      and:
+        - file.inFolder("base/additions/negotiations")
+    order:
+      - file.name
+      - status
+      - formula.context
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: 💪 Practice
+    filters:
+      and:
+        - file.inFolder("base/additions/practice")
+    order:
+      - file.name
+      - status
+      - formula.context
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: 🚨 Reports
+    filters:
+      and:
+        - file.inFolder("base/additions/reports")
+    order:
+      - file.name
+      - status
+      - formula.context
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: 🕵 Researches
+    filters:
+      and:
+        - file.inFolder("base/additions/researches")
+    order:
+      - file.name
+      - status
+      - formula.context
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: 💬 Social
+    filters:
+      and:
+        - file.inFolder("base/additions/socials")
+    order:
+      - file.name
+      - status
+      - formula.context
+      - description
+      - summary
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: table
+    name: ———
+    filters:
+      and:
+        - "false"
+    order:
+      - file.name
+    sort:
+      - property: formula.kanban
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: chart-bar
+    name: "📈 Statistics: By Types"
+    x: formula.type
+    aggregate:file.name: Count
+    show-labels: true
+  - type: chart-bar
+    name: "📈 Statistics: By Status"
+    groupBy:
+      property: formula.kanban
+      direction: ASC
+    sort:
+      - property: formula.type
+        direction: ASC
+    bar-layout: stacked
+    group-colors:
+      version: 1
+      overrides:
+        '["String","① ⚛️ Atomizing"]':
+          type: preset
+          value: purple
+        '["String","③ 🟥 ToDo"]':
+          type: preset
+          value: red
+        '["String","⑥ 🟩 Done"]':
+          type: preset
+          value: green
+        '["String","⑦ 📢 Published"]':
+          type: preset
+          value: teal
+        '["String","⑧ ⬛ Drop"]':
+          type: preset
+          value: gray
+    x: formula.type
+    y:
+      - file.name
+    aggregate:file.name: Count
+    show-labels: true
+    show-percentages: false
+    min-y-override: 0
+    color-palette: earth

@@ -456,29 +456,17 @@
                     "name": "🇿 import from Zotero",
                     "commands": [
                       {
-                        "name": "ZotLit: Open Zotero annotations",
+                        "name": "ZotLit: Open Zotero library",
                         "type": "Obsidian",
-                        "id": "d282f570-4904-4c2d-ae8c-9f8f2886f85c",
-                        "commandId": "zotlit:open-annot-view"
-                      },
-                      {
-                        "name": "Wait",
-                        "type": "Wait",
-                        "id": "0cd9019e-210e-4ace-a515-b8f49499f9fd",
-                        "time": 250
-                      },
-                      {
-                        "name": "ZotLit: Open literature note quick switcher",
-                        "type": "Obsidian",
-                        "id": "67e8336a-6560-4c53-aa12-ce6502230847",
-                        "commandId": "zotlit:note-quick-switcher"
+                        "id": "3090435a-6c0d-48e7-ad6a-f8ad7cf3f237",
+                        "commandId": "zotlit:open-library-view"
                       }
                     ]
                   },
                   "runOnStartup": false
                 }
               ],
-              "collapsed": true
+              "collapsed": false
             },
             {
               "id": "45e2f469-7257-4416-939e-77782e920de0",
@@ -3084,29 +3072,9 @@
               }
             ]
           }
-        },
-        {
-          "id": "c0a7e1f2-5b3d-4e8a-9c61-2f4d8b7a9e10",
-          "name": "convert type",
-          "type": "Macro",
-          "command": true,
-          "runOnStartup": false,
-          "macro": {
-            "name": "convert type",
-            "id": "d1b8f2a3-6c4e-4f9b-8d72-3a5e9c8b0f21",
-            "commands": [
-              {
-                "name": "convert-type",
-                "type": "UserScript",
-                "id": "e2c9a3b4-7d5f-4a0c-9e83-4b6f0d9c1a32",
-                "path": "templates/macros/convert-type.js",
-                "settings": {}
-              }
-            ]
-          }
         }
       ],
-      "collapsed": false
+      "collapsed": true
     }
   ],
   "inputPrompt": "single-line",

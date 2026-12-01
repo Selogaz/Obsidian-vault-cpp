@@ -1,11 +1,7 @@
 filters:
   and:
     - file.path != this.file.path
-    - or:
-        - file.inFolder("base/categories")
-        - file.inFolder("base/_meta-notes")
-        - file.inFolder("base/_problems")
-        - file.inFolder("base/_hierarchy")
+    - /^(base\/categories|base\/_meta\-notes|base\/_problems|base\/_hierarchy)\//.matches(file.path)
     - or:
         - '!this.file.hasTag("system/category")'
         - or:

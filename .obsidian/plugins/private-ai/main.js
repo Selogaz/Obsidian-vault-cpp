@@ -34524,7 +34524,10 @@ function describeToolCall(name, args) {
     case "grep_notes":
       return `Looking for "${arg(args, "pattern")}" in notes`;
     case "list_notes":
+      if (arg(args, "tags")) return `Listing notes tagged ${arg(args, "tags")}`;
       return arg(args, "folder") ? `Listing notes in ${arg(args, "folder")}` : "Listing notes";
+    case "list_tags":
+      return "Listing tags";
     case "get_open_notes":
       return "Checking which notes are open";
     case "read_note":
@@ -34552,6 +34555,11 @@ function summarizeToolResult(name, text, isError) {
     if (/^No (matching|matches|notes)/.test(firstLine) || /has no notes/.test(firstLine)) return clip2(firstLine);
     const count = text.split("\n").filter((l) => /^\d+\. |^[^\s].*:\d+: |^[^\s].*\(modified /.test(l)).length;
     return `${count} result${count === 1 ? "" : "s"}`;
+  }
+  if (name === "list_tags") {
+    if (/^No notes/.test(firstLine)) return clip2(firstLine);
+    const count = text.split("\n").filter((l) => /^#\S+ \(\d+ note/.test(l)).length;
+    return `${count} tag${count === 1 ? "" : "s"}`;
   }
   if (name === "read_note") return clip2(firstLine.replace(/^# /, ""));
   return clip2(firstLine);
@@ -34745,6 +34753,7 @@ var ChatView = class _ChatView extends import_obsidian2.ItemView {
       text: "Stop",
       cls: "local-llm-stop-button"
     });
+    this.inputElement.addEventListener("input", () => this.resizeInput());
     this.inputElement.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
@@ -34758,6 +34767,10 @@ var ChatView = class _ChatView extends import_obsidian2.ItemView {
       this.stopStreaming();
     });
     await this.showWelcome();
+  }
+  /** A wider or narrower pane rewraps the text, so refit the input. */
+  onResize() {
+    this.resizeInput();
   }
   async onClose() {
   }
@@ -34797,7 +34810,7 @@ var ChatView = class _ChatView extends import_obsidian2.ItemView {
       timestamp: /* @__PURE__ */ new Date()
     };
     await this.addMessage(userMessage);
-    this.inputElement.value = "";
+    this.clearInput();
     this.currentAbortController = new AbortController();
     this.setSendButtonEnabled(false);
     this.showStopButton(true);
@@ -34906,6 +34919,27 @@ var ChatView = class _ChatView extends import_obsidian2.ItemView {
         return;
       }
     }
+  }
+  /**
+   * Fit the input's height to its text, between the CSS min-height and max-height. Past the
+   * max height the box stops growing and scrolls instead.
+   */
+  resizeInput() {
+    const el = this.inputElement;
+    if (!el) return;
+    el.style.height = "auto";
+    const style = getComputedStyle(el);
+    const borders = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+    const maxHeight = parseFloat(style.maxHeight);
+    const wanted = el.scrollHeight + borders;
+    const capped = Number.isFinite(maxHeight) && wanted > maxHeight;
+    el.style.height = `${capped ? maxHeight : wanted}px`;
+    el.style.overflowY = capped ? "auto" : "hidden";
+  }
+  /** Empty the input and shrink it back to one line. */
+  clearInput() {
+    this.inputElement.value = "";
+    this.resizeInput();
   }
   setInputEnabled(enabled) {
     this.inputElement.disabled = !enabled;
@@ -35495,7 +35529,7 @@ var ChatView = class _ChatView extends import_obsidian2.ItemView {
     this.hideHistory();
     this.updateLLMServiceFromSettings();
     await this.showWelcome();
-    this.inputElement.value = "";
+    this.clearInput();
     this.inputElement.focus();
   }
   clearChatDisplay() {
@@ -35680,7 +35714,7 @@ var ChatView = class _ChatView extends import_obsidian2.ItemView {
         ...saved.thinkingBlocks ? { thinkingBlocks: saved.thinkingBlocks } : {}
       });
     }
-    this.inputElement.value = "";
+    this.clearInput();
     this.inputElement.focus();
   }
   copyEntireConversation() {
@@ -36192,6 +36226,69 @@ function isExcluded(path2, rules) {
   return false;
 }
 
+// src/agent/search/tags.ts
+var TAG_BODY = /[\p{L}\p{N}_\-/]+/u;
+var INLINE_TAG = /(^|[\s(\[{,;])#([\p{L}\p{N}_\-/]+)/gu;
+function normalizeTag(tag) {
+  return tag.trim().replace(/^#+/, "").replace(/^\/+|\/+$/g, "").toLowerCase();
+}
+function isValidTag(tag) {
+  return tag.length > 0 && TAG_BODY.test(tag) && !/^[\d/]+$/.test(tag);
+}
+function frontmatterTags(yaml) {
+  const out = [];
+  const lines = yaml.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^(tags?)\s*:\s*(.*)$/i.exec(lines[i]);
+    if (!m) continue;
+    const rest = m[2].trim();
+    if (rest.length > 0) {
+      const inner = rest.replace(/^\[|\]$/g, "");
+      for (const part of inner.split(/[,\s]+/)) out.push(part.replace(/^["']|["']$/g, ""));
+      continue;
+    }
+    for (let j = i + 1; j < lines.length; j++) {
+      const item = /^\s*-\s*(.+?)\s*$/.exec(lines[j]);
+      if (!item) break;
+      out.push(item[1].replace(/^["']|["']$/g, ""));
+      i = j;
+    }
+  }
+  return out;
+}
+function splitFrontmatter(content) {
+  const text = content.replace(/\r\n/g, "\n");
+  if (!text.startsWith("---\n")) return { yaml: "", body: text };
+  const end = text.indexOf("\n---", 4);
+  if (end < 0) return { yaml: "", body: text };
+  const after = text.indexOf("\n", end + 4);
+  return { yaml: text.slice(4, end), body: after < 0 ? "" : text.slice(after + 1) };
+}
+function stripCode(body) {
+  return body.replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, "").replace(/`[^`\n]*`/g, "");
+}
+function extractTags(content) {
+  const { yaml, body } = splitFrontmatter(content);
+  const found = frontmatterTags(yaml);
+  for (const m of stripCode(body).matchAll(INLINE_TAG)) found.push(m[2]);
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of found) {
+    const tag = normalizeTag(raw);
+    if (isValidTag(tag)) seen.add(tag);
+  }
+  return [...seen];
+}
+function hasAllTags(noteTags, wanted) {
+  return wanted.every((w) => {
+    const tag = normalizeTag(w);
+    return noteTags.some((t) => t === tag || t.startsWith(tag + "/"));
+  });
+}
+function parseTagFilter(value) {
+  const parts = Array.isArray(value) ? value : typeof value === "string" ? value.split(/[,\s]+/) : [];
+  return parts.filter((p) => typeof p === "string").map(normalizeTag).filter((t) => t.length > 0);
+}
+
 // src/agent/search/VaultSearch.ts
 var MAX_GREP_LINE = 300;
 var VaultSearch = class {
@@ -36201,6 +36298,8 @@ var VaultSearch = class {
     this.extraText = extraText;
     this.index = new BM25Index();
     this.kinds = /* @__PURE__ */ new Map();
+    /** Tags of each indexed note, refreshed together with the index. */
+    this.tags = /* @__PURE__ */ new Map();
     this.refreshing = null;
   }
   isVisible(path2) {
@@ -36233,6 +36332,7 @@ var VaultSearch = class {
           const body = await this.vault.read(file.path);
           this.index.upsert({ path: file.path, title: file.basename, body, mtime: file.mtime });
           this.kinds.set(file.path, "note");
+          this.tags.set(file.path, extractTags(body));
         } catch (e) {
         }
       } else if (this.extraText && isImage(file)) {
@@ -36249,13 +36349,38 @@ var VaultSearch = class {
       if (!seen.has(path2)) {
         this.index.remove(path2);
         this.kinds.delete(path2);
+        this.tags.delete(path2);
       }
     }
   }
-  async search(query, limit2 = 8, pathPrefix) {
+  /** Tags of a visible note (lowercase, no "#"), as of the last refresh. */
+  tagsOf(path2) {
+    var _a8;
+    return (_a8 = this.tags.get(path2)) != null ? _a8 : [];
+  }
+  /** True when the note carries every wanted tag; no tags wanted means every note matches. */
+  matchesTags(path2, wanted) {
+    return !wanted || wanted.length === 0 || hasAllTags(this.tagsOf(path2), wanted);
+  }
+  /** Every tag in the visible notes with how many notes use it, most used first. */
+  async tagCounts() {
+    var _a8;
+    await this.refresh();
+    const counts = /* @__PURE__ */ new Map();
+    for (const tags of this.tags.values()) for (const t of tags) counts.set(t, ((_a8 = counts.get(t)) != null ? _a8 : 0) + 1);
+    return [...counts.entries()].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+  }
+  /** Visible notes that carry every wanted tag. */
+  async notesWithTags(wanted) {
+    await this.refresh();
+    return this.notes().filter((f) => this.matchesTags(f.path, wanted));
+  }
+  async search(query, limit2 = 8, pathPrefix, tags) {
     await this.refresh();
     const prefix = pathPrefix ? pathPrefix.replace(/^\/+|\/+$/g, "") + "/" : "";
-    const hits = this.index.search(query, limit2, prefix ? (p) => p.startsWith(prefix) : void 0);
+    const wanted = tags && tags.length > 0 ? tags : void 0;
+    const filter = prefix || wanted ? (p) => (!prefix || p.startsWith(prefix)) && (!wanted || this.kinds.get(p) === "note" && this.matchesTags(p, wanted)) : void 0;
+    const hits = this.index.search(query, limit2, filter);
     return hits.map((h) => {
       var _a8;
       return { ...h, kind: (_a8 = this.kinds.get(h.path)) != null ? _a8 : "note" };
@@ -36273,7 +36398,7 @@ var VaultSearch = class {
     }
     const prefix = opts.pathPrefix ? opts.pathPrefix.replace(/^\/+|\/+$/g, "") + "/" : "";
     const matches = [];
-    const files = this.notes().filter((f) => !prefix || f.path.startsWith(prefix)).sort((a, b) => b.mtime - a.mtime);
+    const files = (opts.tags && opts.tags.length > 0 ? await this.notesWithTags(opts.tags) : this.notes()).filter((f) => !prefix || f.path.startsWith(prefix)).sort((a, b) => b.mtime - a.mtime);
     for (const file of files) {
       let content;
       try {
@@ -43909,13 +44034,17 @@ function createVaultTools(ctx) {
         {
           query: typebox_exports.String({ description: "Keywords to look for" }),
           limit: typebox_exports.Optional(typebox_exports.Integer({ description: "Max results (default 8, max 25)" })),
-          folder: typebox_exports.Optional(typebox_exports.String({ description: "Only search inside this folder" }))
+          folder: typebox_exports.Optional(typebox_exports.String({ description: "Only search inside this folder" })),
+          tags: typebox_exports.Optional(typebox_exports.String({ description: 'Only notes with all of these tags, comma separated, e.g. "personal" or "#work, #project/garden". Nested tags count.' }))
         }
       ),
       readOnly: true,
       async run(args) {
-        const hits = await search.search(str(args, "query"), num(args, "limit", 8, 1, 25), str(args, "folder", false) || void 0);
-        if (hits.length === 0) return "No matching notes. Try different or fewer keywords, or grep_notes for an exact phrase.";
+        const tags = parseTagFilter(args.tags);
+        const hits = await search.search(str(args, "query"), num(args, "limit", 8, 1, 25), str(args, "folder", false) || void 0, tags);
+        if (hits.length === 0) {
+          return tags.length > 0 ? `No matching notes tagged ${tags.map((t) => "#" + t).join(", ")}. Try different keywords, or list_tags to check the tag name.` : "No matching notes. Try different or fewer keywords, or grep_notes for an exact phrase.";
+        }
         return hits.map((h, i) => `${i + 1}. ${h.path}${h.kind === "image" ? " [image text]" : ""} (score ${h.score})
    ${h.snippet}`).join("\n");
       }
@@ -43923,13 +44052,14 @@ function createVaultTools(ctx) {
     {
       name: "grep_notes",
       title: "Grep notes",
-      description: "Find exact text (or a regular expression) in notes, newest notes first. Returns path:line: text. Best for names, dates, numbers, tags and exact phrases.",
+      description: "Find exact text (or a regular expression) in notes, newest notes first. Returns path:line: text. Best for names, dates, numbers and exact phrases.",
       inputSchema: schema(
         {
           pattern: typebox_exports.String({ description: "Text or regular expression to find" }),
           regex: typebox_exports.Optional(typebox_exports.Boolean({ description: "Treat pattern as a regular expression (default false)" })),
           case_sensitive: typebox_exports.Optional(typebox_exports.Boolean({ description: "Default false" })),
           folder: typebox_exports.Optional(typebox_exports.String({ description: "Only search inside this folder" })),
+          tags: typebox_exports.Optional(typebox_exports.String({ description: 'Only notes with all of these tags, comma separated, e.g. "personal" or "#work, #project/garden". Nested tags count.' })),
           limit: typebox_exports.Optional(typebox_exports.Integer({ description: "Max matching lines (default 50)" }))
         }
       ),
@@ -43939,6 +44069,7 @@ function createVaultTools(ctx) {
           regex: bool(args, "regex"),
           caseSensitive: bool(args, "case_sensitive"),
           pathPrefix: str(args, "folder", false) || void 0,
+          tags: parseTagFilter(args.tags),
           limit: num(args, "limit", 50, 1, 200)
         });
         if (matches.length === 0) return "No matches.";
@@ -43948,9 +44079,10 @@ function createVaultTools(ctx) {
     {
       name: "list_notes",
       title: "List notes",
-      description: "List notes, most recently modified first, optionally inside one folder.",
+      description: "List notes, most recently modified first, optionally inside one folder or only notes with given tags.",
       inputSchema: schema({
         folder: typebox_exports.Optional(typebox_exports.String({ description: "Folder to list (default: whole vault)" })),
+        tags: typebox_exports.Optional(typebox_exports.String({ description: 'Only notes with all of these tags, comma separated, e.g. "personal" or "#work, #project/garden". Nested tags count.' })),
         limit: typebox_exports.Optional(typebox_exports.Integer({ description: "Max notes (default 50, max 500)" }))
       }),
       readOnly: true,
@@ -43958,11 +44090,32 @@ function createVaultTools(ctx) {
         const folder = str(args, "folder", false).replace(/^\/+|\/+$/g, "");
         const prefix = folder ? folder + "/" : "";
         const limit2 = num(args, "limit", 50, 1, 500);
-        const notes = search.notes().filter((f) => !prefix || f.path.startsWith(prefix)).sort((a, b) => b.mtime - a.mtime);
-        if (notes.length === 0) return folder ? `No notes in ${folder}.` : "The vault has no notes.";
+        const tags = parseTagFilter(args.tags);
+        const notes = (tags.length > 0 ? await search.notesWithTags(tags) : search.notes()).filter((f) => !prefix || f.path.startsWith(prefix)).sort((a, b) => b.mtime - a.mtime);
+        if (notes.length === 0) {
+          if (tags.length > 0) return `No notes tagged ${tags.map((t) => "#" + t).join(", ")}${folder ? ` in ${folder}` : ""}.`;
+          return folder ? `No notes in ${folder}.` : "The vault has no notes.";
+        }
         const shown = notes.slice(0, limit2).map(describeFile).join("\n");
         return notes.length > limit2 ? `${shown}
 \u2026 ${notes.length - limit2} more` : shown;
+      }
+    },
+    {
+      name: "list_tags",
+      title: "List tags",
+      description: "Every tag used in the vault (frontmatter tags and inline #tags) with how many notes use it, most used first.",
+      inputSchema: schema({
+        limit: typebox_exports.Optional(typebox_exports.Integer({ description: "Max tags (default 100, max 1000)" }))
+      }),
+      readOnly: true,
+      async run(args) {
+        const limit2 = num(args, "limit", 100, 1, 1e3);
+        const counts = await search.tagCounts();
+        if (counts.length === 0) return "No notes have tags.";
+        const shown = counts.slice(0, limit2).map((c) => `#${c.tag} (${c.count} note${c.count === 1 ? "" : "s"})`).join("\n");
+        return counts.length > limit2 ? `${shown}
+\u2026 ${counts.length - limit2} more` : shown;
       }
     },
     {
@@ -60789,6 +60942,7 @@ var AGENT_TOOL_GUIDE = `You can use tools to work with the user's Obsidian vault
 
 How to find things:
 - Use search_notes for topics and grep_notes for exact names, dates, numbers or phrases. Search before you read.
+- When the user asks about notes with a tag (e.g. "my #personal notes"), pass it as the tags filter of search_notes, grep_notes or list_notes. list_tags shows which tags exist.
 - If a search finds nothing useful, try synonyms or related words (e.g. "furnace" for "heating system") and search again before giving up.
 - Read the most promising notes with read_note before answering. Don't guess at note contents.
 
@@ -61218,7 +61372,7 @@ async function removeLegacyEmbeddingFiles(adapter, opts) {
 var manifest_default = {
   id: "private-ai",
   name: "Private AI",
-  version: "1.0.79",
+  version: "1.0.82",
   minAppVersion: "1.8.10",
   description: "Chat with your notes using a local AI model. Private by design: your notes never leave your device.",
   author: "GB",

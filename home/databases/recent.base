@@ -1,8 +1,4 @@
-filters:
-  or:
-    - file.inFolder("base")
-    - file.inFolder("sources")
-    - file.inFolder("projects")
+filters: /^(base|sources|projects)\//.matches(file.path)
 formulas:
   created_relative: created.relative()
   updated_relative: updated.relative()

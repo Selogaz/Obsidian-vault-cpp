@@ -16,8 +16,8 @@ formulas:
   outlinks: file.links.length
   created_relative: created.relative()
   updated_relative: updated.relative()
-  related_notes: '[file.links, file.backlinks].flat().map(value.asFile()).filter(value).filter(value.inFolder("base/notes")).map(value.path).unique().sort().map(link(value, file(value).name))'
-  stats_notes: formula.related_notes.length
+  related_notes: formula.related_note_paths.sort().map(link(value, file(value).name))
+  stats_notes: formula.related_note_paths.length
   stats_source: file.name
   category_status: if(!category.isEmpty(), "✅", "❌")
   category_type_valid: if(category.isEmpty(), "✅", if(list(category).filter(value.isType("link") && value.asFile().hasTag("system/category")).length == list(category).length, "✅", "❌"))
@@ -39,6 +39,7 @@ formulas:
   problem_valid: if(formula.problem_type_valid == "❌", "❌", "✅")
   creator_valid: if(formula.creator_type_valid == "❌" || formula.creator_category_valid == "❌", "❌", "✅")
   production_valid: if(formula.production_type_valid == "❌" || formula.production_category_valid == "❌", "❌", "✅")
+  related_note_paths: '[file.links, file.backlinks].flat().map(value.asFile()).filter(value).filter(value.inFolder("base/notes")).map(value.path).unique()'
 properties:
   formula.related_notes:
     displayName: 📝 linked notes
@@ -147,10 +148,6 @@ views:
       - tags
       - aliases
     sort:
-      - property: category
-        direction: ASC
-      - property: file.name
-        direction: ASC
       - property: formula.kanban
         direction: ASC
       - property: formula.created_relative
@@ -158,7 +155,7 @@ views:
     columnSize:
       file.name: 530
       note.addition: 90
-      note.zotero: 60
+      note.zotero: 1
       note.status: 1
       note.scientificity: 1
       note.rating: 1
@@ -187,10 +184,6 @@ views:
       - tags
       - aliases
     sort:
-      - property: category
-        direction: ASC
-      - property: file.name
-        direction: ASC
       - property: formula.kanban
         direction: ASC
       - property: formula.created_relative
@@ -219,8 +212,7 @@ views:
     name: "📋 Workflow: Kanban (v)"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("🟩")'
+        - '!status.containsAny("⬛", "🟩")'
     groupBy:
       property: formula.kanban
       direction: ASC
@@ -238,8 +230,6 @@ views:
       - production
       - url
     sort:
-      - property: meta
-        direction: ASC
       - property: formula.created_relative
         direction: DESC
     columnSize:
@@ -253,13 +243,16 @@ views:
     name: "📋 Workflow: Kanban (h)"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("🟩")'
+        - '!status.containsAny("⬛", "🟩")'
     order:
       - file.name
       - formula.type
       - scientificity
       - category
+    sort:
+      - property: order
+        direction: ASC
+    orderProperty: note.order
     groupProperty: note.status
     hideEmptyGroups: false
     hiddenGroups:
@@ -302,8 +295,7 @@ views:
     name: "✅ Workflow: Inline Tasks"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("🟩")'
+        - '!status.containsAny("⬛", "🟩")'
     filterTasks: true
     filterQuotes: false
     filterTasksType: incomplete
@@ -311,8 +303,7 @@ views:
     name: "🗄️ Workflow: Group By Type"
     filters:
       and:
-        - '!status.contains("⬛")'
-        - '!status.contains("🟩")'
+        - '!status.containsAny("⬛", "🟩")'
     groupBy:
       property: formula.type
       direction: ASC
@@ -484,8 +475,7 @@ views:
     name: "🟦 Status: In Progress"
     filters:
       or:
-        - status.contains("🟦")
-        - status.contains("⚛")
+        - status.containsAny("🟦", "⚛")
     order:
       - file.name
       - addition
@@ -530,8 +520,6 @@ views:
       - production
       - url
     sort:
-      - property: category
-        direction: ASC
       - property: formula.created_relative
         direction: DESC
     columnSize:
@@ -919,7 +907,7 @@ views:
     filters:
       and:
         - "!end.isEmpty()"
-        - status.contains("🟩") || status.contains("📢") || status.contains("⬛")
+        - status.containsAny("🟩", "📢", "⬛")
     groupBy:
       property: formula.stats_status
       direction: ASC

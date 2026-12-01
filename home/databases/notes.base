@@ -19,11 +19,8 @@ formulas:
         )
       )
     )
-  total_links: file.backlinks.length + file.links.length
-  imbalance: |
-    if(file.backlinks.length > file.links.length,
-      file.backlinks.length - file.links.length,
-      file.links.length - file.backlinks.length)
+  total_links: formula.backlinks + formula.outlinks
+  imbalance: (formula.backlinks - formula.outlinks).abs()
   primary_backlinks: |
     file.backlinks.filter(
       file(value).hasTag("note") ||
@@ -146,12 +143,7 @@ views:
       formula.outlinks: 1
   - type: table
     name: 🌲 Evergreens
-    filters:
-      or:
-        - file.hasTag("note/basic/evergreen")
-        - file.hasTag("note/basic/incubator")
-        - file.hasTag("note/basic/fern")
-        - file.hasTag("note/basic/seed")
+    filters: file.hasTag("note/basic/evergreen", "note/basic/incubator", "note/basic/fern", "note/basic/seed")
     groupBy:
       property: formula.rank
       direction: ASC
@@ -173,12 +165,7 @@ views:
       formula.outlinks: 1
   - type: dynamic-views-masonry
     name: 🌲 Evergreens (cards)
-    filters:
-      or:
-        - file.hasTag("note/basic/evergreen")
-        - file.hasTag("note/basic/incubator")
-        - file.hasTag("note/basic/fern")
-        - file.hasTag("note/basic/seed")
+    filters: file.hasTag("note/basic/evergreen", "note/basic/incubator", "note/basic/fern", "note/basic/seed")
     groupBy:
       property: formula.rank
       direction: ASC
@@ -402,12 +389,7 @@ views:
       - file.name
   - type: chart-pie
     name: "📈 Statistics: By Evergreens"
-    filters:
-      or:
-        - file.hasTag("note/basic/evergreen")
-        - file.hasTag("note/basic/incubator")
-        - file.hasTag("note/basic/fern")
-        - file.hasTag("note/basic/seed")
+    filters: file.hasTag("note/basic/evergreen", "note/basic/incubator", "note/basic/fern", "note/basic/seed")
     sort:
       - property: formula.rank
         direction: ASC

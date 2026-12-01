@@ -59,7 +59,7 @@
   "fixIMEProblem": true,
   "excludeLinksInCurrentLine": true,
   "tableLinkSuppression": true,
-  "lastSeenVersion": "1.24.32",
+  "lastSeenVersion": "1.24.37",
   "onlyLinkOnce": false,
   "excludeLinksToRealLinkedFiles": false,
   "includeAliases": true,
@@ -164,12 +164,7 @@
     "scales": {}
   },
   "__fakelinkSizeCache2": {
-    "images": {
-      "files/AIdro_kxmxhabpgTTsOLMlUTaBUEdZfT7_yDCb7iEDpuPkg=s32-c-k-c0x00ffffff-no-rj.jpg\u00001794401438244": {
-        "w": 32,
-        "h": 32
-      }
-    },
+    "images": {},
     "pdf": {},
     "embeds": {
       "Другая заметка": [
@@ -202,62 +197,10 @@
           "h": 49
         }
       ],
-      "java view": [
+      "отклики каждые 30 минут с codex": [
         {
           "w": 700,
-          "h": 610
-        }
-      ],
-      "java matrialized view": [
-        {
-          "w": 700,
-          "h": 606
-        }
-      ],
-      "циклы движения по VENOM": [
-        {
-          "w": 700,
-          "h": 99
-        }
-      ],
-      "определение стратегирования": [
-        {
-          "w": 700,
-          "h": 375
-        },
-        {
-          "w": 520,
-          "h": 566
-        }
-      ],
-      "java middle Verme резюме опыта для собесов": [
-        {
-          "w": 700,
-          "h": 4017
-        }
-      ],
-      "java endpoint": [
-        {
-          "w": 520,
-          "h": 421
-        }
-      ],
-      "способы внедрения зависимостей": [
-        {
-          "w": 700,
-          "h": 293
-        }
-      ],
-      "принцип единственной ответственности": [
-        {
-          "w": 700,
-          "h": 196
-        }
-      ],
-      "Прогресс — ЕГЭ Математика#🟦 10.03.2026 - 11/100": [
-        {
-          "w": 700,
-          "h": 1554
+          "h": 690
         }
       ]
     },

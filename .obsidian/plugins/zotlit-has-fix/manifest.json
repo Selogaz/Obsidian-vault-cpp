@@ -1,0 +1,9 @@
+{
+  "id": "zotlit-has-fix",
+  "name": "ZotLit :has() perf fix",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Strips ZotLit's ':has(:focus-visible...)' selector branch that forces near-full style recalculation on every Markdown render. Local workaround until upstream fix.",
+  "author": "local",
+  "isDesktopOnly": false
+}
