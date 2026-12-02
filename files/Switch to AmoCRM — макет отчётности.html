@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчётность в amoCRM — макет</title>
+<style>
+/* Layout: узкая шапка, переключатель двух рабочих столов, сетка карточек 12 колонок, затем пояснения и ограничение. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --surface-2:#eaeef2; --line:#d9e0e6;
+  --fg:#18222b; --muted:#5a6a78; --accent:#1f6f78; --accent-soft:#dcedee;
+  --c1:#1f6f78; --c2:#7a5ea8; --c3:#9aa8b5;
+  --good:#2f7d4f; --warn:#b4600c; --warn-soft:#fbeedd; --bad:#b3372e; --bad-soft:#f9e4e1;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161c; --surface:#18212a; --surface-2:#222d38; --line:#2d3a47;
+    --fg:#e6ecf1; --muted:#9aabba; --accent:#5fb8c1; --accent-soft:#1d3a3f;
+    --c1:#5fb8c1; --c2:#b19ae0; --c3:#6f8294;
+    --good:#6fc58f; --warn:#e8a057; --warn-soft:#3a2b18; --bad:#ee7f75; --bad-soft:#3d1f1c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161c; --surface:#18212a; --surface-2:#222d38; --line:#2d3a47;
+  --fg:#e6ecf1; --muted:#9aabba; --accent:#5fb8c1; --accent-soft:#1d3a3f;
+  --c1:#5fb8c1; --c2:#b19ae0; --c3:#6f8294;
+  --good:#6fc58f; --warn:#e8a057; --warn-soft:#3a2b18; --bad:#ee7f75; --bad-soft:#3d1f1c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;margin:0;
+  padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.note{font-size:12px;color:var(--muted);margin:0}
+header h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:68ch}
+h2{font-size:19px;margin:0 0 12px;text-wrap:balance}
+h3{font-size:14px;margin:0;font-weight:650}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-weight:600;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;
+  padding:10px 14px;margin-bottom:-1px;cursor:pointer;border-radius:6px 6px 0 0}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tab:focus-visible,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:16px;padding-top:16px}
+
+.who{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.chip.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{grid-column:span 12;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0;
+  display:flex;flex-direction:column;gap:12px}
+.card .src{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}
+@media (max-width:980px){.s3{grid-column:span 6}.s4,.s5,.s6,.s7,.s8{grid-column:span 12}}
+@media (max-width:520px){.s3{grid-column:span 12}}
+
+.kpi .v{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi .d{font-size:12px;font-variant-numeric:tabular-nums}
+.d.bad{color:var(--bad)}.d.good{color:var(--good)}.d.flat{color:var(--muted)}
+
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
+tr.zero td{color:var(--muted)}
+.pct{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.pct i{display:inline-block;height:6px;border-radius:3px;background:var(--accent);min-width:1px}
+.pill{font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.good{background:var(--accent-soft);color:var(--good)}
+
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--muted);font-family:var(--font);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--k)}
+
+.alert{border-color:var(--warn);background:linear-gradient(var(--warn-soft),var(--warn-soft)),var(--surface)}
+.alert .banner{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.alert .banner b{color:var(--warn)}
+
+.bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar>i.low{background:var(--warn)}
+.goal{display:flex;flex-direction:column;gap:5px}
+.goal .row{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-variant-numeric:tabular-nums}
+.goal .row span:first-child{color:var(--muted)}
+
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list li:last-child{border-bottom:0}
+.list .meta{color:var(--muted);font-size:12px;white-space:nowrap}
+.stage{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.stage .bar{height:18px;border-radius:3px}
+.stage .bar>i{border-radius:3px}
+.stage em{font-style:normal;text-align:right;font-weight:600}
+
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.sources li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.sources p{margin:0;font-size:14px;color:var(--muted)}
+.tag{font-family:var(--mono);font-size:12px;background:var(--surface-2);padding:1px 6px;border-radius:4px;color:var(--fg)}
+.limit{border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--surface);border-radius:10px;padding:16px 18px}
+.limit p{margin:6px 0 0;max-width:80ch}
+footer{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.bar>i{transition:width .4s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="note">Макет: цифры иллюстративные, на основе аудита Битрикс24 за 2025–2026</p>
+  <h1>Отчётность в amoCRM — как это будет выглядеть</h1>
+  <p>Два рабочих стола на одних и тех же данных: руководитель видит всё по каналам и сотрудникам, менеджер видит только свои сделки, задачи и цели.</p>
+</header>
+
+<main>
+<div class="tabs" role="tablist" aria-label="Рабочий стол">
+  <button class="tab" role="tab" id="t-boss" aria-controls="p-boss" aria-selected="true">Рабочий стол руководителя (Все)</button>
+  <button class="tab" role="tab" id="t-mgr" aria-controls="p-mgr" aria-selected="false" tabindex="-1">Рабочий стол менеджера (Мои)</button>
+</div>
+
+<!-- РУКОВОДИТЕЛЬ -->
+<section class="panel" id="p-boss" role="tabpanel" aria-labelledby="t-boss">
+  <div class="who">
+    <span>Режим «Все» · Александр Пшенков, руководитель · период: ноябрь 2026</span>
+    <span><span class="chip on">Все</span> <span class="chip">Мои</span> <span class="chip">Ноябрь 2026</span> <span class="chip">Воронка «Розница»</span></span>
+  </div>
+
+  <div class="grid">
+    <div class="card kpi s3"><span class="l">Новые сделки за месяц</span><span class="v">97</span><span class="d bad">+3 к октябрю (94), в сентябре было 816</span><span class="src">виджет-число · фильтр «Новые за месяц»</span></div>
+    <div class="card kpi s3"><span class="l">Лиды</span><span class="v">455</span><span class="d flat">−10 к октябрю (465)</span><span class="src">виджет-число · «Неразобранное»</span></div>
+    <div class="card kpi s3"><span class="l">Выигранные сделки</span><span class="v">23</span><span class="d good">на сумму 1,84 млн ₽</span><span class="src">виджет-число · «Успешные за месяц»</span></div>
+    <div class="card kpi s3"><span class="l">Конверсия заявка → продажа</span><span class="v">5,1%</span><span class="d flat">23 из 455</span><span class="src">«Анализ продаж», воронка «Розница»</span></div>
+
+    <div class="card s7">
+      <div class="head"><h3>Каналы: заявки, работа, продажи, конверсия</h3><span class="chip">ноябрь 2026</span></div>
+      <div class="tw">
+      <table>
+        <thead><tr><th>Канал</th><th>Заявки</th><th>В работе</th><th>Продажи</th><th>Конверсия</th></tr></thead>
+        <tbody id="chan"></tbody>
+        <tfoot><tr><td>Итого</td><td>455</td><td>87</td><td>23</td><td>5,1%</td></tr></tfoot>
+      </table>
+      </div>
+      <span class="src">собрано из сохранённых фильтров по каналу: по одному на строку, значения вручную в единую таблицу не сводятся</span>
+    </div>
+
+    <div class="card s5">
+      <div class="head"><h3>Сделки по каналам, июнь — ноябрь</h3></div>
+      <svg id="months" viewBox="0 0 440 250" role="img" aria-label="Столбчатая диаграмма новых сделок по месяцам, разбивка по каналам: Авито WirsUP, Авито Raceorly, остальные"></svg>
+      <div class="legend"><span style="--k:var(--c1)">Авито WirsUP</span><span style="--k:var(--c2)">Авито Raceorly</span><span style="--k:var(--c3)">Остальные каналы</span></div>
+      <span class="src">виджет «Источники сделок» по месяцам · «Анализ продаж»</span>
+    </div>
+
+    <div class="card alert s7">
+      <div class="head"><h3>Авито: поток за неделю</h3><span class="pill bad">просадка</span></div>
+      <div class="banner"><span>Новых сделок с Авито WirsUP за последнюю неделю: <b>3</b>. В августе было около 117 в неделю. С Авито Raceorly сделок нет с 15 сентября. Если объявления идут, коннектор отвалился.</span></div>
+      <svg id="avito" viewBox="0 0 520 190" role="img" aria-label="Новые сделки с Авито WirsUP по неделям: от 1 до 6 в неделю, при норме около 117"></svg>
+      <span class="src">виджет-число «Новые за неделю: Авито WirsUP» и «…Raceorly»</span>
+    </div>
+
+    <div class="card s5">
+      <div class="head"><h3>Цели на ноябрь</h3><span class="chip">план ставит администратор</span></div>
+      <div class="goal"><div class="row"><span>Бюджет выигранных сделок</span><b>1,84 из 2,50 млн ₽</b></div><div class="bar"><i style="width:74%"></i></div></div>
+      <div class="goal"><div class="row"><span>Число выигранных сделок</span><b>23 из 30</b></div><div class="bar"><i style="width:77%"></i></div></div>
+      <div class="goal"><div class="row"><span>Новые сделки с Авито</span><b>18 из 120</b></div><div class="bar"><i class="low" style="width:15%"></i></div></div>
+      <div class="goal"><div class="row"><span>Время ответа до 15 минут</span><b>81% из 90%</b></div><div class="bar"><i style="width:90%"></i></div></div>
+      <span class="src">блок «Цели» · тариф «Расширенный»</span>
+    </div>
+
+    <div class="card s12" style="grid-column:span 12">
+      <div class="head"><h3>Сотрудники</h3><span class="chip">3 лицензии: Катаев, Бабичева, Бахмут</span></div>
+      <div class="tw">
+      <table>
+        <thead><tr><th>Менеджер</th><th>Сделки в работе</th><th>Выиграно</th><th>Задачи: сделано / просрочено</th><th>Время ответа, мин</th><th>Звонки вх / исх</th></tr></thead>
+        <tbody>
+          <tr><td>Максим Катаев</td><td>41</td><td>11</td><td>64 / 3</td><td>9</td><td>131 / 60</td></tr>
+          <tr><td>Анастасия Бабичева</td><td>28</td><td>8</td><td>52 / 6</td><td>14</td><td>74 / 112</td></tr>
+          <tr><td>Светлана Бахмут</td><td>35</td><td>4</td><td>88 / 11</td><td>22</td><td>58 / 143</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <span class="src">«Отчёт по сотрудникам» и «Звонки» · в звонки попадают только разговоры, привязанные к карточке</span>
+    </div>
+  </div>
+</section>
+
+<!-- МЕНЕДЖЕР -->
+<section class="panel" id="p-mgr" role="tabpanel" aria-labelledby="t-mgr" hidden>
+  <div class="who">
+    <span>Режим «Мои» · Светлана Бахмут, менеджер · сегодня</span>
+    <span><span class="chip">Все</span> <span class="chip on">Мои</span> <span class="chip">Воронка «Розница»</span></span>
+  </div>
+  <div class="grid">
+    <div class="card s6">
+      <div class="head"><h3>Мои сделки по этапам</h3><span class="chip">35 в работе</span></div>
+      <div id="stages" style="display:flex;flex-direction:column;gap:8px"></div>
+      <span class="src">«Анализ продаж» с фильтром «Мои»</span>
+    </div>
+
+    <div class="card s6">
+      <div class="head"><h3>Мои задачи на сегодня</h3><span class="chip">6</span></div>
+      <ul class="list">
+        <li><span>Перезвонить по счёту, ООО «Камские детали»</span><span class="meta">10:30</span></li>
+        <li><span>Отправить расчёт, сделка Авито WirsUP</span><span class="meta">11:00</span></li>
+        <li><span>Уточнить наличие, звонок с 255-49-44</span><span class="meta">12:15</span></li>
+        <li><span>Связаться со вторым клиентом с почты</span><span class="meta">14:00</span></li>
+        <li><span>Подтвердить оплату по сделке «Дром»</span><span class="meta">15:30</span></li>
+        <li><span>Закрыть сделку без движения 14 дней</span><span class="meta">17:00</span></li>
+      </ul>
+    </div>
+
+    <div class="card s4" style="border-color:var(--bad)">
+      <div class="head"><h3>Мои просроченные</h3><span class="pill bad">11</span></div>
+      <ul class="list">
+        <li><span>Выслать КП, Пермь, монтаж</span><span class="meta">3 дн.</span></li>
+        <li><span>Позвонить после отгрузки</span><span class="meta">2 дн.</span></li>
+        <li><span>Согласовать цену, заявка с сайта</span><span class="meta">2 дн.</span></li>
+        <li><span class="meta">и ещё 8, список открывается по клику</span><span></span></li>
+      </ul>
+      <span class="src">фильтр «Без задачи» и «Просроченные»</span>
+    </div>
+
+    <div class="card s4">
+      <div class="head"><h3>Мои цели на ноябрь</h3></div>
+      <div class="goal"><div class="row"><span>Бюджет</span><b>0,42 из 0,80 млн ₽</b></div><div class="bar"><i style="width:52%"></i></div></div>
+      <div class="goal"><div class="row"><span>Выигранные сделки</span><b>4 из 10</b></div><div class="bar"><i class="low" style="width:40%"></i></div></div>
+      <div class="goal"><div class="row"><span>Время ответа до 15 минут</span><b>78% из 90%</b></div><div class="bar"><i style="width:87%"></i></div></div>
+    </div>
+
+    <div class="card s4">
+      <div class="head"><h3>Мои звонки</h3><span class="chip">ноябрь</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="kpi"><span class="v">58</span><br><span class="l">входящих</span></div>
+        <div class="kpi"><span class="v">143</span><br><span class="l">исходящих</span></div>
+        <div class="kpi"><span class="v">4:12</span><br><span class="l">средняя длительность</span></div>
+        <div class="kpi"><span class="v">9</span><br><span class="l">без привязки к карточке</span></div>
+      </div>
+      <span class="src">отчёт «Звонки», срез по менеджеру</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<section>
+  <h2>Откуда берутся цифры</h2>
+  <ul class="sources">
+    <li><span class="eyebrow">Канал</span><b>Поле «Канал» и тег</b><p>Правило при создании сделки ставит поле <span class="tag">Канал</span> из списка и тег с тем же названием. Менеджер ничего не вписывает.</p></li>
+    <li><span class="eyebrow">Звонок</span><b>Канал по номеру</b><p>Входящий звонок получает канал «Звонок» и тег с последними цифрами номера, на который позвонили. Номера Битрикса получают свой тег.</p></li>
+    <li><span class="eyebrow">Сайт</span><b>UTM с формы</b><p>Скрытые поля формы передают <span class="tag">utm_source</span>, <span class="tag">utm_medium</span>, <span class="tag">utm_campaign</span> в поля сделки. Канал «Сайт», а ВК или Instagram видно по <span class="tag">utm_source</span>.</p></li>
+    <li><span class="eyebrow">Instagram</span><b>Директ без заявки</b><p>Директ подключается сторонним виджетом, источник «Instagram Direct» ставит правило на канал. Сначала стоит проверить реальную долю обращений оттуда.</p></li>
+    <li><span class="eyebrow">Авито, Дром</span><b>Свой канал на каждый аккаунт</b><p>Авито WirsUP, Авито Raceorly и Дром считаются отдельными источниками, поэтому просадку видно по каждому аккаунту.</p></li>
+    <li><span class="eyebrow">Фильтры</span><b>Сохранённые фильтры</b><p>По фильтру на канал плюс «Новые сегодня», «Без задачи», «Успешные за месяц». Из них собираются виджеты-числа.</p></li>
+  </ul>
+</section>
+
+<section class="limit">
+  <h3>Чего в amoCRM не будет</h3>
+  <p>Единой таблицы «канал → заявки → звонки → продажи» в amoCRM нет. Сводка на этой странице собирается из сохранённых фильтров и числовых виджетов. Отчёт по звонкам показывает звонки по менеджерам, а не по номерам, поэтому разбивка по номерам идёт через тег на сделке. Стоимость заявки и окупаемость рекламы потребуют отдельной сквозной аналитики.</p>
+</section>
+</div>
+
+<footer class="wrap" style="margin-top:20px">Иллюстрация макета: интерфейс, цвета и названия блоков не повторяют amoCRM.</footer>
+
+<script>
+(function(){
+  var rows=[["Звонок",155,31,9],["Почта",126,19,3],["Сайт (Wirsup, Raceorly)",91,17,5],["MAX",21,5,1],["Авито WirsUP",18,6,2],["Дром",17,4,2],["ВКонтакте",17,3,1],["Instagram",6,1,0],["Telegram",4,1,0],["Авито Raceorly",0,0,0]];
+  var tb=document.getElementById("chan"),h="";
+  rows.forEach(function(r){
+    var c=r[1]?(r[3]/r[1]*100):0, cs=r[1]?c.toFixed(1).replace(".",",")+"%":"—";
+    var extra=r[0]==="Авито WirsUP"?' <span class="pill warn">просадка</span>':r[0]==="Авито Raceorly"?' <span class="pill bad">нет с 15.09</span>':"";
+    h+='<tr'+(r[1]?"":' class="zero"')+'><td>'+r[0]+extra+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td><span class="pct"><i style="width:'+Math.round(c*4)+'px"></i>'+cs+'</span></td></tr>';
+  });
+  tb.innerHTML=h;
+
+  var NS="http://www.w3.org/2000/svg";
+  function el(p,n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+
+  // Столбцы по месяцам (данные аудита)
+  var m=[["июнь",684,210,164],["июль",555,269,143],["авг",517,214,188],["сен",406,51,359],["окт",9,0,85],["ноя",18,0,79]];
+  var s=document.getElementById("months"),L=34,B=215,T=14,W=440,max=1200,Hh=B-T,bw=40,step=(W-L)/m.length;
+  [0,300,600,900,1200].forEach(function(v){var y=B-v/max*Hh;el(s,"line",{x1:L,x2:W,y1:y,y2:y,stroke:"var(--line)","stroke-width":1});el(s,"text",{x:L-6,y:y+4,"text-anchor":"end"},v)});
+  var cols=["var(--c1)","var(--c2)","var(--c3)"];
+  m.forEach(function(r,i){
+    var x=L+i*step+(step-bw)/2,y=B,tot=r[1]+r[2]+r[3];
+    for(var k=1;k<=3;k++){var hh=r[k]/max*Hh;if(hh<=0)continue;y-=hh;el(s,"rect",{x:x,y:y,width:bw,height:hh,fill:cols[k-1]})}
+    el(s,"text",{x:x+bw/2,y:y-5,"text-anchor":"middle",style:"fill:var(--fg);font-weight:600"},tot);
+    el(s,"text",{x:x+bw/2,y:B+16,"text-anchor":"middle"},r[0]);
+  });
+
+  // Авито по неделям
+  var w=[["6.10",2],["13.10",3],["20.10",1],["27.10",3],["3.11",5],["10.11",4],["17.11",6],["24.11",3]];
+  var a=document.getElementById("avito"),AL=40,AB=150,AT=10,AW=520,ah=AB-AT,amax=120,abw=34,as=(AW-AL)/w.length;
+  [0,40,80,120].forEach(function(v){var y=AB-v/amax*ah;el(a,"line",{x1:AL,x2:AW,y1:y,y2:y,stroke:"var(--line)"});el(a,"text",{x:AL-6,y:y+4,"text-anchor":"end"},v)});
+  var ny=AB-117/amax*ah;
+  el(a,"line",{x1:AL,x2:AW,y1:ny,y2:ny,stroke:"var(--muted)","stroke-dasharray":"5 4"});
+  el(a,"text",{x:AL+6,y:ny+13},"в августе около 117 в неделю");
+  w.forEach(function(r,i){
+    var x=AL+i*as+(as-abw)/2,hh=Math.max(r[1]/amax*ah,2);
+    el(a,"rect",{x:x,y:AB-hh,width:abw,height:hh,fill:"var(--warn)"});
+    el(a,"text",{x:x+abw/2,y:AB-hh-5,"text-anchor":"middle",style:"fill:var(--fg);font-weight:600"},r[1]);
+    el(a,"text",{x:x+abw/2,y:AB+16,"text-anchor":"middle"},r[0]);
+  });
+  el(a,"text",{x:AL,y:AB+34},"недели с понедельника, WirsUP");
+
+  // Этапы менеджера
+  var st=[["Новая",9],["В работе",12],["Расчёт",7],["Счёт выставлен",4],["Ждёт оплаты",3]],sh="";
+  st.forEach(function(r){sh+='<div class="stage"><span>'+r[0]+'</span><div class="bar"><i style="width:'+r[1]/12*100+'%"></i></div><em>'+r[1]+'</em></div>'});
+  document.getElementById("stages").innerHTML=sh;
+
+  // Вкладки
+  var tabs=[document.getElementById("t-boss"),document.getElementById("t-mgr")],ps=[document.getElementById("p-boss"),document.getElementById("p-mgr")];
+  function show(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",j===i);t.tabIndex=j===i?0:-1;ps[j].hidden=j!==i})}
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){show(i)});
+    t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=1-i;show(n);tabs[n].focus()}});
+  });
+})();
+</script>
+</body>
+</html>

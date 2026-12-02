@@ -29,7 +29,7 @@ updated: 2026-11-28T14:10:30+04:00
 - [ ] Купить hh.pro #task/one-off ➕ 2026-11-29
 - [ ] Собирать список вакансий и сопроводительные под них с помощью codex/claude. Операции с браузером на opencode, но анкеты делегировать  codex/claude. #task/multistep ➕ 2026-11-29
 - [ ] спроектировать автоматизированные отклики и на других платформах(хабр, getmatch и другие) #task/multistep ➕ 2026-11-29
-- [ ] Ответить на hh #task/next_action ➕ 2026-11-30
+- [x] Ответить на hh #task/next_action ➕ 2026-11-30 ✅ 2026-12-02
 
 ![[отклики каждые 30 минут с codex]]
 https://claude.ai/artifact/PDmEzfBwFdPY3zTVJADU4h

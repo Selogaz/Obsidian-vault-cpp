@@ -596,7 +596,8 @@
         1975,
         1993,
         2039,
-        2303
+        2303,
+        4019
       ]
     },
     "R9JWDPR6": {
@@ -642,7 +643,11 @@
         4010,
         4012,
         4013,
-        4015
+        4015,
+        4017,
+        4020,
+        4022,
+        4023
       ]
     }
   },
@@ -700,6 +705,33 @@
       "itemKey": "XEU9I9SW",
       "libraryID": 1,
       "select": "zotero://select/library/items/XEU9I9SW"
+    },
+    {
+      "key": "B3VK4YUU",
+      "version": 0,
+      "itemType": "webpage",
+      "title": "(151) 9 NEW Claude Mods that can truly change how you work - YouTube",
+      "citationKey": "1519NEW",
+      "url": "https://www.youtube.com/watch?v=lDrAZ1wAyVs",
+      "accessDate": "2026-12-02T10:29:15Z",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-02T10:29:15Z",
+      "dateModified": "2026-12-02T10:29:15Z",
+      "uri": "http://zotero.org/users/16981227/items/B3VK4YUU",
+      "itemID": 4023,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "B3VK4YUU",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/B3VK4YUU"
     },
     {
       "key": "7EITUUWT",
@@ -1099,6 +1131,41 @@
       "itemKey": "7IK9F3WX",
       "libraryID": 1,
       "select": "zotero://select/library/items/7IK9F3WX"
+    },
+    {
+      "key": "48QRZRYV",
+      "version": 0,
+      "itemType": "videoRecording",
+      "title": "Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic",
+      "abstractNote": "1,2 млн просмотров  2 нед. назад\n\n\n  \n  1 224 163 просмотра • 12 нояб. 2026 г.\n\n\n\n\n          \n          \n          \n          \n          \n          The models have gotten really good, and most of what we've added to our Claude Code setups over the past year is now holding them back. In this talk I'll go through what Claude Code best practices look like for the Claude 5.5 models, what's still worth keeping, and what you no longer need to think about.\n …ещё\nещё\n\n              \n  \n    \n      \n    \n    \n        \n      Конспект\n    \n    \n      Lydia Hallie explores how the evolution of AI models necessitates a shift in developer workflows. By leveraging auto-mode, sandboxed environments, and automated verification, developers can move from manual oversight to managing complex, long-running agentic sessions that handle larger codebases efficiently.\n    \n    \n      \n      \n        \n          Краткий пересказ от ИИ\n        \n        \n          \n            ИИ может ошибаться. Перепроверяйте ответы.\n            \n          \n        \n      \n    \n  \n  \n    \n    \n      \n      Конспект\n    \n    \n    \n  \n\nLydia Hallie explores how the evolution of AI models necessitates a shift in developer workflows. By leveraging auto-mode, sandboxed environments, and automated verification, developers can move from manual oversight to managing complex, long-running agentic sessions that handle larger codebases efficiently.\n\n\n\n\n\nКак это было сделаноАвтодубляжЗвуковые дорожки на некоторых языках были созданы автоматически. ПодробнееЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  \n  \n  \n    \n      Эпизоды\n      \n    \n  \n  \n  \n  \n  Показать все\n\n\n  \n  \n\n\n  \n    \n       \n    \n    \n  \n  \n    \n  \n    \n  \n  \n    Evolution of workflow\n    Evolution of workflow\n    0:00\n  \n\n\n  \n    Evolution of workflow\n  \n  0:00\n\n\n\n\n  \n    \n  \n  \n    Rethinking best practices\n    Rethinking best practices\n    2:14\n  \n\n\n  \n    Rethinking best practices\n  \n  2:14\n\n\n\n\n  \n    \n  \n  \n    Managing auto mode\n    Managing auto mode\n    4:11\n  \n\n\n  \n    Managing auto mode\n  \n  4:11\n\n\n\n\n  \n    \n  \n  \n    Safety and environment\n    Safety and environment\n    5:30\n  \n\n\n  \n    Safety and environment\n  \n  5:30\n\n\n\n\n  \n    \n  \n  \n    Cloud-based environments\n    Cloud-based environments\n    8:16\n  \n\n\n  \n    Cloud-based environments\n  \n  8:16\n\n\n\n\n  \n    \n  \n  \n    Verification strategies\n    Verification strategies\n    10:53\n  \n\n\n  \n    Verification strategies\n  \n  10:53\n\n\n\n\n  \n    \n  \n  \n    Scaling with CI and PRs\n    Scaling with CI and PRs\n    14:00\n  \n\n\n  \n    Scaling with CI and PRs\n  \n  14:00\n\n\n\n\n  \n    \n  \n  \n    Orchestration and conclusion\n    Orchestration and conclusion\n    15:10\n  \n\n\n  \n    Orchestration and conclusion\n  \n  15:10\n\n\n\n\n  \n  \n    \n       \n    \n    \n  \n\n\n\nУпомянутые люди1 человекЛидия Халли\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    AI Engineer\n    \n      1,08 млн подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО каналеLinkedin — Work with us!\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата12 нояб. 2026 г.Просмотры1 224 163Отметки \"Нравится\"13 196\n\n\n\n\n              \n\n\n            Свернуть",
+      "date": "2026",
+      "citationKey": "aiengineerRethinkingClaudeCode2026",
+      "url": "https://www.youtube.com/watch?v=vlfCjWuv4es",
+      "accessDate": "2026-12-02T10:28:56Z",
+      "libraryCatalog": "YouTube",
+      "creators": [
+        {
+          "name": "AI Engineer",
+          "creatorType": "creator"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-02T10:28:57Z",
+      "dateModified": "2026-12-02T10:28:57Z",
+      "uri": "http://zotero.org/users/16981227/items/48QRZRYV",
+      "itemID": 4022,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "48QRZRYV",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/48QRZRYV"
     },
     {
       "key": "HNCKTATY",
@@ -5698,6 +5765,36 @@
       "select": "zotero://select/library/items/BYBDGJCT"
     },
     {
+      "key": "BUKWM8WV",
+      "version": 9418,
+      "itemType": "webpage",
+      "title": "Лекции Станислава Дробышевского",
+      "abstractNote": "Станислав Дробышевский - палеоантрополог и популяризатор науки. Автор научных и популяризаторских книг и видео. Автор научных и популяризаторских книг и виде...",
+      "citationKey": "LekciiStanislavaDrobyshevskogo",
+      "url": "http://www.youtube.com/playlist?list=PLu9XBMrQghEENqWKlcIXcHDCN-o5CWKMe",
+      "accessDate": "2026-12-01T20:39:05Z",
+      "language": "ru-RU",
+      "websiteTitle": "YouTube",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-01T20:39:05Z",
+      "dateModified": "2026-12-01T20:39:12Z",
+      "uri": "http://zotero.org/users/16981227/items/BUKWM8WV",
+      "itemID": 4019,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "BUKWM8WV",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/BUKWM8WV"
+    },
+    {
       "key": "I9G8SXYA",
       "version": 5664,
       "itemType": "blogPost",
@@ -7986,6 +8083,49 @@
       "select": "zotero://select/library/items/CK3NEJVH"
     },
     {
+      "key": "ENDDUTEQ",
+      "version": 9421,
+      "itemType": "webpage",
+      "title": "Секция AI System Design | Кратко | Введение",
+      "abstractNote": "Все самое необходимое для прохождения собеседования по AI System Design",
+      "citationKey": "SekciyaAISystema",
+      "url": "https://nowinterview.ru/learn/ai-system-design/in-a-hurry/introduction",
+      "accessDate": "2026-12-02T09:53:36Z",
+      "language": "ru",
+      "websiteTitle": "NowInterview",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-02T09:53:36Z",
+      "dateModified": "2026-12-02T09:53:38Z",
+      "uri": "http://zotero.org/users/16981227/items/ENDDUTEQ",
+      "itemID": 4020,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Snapshot",
+          "url": "https://nowinterview.ru/learn/ai-system-design/in-a-hurry/introduction",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-12-02T09:53:36Z",
+          "dateModified": "2026-12-02T09:53:36Z",
+          "uri": "http://zotero.org/users/16981227/items/BJ6WQAT4",
+          "path": "/home/exuberance/Zotero/storage/BJ6WQAT4/introduction.html",
+          "select": "zotero://select/library/items/BJ6WQAT4"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "ENDDUTEQ",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/ENDDUTEQ"
+    },
+    {
       "key": "68CEXMNU",
       "version": 8553,
       "itemType": "webpage",
@@ -8115,6 +8255,58 @@
       "itemKey": "P33B72S7",
       "libraryID": 1,
       "select": "zotero://select/library/items/P33B72S7"
+    },
+    {
+      "key": "WK462PFV",
+      "version": 9414,
+      "itemType": "webpage",
+      "title": "Lessons from building Claude Code: How we use skills / claude.dev Blog",
+      "abstractNote": "What we learned building and scaling hundreds of skills internally at Anthropic.",
+      "date": "2026-06-03",
+      "citationKey": "shihiparLessonsBuildingClaude2026",
+      "url": "https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/",
+      "accessDate": "2026-12-01T20:20:06Z",
+      "shortTitle": "Lessons from building Claude Code",
+      "language": "en",
+      "extra": "Section: Skills",
+      "websiteTitle": "claude.dev Blog",
+      "creators": [
+        {
+          "firstName": "Thariq",
+          "lastName": "Shihipar",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-01T20:20:06Z",
+      "dateModified": "2026-12-01T20:20:06Z",
+      "uri": "http://zotero.org/users/16981227/items/WK462PFV",
+      "itemID": 4017,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Snapshot",
+          "url": "https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-12-01T20:20:11Z",
+          "dateModified": "2026-12-01T20:20:11Z",
+          "uri": "http://zotero.org/users/16981227/items/6SD6YDHE",
+          "path": "/home/exuberance/Zotero/storage/6SD6YDHE/lessons-from-building-claude-code-how-we-use-skills.html",
+          "select": "zotero://select/library/items/6SD6YDHE"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "WK462PFV",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/WK462PFV"
     },
     {
       "key": "SZPU8A87",

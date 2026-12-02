@@ -8,13 +8,13 @@
         "type": "tabs",
         "children": [
           {
-            "id": "5c12ef97b714862e",
+            "id": "bda9ef25e60d256c",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "home/index.md",
-                "mode": "preview",
+                "file": "periodic/daily/2026-12-01.md",
+                "mode": "source",
                 "source": false,
                 "backlinks": true,
                 "backlinkOpts": {
@@ -28,17 +28,27 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "index"
+              "title": "2026-12-01"
             }
           },
           {
-            "id": "037964dbb656f20b",
+            "id": "4cc92ebdb1a7c106",
+            "type": "leaf",
+            "state": {
+              "type": "task-calendar-panel",
+              "state": {},
+              "icon": "calendar-days",
+              "title": "Abyss Tasks"
+            }
+          },
+          {
+            "id": "e35b0985bef4b6db",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "home/fleetings.md",
-                "mode": "preview",
+                "file": "periodic/daily/2026-12-02.md",
+                "mode": "source",
                 "source": false,
                 "backlinks": true,
                 "backlinkOpts": {
@@ -52,7 +62,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "fleetings"
+              "title": "2026-12-02"
             }
           }
         ],
@@ -104,7 +114,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 330.99609375
+    "width": 330.99609375,
+    "collapsed": true
   },
   "right": {
     "id": "2266a43ed4d3dbb6",
@@ -120,6 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "periodic/daily/2026-12-02.md",
                 "followCursor": true,
                 "showSearch": false,
                 "searchQuery": ""
@@ -169,8 +181,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 332.69921875,
-    "collapsed": true
+    "width": 332.69921875
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -198,26 +209,34 @@
       "graph:Open graph view": false
     }
   },
-  "active": "037964dbb656f20b",
+  "active": "4cc92ebdb1a7c106",
   "lastOpenFiles": [
-    "base/notes/профилирование тормозов Obsidian.md",
-    "home/databases/periodic.base",
-    "home/fleetings.md",
-    "home/index.md",
+    "projects/Switch to AmoCRM.md",
+    "periodic/daily/2026-12-02.md",
+    "projects/sedU5Bn5n",
+    "projects/sedRl0Vpj",
+    "projects/sedHDjCgB",
+    "projects/sedxcBJ4r",
+    "projects/Switch to AmoCRM.md.tmp.23031.d706a83ce54b",
+    "projects/Switch to AmoCRM.md.tmp.23031.4dd0a8d81524",
+    "projects/Switch to AmoCRM.md.tmp.23031.7c9fe13b7071",
     "periodic/daily/2026-12-01.md",
-    "periodic/daily/sedDTp8XG",
+    "base/notes/reverse engineering.md",
     "base/additions/conversations/созвон без балдурика 30.11.md",
+    "base/additions/aggregators/flowing-abbyss - conversations.md",
+    "projects/Switch to AmoCRM.md.tmp.104255.c49ce6ff7e4b",
+    "projects/Switch to AmoCRM.md.tmp.104255.36977633ad0a",
+    "projects/Switch to AmoCRM.md.tmp.104255.2f19c6e7b91c",
+    "home/fleetings.md",
+    "base/notes/профилирование тормозов Obsidian.md",
+    "files/Switch to AmoCRM 20261201152331625.png",
+    "home/index.md",
     "periodic/daily/2026-11-30.md",
     "base/contacts/flowing-abbyss.md",
-    "base/additions/aggregators/flowing-abbyss - conversations.md",
     "base/contacts/Владимир Кравчук психолог.md",
     "base/additions/conversations/созвон 30.11.md",
     "base/additions/aggregators/Владимир Кравчук психолог - conversations.md",
-    "projects/Switch to AmoCRM.md",
-    "home/databases/breadcrumbs.base",
     "periodic/2026.canvas",
-    "home/databases/sources.base",
-    "home/databases/projects.base",
     "periodic/2025.canvas",
     "periodic/daily/2025-04-21.md",
     "periodic/today.md",
@@ -230,15 +249,7 @@
     "projects/Стратегия без иллюзий — чтение и практика.md",
     "periodic/statuses/inbox.md",
     "base/notes/DATE_2026-12-01 TIME_00-03-17.md",
-    "base/notes/DATE_2026-12-01 TIME_00-03-43.md",
-    "home/prefixes.md",
-    "base/categories/study.md",
     "files/2026-11-30 20261130174252623.png",
-    "projects/Switch to AmoCRM.md.tmp.1834781.44f9c8aba538",
-    "templates/views/pulse/view.js",
-    "templates/views/pulse/view.css",
-    "templates/views/pulse/data.json",
-    "templates/views/pulse",
     "files/инструкция по трассировке 20260922132913087.png",
     "files/инструкция по трассировке 20260922132820622.png",
     "files/DATE_2026-09-22 TIME_13-22-53 20260922132805276.png",
@@ -254,7 +265,6 @@
     "periodic/tasks (grouped by priority)_1.canvas",
     "files/test.png",
     "files/test.jpg",
-    "files/Pasted Image 20260107000747_014.png",
-    "files/japan_1.png"
+    "files/Pasted Image 20260107000747_014.png"
   ]
 }

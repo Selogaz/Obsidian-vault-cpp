@@ -22,8 +22,11 @@
   },
   "pinnedTags": [
     "#task/next_action",
-    "#task/multistep",
-    "#context/work/dev"
+    "#context/work/dev",
+    "#task/one-off",
+    "#task/idea",
+    "#task/someday",
+    "#task/multistep"
   ],
   "archivedTags": [],
   "archivedTagPrefixes": [],

@@ -2,7 +2,7 @@
 tags:
   - mark/addition/aggregator
 created: 2026-12-01T12:17:39+04:00
-updated: 2026-12-01T12:17:39+04:00
+updated: 2026-12-02T00:38:09+04:00
 contact:
   - "[[flowing-abbyss]]"
 cssclasses:
@@ -13,4 +13,3 @@ cssclasses:
 
 `BUTTON[add-conversation]`
 ![[interim.base#👅 Conversations]]
-
