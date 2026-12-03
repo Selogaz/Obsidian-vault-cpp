@@ -9,7 +9,7 @@ attribute:
 project:
   - "[[Подземелья Максвелла]]"
 milestone:
-status: 🟥
+status: 🟩
 priority: 🔺
 related:
 blockedBy:
@@ -21,11 +21,11 @@ creator:
 production:
 url:
 start:
-end:
+end: 2026-12-02
 icon: ✓
 color: "#d8d8d8"
 created: 2026-11-26T13:59:12+04:00
-updated: 2026-11-27T13:30:07+04:00
+updated: 2026-12-02T22:38:01+04:00
 ---
 
 Открой `apps/api/prisma/schema.prisma` и найди `model User`. Разбери `id`, `email`, `nickname`, `passwordHash`, `role` и `rbacUserRole`. Отметь, какие поля нужны для личного кабинета, какое значение у `role` по умолчанию и где хранится связь с разрешениями.
@@ -50,3 +50,16 @@ updated: 2026-11-27T13:30:07+04:00
 - что за [[sub и seed в контексте разработки|seed]]?
 - [[контроллер вебхука|контроллер dev-вебхука]]?
 - [[связь JWT с другими механизмами]]
+
+Поля для личного кабинета:
+- id
+- email
+- role
+
+Значение `role` по-умолчанию: `"user"`
+
+Связи с разрешениями:
+- `RbacUserRole` связывает пользователя с его RBAC-ролью по `userId` и `roleId`
+- `RbacRolePermission` связывает эту роль с конкретными разрешениями по `roleId` и `permissionKey`
+- Полная цепочка
+	- `User -> RbacUserRole -> RbacRole -> RbacRolePermission -> RbacPermission`
