@@ -8,7 +8,7 @@ relevant: false
 category:
   - "[[computer science]]"
 meta:
-  - "[[AI]]"
+  - "[[AI-engineering]]"
 icon: ⚡
 color: "#d0b040"
 created: 2026-07-05T22:09:40+03:00

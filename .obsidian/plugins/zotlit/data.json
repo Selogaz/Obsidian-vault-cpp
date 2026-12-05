@@ -131,8 +131,8 @@
   },
   "note.template-conversion-pending": false,
   "welcome.steps-shown": false,
-  "welcome.dismissed": true,
-  "welcome.requested": false,
+  "welcome.dismissed": false,
+  "welcome.requested": true,
   "note.template-conversion-result": {
     "document": "templates/create/sources/zotero/zotlit-profile.default.md",
     "trashed": 4,
@@ -140,14 +140,17 @@
   },
   "library.document": {
     "node": {
-      "kind": "library",
+      "kind": "collection",
       "library": {
         "type": "personal"
-      }
+      },
+      "path": [
+        "🗺️ productivity"
+      ]
     },
     "facets": [],
     "tags": [],
-    "search": "",
+    "search": "стр",
     "sort": [],
     "card": {
       "allFields": false,

@@ -16,7 +16,7 @@ scientificity:
 category:
   - "[[computer science]]"
 meta:
-  - "[[AI]]"
+  - "[[AI-engineering]]"
 problem: []
 creator:
   - "[[base/creators/Владимир Иванов|Владимир Иванов]]"

@@ -1,0 +1,10 @@
+{
+	"nodes":[
+		{"id":"092ce6c013f67163","x":111,"y":-161,"width":250,"height":60,"type":"text","text":"[[RAG]]"},
+		{"id":"6288651fd3252295","x":-180,"y":-161,"width":200,"height":60,"type":"text","text":"tool use"},
+		{"id":"bce477227dcae360","x":-120,"y":40,"width":400,"height":400,"type":"file","file":"base/notes/SSE-поток.md"}
+	],
+	"edges":[
+		{"id":"62269023b04f7144","fromNode":"6288651fd3252295","fromSide":"right","toNode":"092ce6c013f67163","toSide":"left"}
+	]
+}

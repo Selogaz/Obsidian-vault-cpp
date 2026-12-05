@@ -9,6 +9,7 @@ description:
 published:
 addition:
   - "[[Principles of Building AI Agents - conspectuses|📓]]"
+  - "[[Principles of Building AI Agents (2026-12-04) - roadmap.canvas|🗺️]]"
 zotero: "[🇿](zotero://select/items/@bhagwatPrinciplesBuildingAI)"
 status: 🟦
 rating:

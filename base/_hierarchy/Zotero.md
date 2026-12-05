@@ -10,7 +10,6 @@ category:
 meta:
   - "[[Работа с информацией]]"
 problem:
-  - "[[Zotero или ZotFlow в Obsidian]]"
 icon: 🧬
 color: "#b089c4"
 created: 2026-10-29T22:09:40+04:00

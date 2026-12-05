@@ -35,7 +35,7 @@ updated: 2026-10-23T22:06:42+04:00
 	- context window
 	- other model limitations
 	- other basic concepts
-- AI [[API]] и [[prompt engineering]]
+- [[AI-engineering]] [[API]] и [[prompt engineering]]
 	- parameters management
 	- queries to AI via [[API]]
 	- substrctkchit output

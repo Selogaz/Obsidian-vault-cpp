@@ -22,11 +22,12 @@
   },
   "pinnedTags": [
     "#task/next_action",
-    "#context/work/dev",
+    "#category/computer_science",
     "#task/one-off",
-    "#task/idea",
     "#task/someday",
-    "#task/multistep"
+    "#task/multistep",
+    "#context/work/dev",
+    "#context/work/self-product"
   ],
   "archivedTags": [],
   "archivedTagPrefixes": [],
@@ -323,5 +324,5 @@
     "tag": "",
     "folder": ""
   },
-  "savedViewStateSchemaVersion": 2
+  "savedViewStateSchemaVersion": 3
 }

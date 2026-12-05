@@ -69,8 +69,8 @@
     "initiallyExpandAllSubdecksInTree": true,
     "showContextInCards": true,
     "showIntervalInReviewButtons": true,
-    "flashcardHeightPercentage": 79.96272134203168,
-    "flashcardWidthPercentage": 40,
+    "flashcardHeightPercentage": 80,
+    "flashcardWidthPercentage": 39.98287671232877,
     "flashcardHeightPercentageMobile": 100,
     "flashcardWidthPercentageMobile": 100,
     "flashcardAgainText": "Again",
@@ -105,7 +105,7 @@
     "singlelineCardSeparator": "::",
     "singlelineReversedCardSeparator": ":::"
   },
-  "buryDate": "2026-12-02",
+  "buryDate": "2026-12-05",
   "buryList": [],
   "historyDeck": "statistics",
   "scheduleData": {

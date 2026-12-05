@@ -1,0 +1,9 @@
+{
+	"nodes":[
+		{"id":"866dec8868c952d2","x":100,"y":-100,"width":400,"height":400,"type":"file","file":"base/_problems/harness.md"},
+		{"id":"657113149e0f6842","x":-380,"y":-100,"width":360,"height":400,"type":"file","file":"base/_meta-notes/AI-engineering.md"}
+	],
+	"edges":[
+		{"id":"7a95f0f4ad31f68c","fromNode":"657113149e0f6842","fromSide":"right","toNode":"866dec8868c952d2","toSide":"left"}
+	]
+}
