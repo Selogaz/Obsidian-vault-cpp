@@ -112,7 +112,7 @@
     }
   },
   "version": {
-    "zotero": "9.0.6",
+    "zotero": "10.0.8",
     "bbt": "9.0.77"
   },
   "collections": {
@@ -123,7 +123,11 @@
       "collections": [],
       "items": [
         3372,
-        3374
+        3374,
+        4045,
+        4046,
+        4047,
+        4048
       ]
     },
     "QVNRAYT7": {
@@ -647,7 +651,8 @@
         4017,
         4020,
         4022,
-        4023
+        4023,
+        4108
       ]
     }
   },
@@ -708,7 +713,7 @@
     },
     {
       "key": "B3VK4YUU",
-      "version": 0,
+      "version": 9426,
       "itemType": "webpage",
       "title": "(151) 9 NEW Claude Mods that can truly change how you work - YouTube",
       "citationKey": "1519NEW",
@@ -1134,7 +1139,7 @@
     },
     {
       "key": "48QRZRYV",
-      "version": 0,
+      "version": 9425,
       "itemType": "videoRecording",
       "title": "Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic",
       "abstractNote": "1,2 млн просмотров  2 нед. назад\n\n\n  \n  1 224 163 просмотра • 12 нояб. 2026 г.\n\n\n\n\n          \n          \n          \n          \n          \n          The models have gotten really good, and most of what we've added to our Claude Code setups over the past year is now holding them back. In this talk I'll go through what Claude Code best practices look like for the Claude 5.5 models, what's still worth keeping, and what you no longer need to think about.\n …ещё\nещё\n\n              \n  \n    \n      \n    \n    \n        \n      Конспект\n    \n    \n      Lydia Hallie explores how the evolution of AI models necessitates a shift in developer workflows. By leveraging auto-mode, sandboxed environments, and automated verification, developers can move from manual oversight to managing complex, long-running agentic sessions that handle larger codebases efficiently.\n    \n    \n      \n      \n        \n          Краткий пересказ от ИИ\n        \n        \n          \n            ИИ может ошибаться. Перепроверяйте ответы.\n            \n          \n        \n      \n    \n  \n  \n    \n    \n      \n      Конспект\n    \n    \n    \n  \n\nLydia Hallie explores how the evolution of AI models necessitates a shift in developer workflows. By leveraging auto-mode, sandboxed environments, and automated verification, developers can move from manual oversight to managing complex, long-running agentic sessions that handle larger codebases efficiently.\n\n\n\n\n\nКак это было сделаноАвтодубляжЗвуковые дорожки на некоторых языках были созданы автоматически. ПодробнееЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  \n  \n  \n    \n      Эпизоды\n      \n    \n  \n  \n  \n  \n  Показать все\n\n\n  \n  \n\n\n  \n    \n       \n    \n    \n  \n  \n    \n  \n    \n  \n  \n    Evolution of workflow\n    Evolution of workflow\n    0:00\n  \n\n\n  \n    Evolution of workflow\n  \n  0:00\n\n\n\n\n  \n    \n  \n  \n    Rethinking best practices\n    Rethinking best practices\n    2:14\n  \n\n\n  \n    Rethinking best practices\n  \n  2:14\n\n\n\n\n  \n    \n  \n  \n    Managing auto mode\n    Managing auto mode\n    4:11\n  \n\n\n  \n    Managing auto mode\n  \n  4:11\n\n\n\n\n  \n    \n  \n  \n    Safety and environment\n    Safety and environment\n    5:30\n  \n\n\n  \n    Safety and environment\n  \n  5:30\n\n\n\n\n  \n    \n  \n  \n    Cloud-based environments\n    Cloud-based environments\n    8:16\n  \n\n\n  \n    Cloud-based environments\n  \n  8:16\n\n\n\n\n  \n    \n  \n  \n    Verification strategies\n    Verification strategies\n    10:53\n  \n\n\n  \n    Verification strategies\n  \n  10:53\n\n\n\n\n  \n    \n  \n  \n    Scaling with CI and PRs\n    Scaling with CI and PRs\n    14:00\n  \n\n\n  \n    Scaling with CI and PRs\n  \n  14:00\n\n\n\n\n  \n    \n  \n  \n    Orchestration and conclusion\n    Orchestration and conclusion\n    15:10\n  \n\n\n  \n    Orchestration and conclusion\n  \n  15:10\n\n\n\n\n  \n  \n    \n       \n    \n    \n  \n\n\n\nУпомянутые люди1 человекЛидия Халли\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    AI Engineer\n    \n      1,08 млн подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО каналеLinkedin — Work with us!\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата12 нояб. 2026 г.Просмотры1 224 163Отметки \"Нравится\"13 196\n\n\n\n\n              \n\n\n            Свернуть",
@@ -5766,7 +5771,7 @@
     },
     {
       "key": "BUKWM8WV",
-      "version": 9418,
+      "version": 9419,
       "itemType": "webpage",
       "title": "Лекции Станислава Дробышевского",
       "abstractNote": "Станислав Дробышевский - палеоантрополог и популяризатор науки. Автор научных и популяризаторских книг и видео. Автор научных и популяризаторских книг и виде...",
@@ -8041,7 +8046,7 @@
     },
     {
       "key": "CK3NEJVH",
-      "version": 0,
+      "version": 9410,
       "itemType": "webpage",
       "title": "Секция AI System Design | Кратко | Введение",
       "abstractNote": "Все самое необходимое для прохождения собеседования по AI System Design",
@@ -8084,7 +8089,7 @@
     },
     {
       "key": "ENDDUTEQ",
-      "version": 9421,
+      "version": 9425,
       "itemType": "webpage",
       "title": "Секция AI System Design | Кратко | Введение",
       "abstractNote": "Все самое необходимое для прохождения собеседования по AI System Design",
@@ -8463,7 +8468,7 @@
     },
     {
       "key": "FPGUET7X",
-      "version": 8313,
+      "version": 9467,
       "itemType": "videoRecording",
       "title": "Dr. Stone — watch anime online free on YummyAnime",
       "abstractNote": "After five years of harboring unspoken feelings, high-schooler Taiju Ooki is finally ready to confess his love to Yuzuriha Ogawa. Just when Taiju begins his confession however, a blinding green light strikes the Earth and petrifies mankind around the world—turning every single human into stone.\n\nSeveral millennia later, Taiju awakens to find the modern world completely nonexistent, as nature has flourished in the years humanity stood still. Among a stone world of statues, Taiju encounters one other living human: his science-loving friend Senkuu, who has been active for a few months. Taiju learns that Senkuu has developed a grand scheme—to launch the complete revival of civilization with science. Taiju's brawn and Senkuu's brains combine to forge a formidable partnership, and they soon uncover a method to revive those petrified.\n\nHowever, Senkuu's master plan is threatened when his ideologies are challenged by those who awaken. All the while, the reason for mankind's petrification remains unknown.\n\n[Written by MAL Rewrite]",
@@ -8481,13 +8486,15 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "🟩"
+        },
+        {
+          "tag": "🌔"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-11T06:44:36Z",
-      "dateModified": "2026-08-11T06:44:37Z",
+      "dateModified": "2026-12-06T08:41:59Z",
       "uri": "http://zotero.org/users/16981227/items/FPGUET7X",
       "itemID": 3374,
       "attachments": [
@@ -9567,6 +9574,43 @@
       "itemKey": "U6K3XJGJ",
       "libraryID": 1,
       "select": "zotero://select/library/items/U6K3XJGJ"
+    },
+    {
+      "key": "3D38DVF3",
+      "version": 9533,
+      "itemType": "videoRecording",
+      "title": "AI Bubble: ‘We have never seen something like this’ | Ed Zitron",
+      "abstractNote": "804 498 просмотров  4 дек. 2026 г.  The Tech Report\n\n\n\n          \n          \n          \n          \n          \n          “It’s two months of flat growth… I have not seen anything like that in AI.”\n\nWriter of Where’s Your Ed At and host of the Better Offline podcast Ed Zitron joins The Tech Report’s Isaac Pound to discuss OpenAI’s serious financial issues after the company reported flat growth for two straight months and has extend the timeframe on a recent funding round to attract investors meanwhile sellers of GPU compute are struggling to sell to customers.\n\n\n💰Discount link for Where's Your Ed At: https://edzitronswheresyouredatghosti... \n\n📩 Read Ed’s newsletter: https://wheresyoured.at \n🎧 Listen to Ed’s podcast: https://betteroffline.com\n\nFor more from Ed: \nBlueSky: @edzitron.com \nTwitter: @EdZitron\n\nInstagram:   / the_tech_reprt  \nFacebook: @TheTechReport“It’s two months of flat growth… I have not seen anything like that in AI.”\n\nWriter of Where’s Your Ed At and host of the Better Offline podcast Ed Zitron joins The Tech Report’s Isaac Pound to discuss OpenAI’s serious financial issues after the company reported flat growth for two straight months and has extend the timeframe on a recent funding round to a …ещё\nещё\n\n              \n\n\n\nКак это было сделаноАвтодубляжЗвуковые дорожки на некоторых языках были созданы автоматически. ПодробнееЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n  Другие выпуски подкаста\n\n\n  \n  \n    \n    162 серии\n    \n162 серии\n\n  \n\n\n  \n    The Tech Report\n  \n  The Tech Report\n  \n\n\n\n\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    The Tech Report\n    \n      150 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО канале\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата4 дек. 2026 г.Просмотры804 498Отметки \"Нравится\"10 628\n\n\n\n\n              \n\n\n            Свернуть",
+      "date": "2026",
+      "citationKey": "thetechreportAIBubbleWe2026",
+      "url": "https://www.youtube.com/watch?v=mynUNfY875Y",
+      "accessDate": "2026-12-07T01:17:39Z",
+      "shortTitle": "AI Bubble",
+      "libraryCatalog": "YouTube",
+      "runningTime": "35:53",
+      "creators": [
+        {
+          "name": "The Tech Report",
+          "creatorType": "creator"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-07T01:17:39Z",
+      "dateModified": "2026-12-07T01:17:39Z",
+      "uri": "http://zotero.org/users/16981227/items/3D38DVF3",
+      "itemID": 4108,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "3D38DVF3",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/3D38DVF3"
     },
     {
       "key": "XT29TK9F",
@@ -10933,7 +10977,7 @@
     },
     {
       "key": "LLJPR2JZ",
-      "version": 9408,
+      "version": 9413,
       "itemType": "blogPost",
       "citationKey": "zotero-item-4014",
       "url": "https://t.me/sd_interview/54",
@@ -10955,6 +10999,125 @@
       "itemKey": "LLJPR2JZ",
       "libraryID": 1,
       "select": "zotero://select/library/items/LLJPR2JZ"
+    },
+    {
+      "key": "H7UL79IB",
+      "version": 9461,
+      "itemType": "book",
+      "title": "SPQR: История Древнего Рима",
+      "citationKey": "zotero-item-4045",
+      "creators": [
+        {
+          "name": "Mary Beard",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-06T08:35:28Z",
+      "dateModified": "2026-12-06T08:40:12Z",
+      "uri": "http://zotero.org/users/16981227/items/H7UL79IB",
+      "itemID": 4045,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "H7UL79IB",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/H7UL79IB"
+    },
+    {
+      "key": "JWFC8ELH",
+      "version": 9464,
+      "itemType": "book",
+      "title": "Sapiens: Краткая история человечества",
+      "citationKey": "zotero-item-4046",
+      "creators": [
+        {
+          "name": "Юваль Ной  Харари",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "🟦"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-06T08:40:13Z",
+      "dateModified": "2026-12-06T08:42:14Z",
+      "uri": "http://zotero.org/users/16981227/items/JWFC8ELH",
+      "itemID": 4046,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "JWFC8ELH",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/JWFC8ELH"
+    },
+    {
+      "key": "L5P8Y2TF",
+      "version": 9466,
+      "itemType": "book",
+      "title": "21 урок для XXI века",
+      "citationKey": "zotero-item-4047",
+      "creators": [
+        {
+          "name": "Юваль Ной  Харари",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-06T08:41:26Z",
+      "dateModified": "2026-12-06T08:41:32Z",
+      "uri": "http://zotero.org/users/16981227/items/L5P8Y2TF",
+      "itemID": 4047,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "L5P8Y2TF",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/L5P8Y2TF"
+    },
+    {
+      "key": "2NC4VRQA",
+      "version": 9470,
+      "itemType": "book",
+      "title": "Homo Deus: Краткая история завтрашнего дня",
+      "citationKey": "zotero-item-4048",
+      "creators": [
+        {
+          "name": "Юваль Ной  Харари",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-06T08:43:15Z",
+      "dateModified": "2026-12-06T08:43:21Z",
+      "uri": "http://zotero.org/users/16981227/items/2NC4VRQA",
+      "itemID": 4048,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "2NC4VRQA",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/2NC4VRQA"
     },
     {
       "key": "JI5WGELG",

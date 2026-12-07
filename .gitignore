@@ -7,3 +7,6 @@
 .obsidian/plugins/*/node_modules/
 /.claude/
 /skills/
+
+# Плагин zotlit-epub собирается из ~/Projects/zotlit-epub (npm run deploy); сборка читалки ~5 МБ
+.obsidian/plugins/zotlit-epub/
