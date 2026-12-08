@@ -1,9 +1,9 @@
 ---
 tags:
   - note/specific/exact
-  - category/computer_science
+  - category/computer_science/ai-engineering
 aliases: []
-deck: obsidian::computer_science/ai-engineering
+deck: obsidian::computer_science::ai-engineering
 icon: 📝
 color: "#d0a570"
 created: 2026-12-05T01:24:17+04:00
@@ -18,3 +18,4 @@ updated: 2026-12-05T12:55:49+04:00
 	- мысль → действие → результат проверки → [[следующий шаг]]), пока задача не будет решена
 - повышает надежность без смены модели
 	- линтеры и проверки дают прирост качества до суждения модели
+<!--SR:!fsrs,2026-12-08T03:50:25.518Z,0,1.2931,5.11217071,1,1,0,0,2026-12-08T03:44:25.518Z-->

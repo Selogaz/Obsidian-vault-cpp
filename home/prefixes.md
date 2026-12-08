@@ -24,6 +24,7 @@ On the left is the name, on the right are the prefixes (separator `|`).
 # Categories
 
 computer_science – cs
+computer_science,ai-engineering – aie
 english – en|eng
 bioinformatics – binf
 work – w

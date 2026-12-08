@@ -1,9 +1,9 @@
 ---
 tags:
   - note/specific/exact
-  - category/computer_science
+  - category/computer_science/ai-engineering
 aliases: []
-deck: obsidian::computer_science/ai-engineering
+deck: obsidian::computer_science::ai-engineering
 icon: 📝
 color: "#d0a570"
 created: 2026-12-05T01:24:37+04:00
@@ -18,3 +18,4 @@ updated: 2026-12-05T13:09:39+04:00
 - циклы верификации
 - безопасность и изоляция
 - субагенты и логи
+<!--SR:!fsrs,2026-12-08T03:52:47.759Z,0,0.212,7.60420977,1,2,0,0,2026-12-08T03:46:47.759Z-->

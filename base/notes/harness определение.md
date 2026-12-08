@@ -3,7 +3,7 @@ tags:
   - note/specific/exact
   - category/computer_science
 aliases: []
-deck: obsidian::computer_science/ai-engineering
+deck: obsidian::computer_science::ai-engineering
 icon: 📝
 color: "#d0a570"
 created: 2026-12-05T01:23:03+04:00
