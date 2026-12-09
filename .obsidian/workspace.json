@@ -32,22 +32,12 @@
             }
           },
           {
-            "id": "822e0e99f3950e04",
-            "type": "leaf",
-            "state": {
-              "type": "task-calendar-panel",
-              "state": {},
-              "icon": "calendar-days",
-              "title": "Abyss Tasks"
-            }
-          },
-          {
-            "id": "a5a0dd92b81acebd",
+            "id": "1a529350e0287689",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "base/additions/conspectuses/Стратегия без иллюзий конспект.md",
+                "file": "base/_hierarchy/evals.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -62,30 +52,21 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Стратегия без иллюзий конспект"
+              "title": "evals"
             }
-          }
-        ]
-      },
-      {
-        "id": "2e0dea7f42d0ff4c",
-        "type": "tabs",
-        "children": [
+          },
           {
-            "id": "ad58fbe959702ab1",
+            "id": "bef39085ed72f231",
             "type": "leaf",
             "state": {
-              "type": "zotlit-epub-reader",
-              "state": {
-                "path": "/home/exuberance/Zotero/storage/D6KE7S6A/Семён Колосов - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать больш.epub",
-                "attachmentKey": "D6KE7S6A",
-                "title": "Семён Колосов - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать больш.epub"
-              },
-              "icon": "book-open",
-              "title": "Семён Колосов - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать больш.epub"
+              "type": "task-calendar-panel",
+              "state": {},
+              "icon": "calendar-days",
+              "title": "Abyss Tasks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -174,7 +155,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:system/high/meta",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -195,8 +176,7 @@
               "title": "review-queue-list-view"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "horizontal",
@@ -229,8 +209,11 @@
       "graph:Open graph view": false
     }
   },
-  "active": "bda9ef25e60d256c",
+  "active": "1a529350e0287689",
   "lastOpenFiles": [
+    "base/notes/landscape-race-redesign-ui-spec.md",
+    "periodic/daily/2026-12-08.md",
+    "base/_hierarchy/evals.md",
     "base/additions/conspectuses/Стратегия без иллюзий конспект.md",
     "base/additions/aggregators/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен - conspectuses.md",
     "sources/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен.md",
@@ -240,8 +223,6 @@
     "base/_meta-notes/AI-engineering.md",
     "base/notes/из чего состоит harness.md",
     "base/notes/harness определение.md",
-    "periodic/daily/2026-12-08.md",
-    "base/_hierarchy/evals.md",
     "base/notes/data drift.md",
     "home/prefixes.md",
     "base/notes/идемпотетность.md",
@@ -261,7 +242,6 @@
     "base/notes/GROW.md",
     "base/notes/отличия SMART и PACT.md",
     "base/notes/PACT.md",
-    "base/notes/OKR.md",
     "periodic/weekly/sedWjN8kA",
     "projects/sedhDOGWm",
     "files/AI-engineering (2026-12-04) - roadmap.canvas",
