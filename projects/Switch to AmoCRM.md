@@ -29,7 +29,7 @@ Tasks
 
 # Tasks
 - [ ] #task/one-off завести Яндекс Метрику ➕ 2026-12-07
-- [w] подождать ответа поддержки AmoCRM #task/next_action #task/waiting_for ➕ 2026-12-07
+- [x] подождать ответа поддержки AmoCRM #task/next_action #task/waiting_for ➕ 2026-12-07 ✅ 2026-12-09
 
 - [ ] #task/multistep #task/next_action начать переход с битрикса на Amo ➕ 2026-12-02
 	- [x] Бэкап B0 (этап 0): разложить 97 329 дел по PROVIDER_ID / TYPE_ID для сверки #task/one-off ➕ 2026-12-02 📅 2026-12-02 ✅ 2026-12-03
