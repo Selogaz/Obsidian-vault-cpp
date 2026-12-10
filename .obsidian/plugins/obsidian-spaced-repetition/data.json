@@ -70,7 +70,7 @@
     "showContextInCards": true,
     "showIntervalInReviewButtons": true,
     "flashcardHeightPercentage": 80,
-    "flashcardWidthPercentage": 39.98287671232877,
+    "flashcardWidthPercentage": 39.96576807873342,
     "flashcardHeightPercentageMobile": 100,
     "flashcardWidthPercentageMobile": 100,
     "flashcardAgainText": "Again",
@@ -105,7 +105,7 @@
     "singlelineCardSeparator": "::",
     "singlelineReversedCardSeparator": ":::"
   },
-  "buryDate": "2026-12-09",
+  "buryDate": "2026-12-10",
   "buryList": [],
   "historyDeck": "statistics",
   "scheduleData": {

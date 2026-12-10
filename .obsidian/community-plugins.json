@@ -33,7 +33,6 @@
   "tabbed",
   "bases-board",
   "fakelink",
-  "abyss-tasks",
   "various-complements",
   "attachment-management",
   "hybrid-search",
@@ -50,5 +49,6 @@
   "cmdr",
   "navbar-composer",
   "zotlit-has-fix",
-  "zotlit-epub"
+  "zotlit-epub",
+  "abyss-tasks"
 ]

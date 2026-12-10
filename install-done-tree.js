@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * Добавляет в плагин Abyss Tasks «Done со всеми подзадачами»:
+ * пункт в окне статусов и приоритетов (ПКМ по чекбоксу задачи),
  * пункт в контекстном меню задачи и команду в палитре.
  *
  * Положите файл в корень хранилища и выполните там:
@@ -18,6 +19,10 @@ const CODE = '\n/*done-tree:code*/';
 // Место в сборке плагина, где собирается контекстное меню задачи.
 const MENU_ANCHOR =
   /let\{node:[\w$]+,target:(?<target>[\w$]+),[^{}]*\}=[\w$]+,(?<menu>[\w$]+)=new [\w$]+\.Menu;(?:[\w$]+\(\k<menu>,[\w$]+\),)+?(?=[\w$]+\(\k<menu>,\[\.\.\.)/g;
+
+// Окно статусов и приоритетов: вставка идёт после списка статусов.
+const STATUS_ANCHOR =
+  /cls:"abyss-status-popover"\}\)[^]{0,800}?[\w$]+\((?<popover>[\w$]+),(?<options>[\w$]+),(?<popup>[\w$]+)\.close\),(?=[\w$]+\(\k<popover>,[\w$]+\),)/g;
 
 // Этот код дописывается в main.js плагина и выполняется внутри Obsidian.
 function runtime() {
@@ -135,14 +140,35 @@ function runtime() {
     }
   }
 
-  function sourceOf(target) {
-    let node = target;
+  // Принимает и задачу, и ссылку на неё: у подзадачи строка отсчитывается от родителя.
+  function sourceOf(item) {
+    let ref = (item.target ?? item).ref;
     let line = 0;
-    while (node.type === 'subtask') {
-      line += node.ref.relativeLine;
-      node = node.ref.parent;
+    while (ref.parent) {
+      line += ref.relativeLine;
+      ref = ref.parent.ref;
     }
-    return { path: node.ref.filePath, line: line + node.ref.line };
+    return { path: ref.filePath, line: line + ref.line };
+  }
+
+  function addStatusRow(popover, task, close, plugin) {
+    popover.createDiv({ cls: 'abyss-status-popover-divider' });
+    const row = popover.createDiv({ cls: 'abyss-status-popover-row' });
+    row.setAttrs({ role: 'menuitem', tabindex: '0' });
+    obsidian.setIcon(row.createSpan(), 'list-checks');
+    row.createSpan({ cls: 'abyss-status-popover-name', text: 'Done со всеми подзадачами' });
+    const run = () => {
+      const source = sourceOf(task);
+      close();
+      completeTree(plugin, source);
+    };
+    row.addEventListener('click', run);
+    row.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      event.stopPropagation();
+      run();
+    });
   }
 
   const onload = Plugin.prototype.onload;
@@ -163,27 +189,43 @@ function runtime() {
           .onClick(() => completeTree(this, sourceOf(target))),
       );
     };
-    this.register(() => delete globalThis.abyssDoneTreeMenu);
+    globalThis.abyssDoneTreeStatus = (popover, task, close) => addStatusRow(popover, task, close, this);
+    this.register(() => {
+      delete globalThis.abyssDoneTreeMenu;
+      delete globalThis.abyssDoneTreeStatus;
+    });
   };
 }
 
-// Меню помечено парой START/END, остальное дописано в конец файла после CODE.
+// Вставки в меню помечены парами START/END, остальное дописано в конец файла после CODE.
 function strip(code) {
   const tail = code.indexOf(CODE);
   const head = tail === -1 ? code : code.slice(0, tail);
-  const from = head.indexOf(START);
-  return from === -1 ? head : head.slice(0, from) + head.slice(head.indexOf(END, from) + END.length);
+  return head.replace(new RegExp(`${escape(START)}[^]*?${escape(END)}`, 'g'), '');
 }
 
-function patch(code) {
-  const matches = [...code.matchAll(MENU_ANCHOR)];
+function escape(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function insert(code, anchor, hook) {
+  const matches = [...code.matchAll(anchor)];
   if (matches.length !== 1) {
     throw new Error('Эта версия Abyss Tasks не поддерживается (не найдено меню задачи). Файл не изменён.');
   }
   const { 0: found, index, groups } = matches[0];
   const at = index + found.length;
-  const hook = `${START}globalThis.abyssDoneTreeMenu?.(${groups.menu},${groups.target}),${END}`;
-  return `${code.slice(0, at)}${hook}${code.slice(at)}${CODE};(${runtime})();\n`;
+  return `${code.slice(0, at)}${START}${hook(groups)}${END}${code.slice(at)}`;
+}
+
+function patch(code) {
+  const withMenu = insert(code, MENU_ANCHOR, (g) => `globalThis.abyssDoneTreeMenu?.(${g.menu},${g.target}),`);
+  const withStatus = insert(
+    withMenu,
+    STATUS_ANCHOR,
+    (g) => `globalThis.abyssDoneTreeStatus?.(${g.popover},${g.options}.task,${g.popup}.close),`,
+  );
+  return `${withStatus}${CODE};(${runtime})();\n`;
 }
 
 function main() {
