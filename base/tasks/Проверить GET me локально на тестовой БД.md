@@ -1,5 +1,6 @@
 ---
 tags:
+  - category/webdev
   - task/default
 aliases:
 description: Подтверждено в рантайме, что /me стартует и отдаёт верные данные.

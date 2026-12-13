@@ -1,5 +1,6 @@
 ---
 tags:
+  - category/webdev
   - task/default
 aliases:
 description: GET /api/me не отдаёт email и role, фронт не читает эти поля.

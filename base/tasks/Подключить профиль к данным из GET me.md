@@ -1,5 +1,6 @@
 ---
 tags:
+  - category/webdev
   - task/default
 aliases:
 description: Профиль показывает реальные данные из /me, остальное на моках.

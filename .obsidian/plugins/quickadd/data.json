@@ -1375,50 +1375,6 @@
                     "time": 500
                   },
                   {
-                    "name": "cursor",
-                    "type": "NestedChoice",
-                    "id": "f9aaa576-d72f-4c57-8ead-2aa8bf58b2ca",
-                    "choice": {
-                      "id": "70670b40-7ea7-48b3-a61a-3d8f16fafd7f",
-                      "name": "cursor",
-                      "type": "Capture",
-                      "command": false,
-                      "appendLink": false,
-                      "captureTo": "periodic/daily/{{date}}",
-                      "captureToActiveFile": false,
-                      "createFileIfItDoesntExist": {
-                        "enabled": false,
-                        "createWithTemplate": false,
-                        "template": ""
-                      },
-                      "format": {
-                        "enabled": true,
-                        "format": "<% tp.file.cursor(0) %>"
-                      },
-                      "insertAfter": {
-                        "enabled": false,
-                        "after": "",
-                        "insertAtEnd": false,
-                        "considerSubsections": false,
-                        "createIfNotFound": false,
-                        "createIfNotFoundLocation": "top"
-                      },
-                      "newLineCapture": {
-                        "enabled": false,
-                        "direction": "below"
-                      },
-                      "prepend": true,
-                      "task": false,
-                      "openFile": false,
-                      "fileOpening": {
-                        "location": "tab",
-                        "direction": "vertical",
-                        "mode": "default",
-                        "focus": true
-                      }
-                    }
-                  },
-                  {
                     "name": "Wait",
                     "type": "Wait",
                     "id": "c503f343-9a76-479f-9322-3e154eadbbcd",

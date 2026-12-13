@@ -1,10 +1,13 @@
 {
   "commandMode": {
-    "provider": "chatgpt-plan",
+    "provider": "groq",
     "voice": "disabled",
     "search": "disabled",
     "voiceInputMode": "manual",
-    "model": "gpt-6.2-sol"
+    "model": "qwen/qwen3.8-27b",
+    "secrets": {
+      "groq": "groq-api-key"
+    }
   },
   "firstDayOfWeek": 1,
   "timeTrackingReminderMinutes": 30,

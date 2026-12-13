@@ -1,5 +1,6 @@
 ---
 tags:
+  - category/webdev
   - task/default
 aliases:
 description: GET /api/me отдаёт баланс, рамки и статистику профиля из БД.
