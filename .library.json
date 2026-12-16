@@ -113,7 +113,7 @@
   },
   "version": {
     "zotero": "10.0.8",
-    "bbt": "9.0.77"
+    "bbt": "9.0.81"
   },
   "collections": {
     "BI9U9AUX": {
@@ -127,7 +127,8 @@
         4045,
         4046,
         4047,
-        4048
+        4048,
+        4254
       ]
     },
     "QVNRAYT7": {
@@ -559,7 +560,13 @@
         3863,
         3864,
         3993,
-        3996
+        3996,
+        4203,
+        4204,
+        4205,
+        4206,
+        4207,
+        4252
       ]
     },
     "ZVMFRHCY": {
@@ -601,7 +608,8 @@
         1993,
         2039,
         2303,
-        4019
+        4019,
+        4243
       ]
     },
     "R9JWDPR6": {
@@ -2703,7 +2711,7 @@
     },
     {
       "key": "MZUGVG76",
-      "version": 0,
+      "version": 9631,
       "itemType": "videoRecording",
       "title": "AI ENGINEER С НУЛЯ — ПОЛНЫЙ КУРС 2027 (LLM, RAG, Агенты, MCP, LangGraph)",
       "abstractNote": "73 486 просмотров  5 дек. 2026 г.  #ИИ #AIEngineering #Программирование\n\n\n\n          \n          \n          \n          \n          \n          AI-инжиниринг (AI Engineering) с нуля — полный курс AI Engineer на русском: 5 часов практики. Разбираем, что учить, чтобы стать ИИ-инженером в 2026–2027 годах: LLM, RAG, AI-агенты, LangGraph и MCP.\n\nТГ БОТ (материалы для видоса) — https://t.me/notbelman_bot?start=youtube\n\nМой ТГ-канал — https://t.me/notbelman\nМенторство до оффера на AI-инженера (backend+AI) — https://gomafia.co/\n\nЗа курс мы с нуля пишем на Python AI-карьерного ассистента. Он ищет вакансии, сравнивает их с твоим резюме, отвечает по заметкам с собеседований и ведёт трекер откликов. Модели не обучаем: берём готовые через Claude API и встраиваем их в обычный бэкенд на FastAPI. Именно этим AI-инженер и занимается на работе.\n\nСначала разберёмся, как устроена LLM: токены, контекст, откуда берутся галлюцинации. Потом отправим первый запрос к API и шаг за шагом нарастим проект: чат со стримингом, строгий JSON через Structured Output и Pydantic, вызов инструментов (Tool Calling) и свой цикл агента без фреймворков. Дальше подключим PostgreSQL с pgvector, сделаем поиск по смыслу на эмбеддингах, гибридный поиск и RAG со ссылками на источники. А потом соберём того же агента на LangGraph, где опасные действия он сначала согласует с пользователем.\n\nВторая половина курса — про то, что отличает учебный проект от продакшена. Пишем MCP-серверы на Python и Go, тестируем ответы агента через evals, смотрим трейсинг и стоимость каждого запроса, защищаемся от prompt injection, режем расходы на токены кэшированием и выбором моделей. В конце запускаем модель локально через Ollama, дорабатываем проект с Claude Code и пробегаемся по вопросам, которые задают на собеседованиях AI Engineer / LLM Engineer.\n\nЧто нужно знать заранее: база программирования и бэкенда — HTTP, JSON, SQL, терминал, Git и Docker. Python знать не обязательно, синтаксис объясняю по ходу. После каждого блока есть задания, а в папке Steps лежит готовый код, чтобы сверяться.\n\nТаймкоды:\n\n00:00 Что будет в курсе по AI Engineering\n01:33 Кто такой AI-инженер: рынок, зарплаты и задачи\n08:15 Что нужно знать перед курсом\n09:39 Проект курса: AI-карьерный ассистент\n12:15 Как проходить курс и где взять код\n13:07 [Блок 1] Как устроена LLM: токены, контекст и галлюцинации\n20:18 [Блок 2] Первый запрос к LLM и чат со стримингом на FastAPI\n50:54 [Блок 3] Structured Output: строгий JSON и Pydantic\n1:11:13 [Блок 4] Tool Calling и цикл AI-агента с нуля\n1:49:02 [Блок 5] Поиск по смыслу: эмбеддинги и pgvector\n2:23:01 [Блок 6] RAG и гибридный поиск\n2:47:28 [Блок 7] AI-агенты на LangGraph и Human-in-the-loop\n3:15:55 [Блок 8] MCP: свой сервер на Python и Go\n3:34:06 [Блок 9] Evals и трейсинг\n4:10:17 [Блок 10] Безопасность и расходы: prompt injection, кэш, лимиты\n4:28:05 [Блок 11] Локальные LLM: Ollama, Qwen и vLLM\n4:38:05 [Блок 12] Claude Code и вопросы с собеседований\n4:45:05 Итоги курса\n\n#AIEngineering #ИИ #Программирование #ДаниилБелман #БэкендAI-инжиниринг (AI Engineering) с нуля — полный курс AI Engineer на русском: 5 часов практики. Разбираем, что учить, чтобы стать ИИ-инженером в 2026–2027 годах: LLM, RAG, AI-агенты, LangGraph и MCP.\n\nТГ БОТ (материалы для видоса) — https://t.me/notbelman_bot?start=youtube …ещё\nещё\n\n              \n\n\n\nЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  \n  \n  \n    \n      Эпизоды\n      \n    \n  \n  \n  \n  \n  Показать все\n\n\n  \n  \n\n\n  \n    \n       \n    \n    \n  \n  \n    \n  \n    \n  \n  \n    Что будет в курсе по AI Engineering\n    Что будет в курсе по AI Engineering\n    0:00\n  \n\n\n  \n    Что будет в курсе по AI Engineering\n  \n  0:00\n\n\n\n\n  \n    \n  \n  \n    Кто такой AI-инженер: рынок, зарплаты и задачи\n    Кто такой AI-инженер: рынок, зарплаты и задачи\n    1:33\n  \n\n\n  \n    Кто такой AI-инженер: рынок, зарплаты и задачи\n  \n  1:33\n\n\n\n\n  \n    \n  \n  \n    Что нужно знать перед курсом\n    Что нужно знать перед курсом\n    8:15\n  \n\n\n  \n    Что нужно знать перед курсом\n  \n  8:15\n\n\n\n\n  \n    \n  \n  \n    Проект курса: AI-карьерный ассистент\n    Проект курса: AI-карьерный ассистент\n    9:39\n  \n\n\n  \n    Проект курса: AI-карьерный ассистент\n  \n  9:39\n\n\n\n\n  \n    \n  \n  \n    Как проходить курс и где взять код\n    Как проходить курс и где взять код\n    12:15\n  \n\n\n  \n    Как проходить курс и где взять код\n  \n  12:15\n\n\n\n\n  \n    \n  \n  \n    [Блок 1] Как устроена LLM: токены, контекст и галлюцинации\n    [Блок 1] Как устроена LLM: токены, контекст и галлюцинации\n    13:07\n  \n\n\n  \n    [Блок 1] Как устроена LLM: токены, контекст и галлюцинации\n  \n  13:07\n\n\n\n\n  \n    \n  \n  \n    [Блок 2] Первый запрос к LLM и чат со стримингом на FastAPI\n    [Блок 2] Первый запрос к LLM и чат со стримингом на FastAPI\n    20:18\n  \n\n\n  \n    [Блок 2] Первый запрос к LLM и чат со стримингом на FastAPI\n  \n  20:18\n\n\n\n\n  \n    \n  \n  \n    [Блок 3] Structured Output: строгий JSON и Pydantic\n    [Блок 3] Structured Output: строгий JSON и Pydantic\n    50:54\n  \n\n\n  \n    [Блок 3] Structured Output: строгий JSON и Pydantic\n  \n  50:54\n\n\n\n\n  \n  \n    \n       \n    \n    \n  \n\n\n\n\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    Даниил Белман\n    \n      4,14 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО канале\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата5 дек. 2026 г.Просмотры73 486Отметки \"Нравится\"1 783\n\n\n\n\n              \n\n\n            Свернуть",
@@ -2871,6 +2879,42 @@
       "itemKey": "RUMJHCI5",
       "libraryID": 1,
       "select": "zotero://select/library/items/RUMJHCI5"
+    },
+    {
+      "key": "BSYVW63J",
+      "version": 9695,
+      "itemType": "videoRecording",
+      "title": "Все о блокировках в LinkedIn // Ошибка \"Мы не можем подтвердить личность в этой стране\"",
+      "abstractNote": "мой тг - @denisnvm\nтг канал - @nvmdrafts\n\n0:00 — Вступление\n0:40— Ошибка \"Невозможно подтвердить личность в этой стране\"\n2:37 - Можно ли обойти блокировку\n4:45 - Почему происходит блокировка аккаунта\n6:23 - Массовое аномальное поведение пользователей на платформе\n7:26 - Нелогичность информации в профиле\n7:46 - Почта при регистрации\n8:49 - Блокировка за уже старый заблокированный аккаунт\n10:10 - IP при регистрации и последующих сессиях\n14:02 - Поведение на аккаунте\n15:40 - Итог\n\n\nо чем видео:\n● что делать если вылезает ошибка \"невозможно подтвердить личность в этой стране\"\n● как обойти блокировку в Linkedin\n● как зарегистрировать аккаунт в Linkedin так, чтобы его не заблокировали",
+      "date": "2026",
+      "citationKey": "denisnvmVseBlokirovkahLinkedIn2026",
+      "url": "https://www.youtube.com/watch?v=5kpGRvDfkdw",
+      "accessDate": "2026-12-16T13:28:03Z",
+      "libraryCatalog": "YouTube",
+      "runningTime": "16:42",
+      "creators": [
+        {
+          "name": "Denis Nvm",
+          "creatorType": "creator"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-16T13:28:03Z",
+      "dateModified": "2026-12-16T13:28:34Z",
+      "uri": "http://zotero.org/users/16981227/items/BSYVW63J",
+      "itemID": 4254,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "BSYVW63J",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/BSYVW63J"
     },
     {
       "key": "PZPGGGSX",
@@ -8505,7 +8549,7 @@
     },
     {
       "key": "FPGUET7X",
-      "version": 9467,
+      "version": 9468,
       "itemType": "videoRecording",
       "title": "Dr. Stone — watch anime online free on YummyAnime",
       "abstractNote": "After five years of harboring unspoken feelings, high-schooler Taiju Ooki is finally ready to confess his love to Yuzuriha Ogawa. Just when Taiju begins his confession however, a blinding green light strikes the Earth and petrifies mankind around the world—turning every single human into stone.\n\nSeveral millennia later, Taiju awakens to find the modern world completely nonexistent, as nature has flourished in the years humanity stood still. Among a stone world of statues, Taiju encounters one other living human: his science-loving friend Senkuu, who has been active for a few months. Taiju learns that Senkuu has developed a grand scheme—to launch the complete revival of civilization with science. Taiju's brawn and Senkuu's brains combine to forge a formidable partnership, and they soon uncover a method to revive those petrified.\n\nHowever, Senkuu's master plan is threatened when his ideologies are challenged by those who awaken. All the while, the reason for mankind's petrification remains unknown.\n\n[Written by MAL Rewrite]",
@@ -9614,7 +9658,7 @@
     },
     {
       "key": "3D38DVF3",
-      "version": 9533,
+      "version": 9534,
       "itemType": "videoRecording",
       "title": "AI Bubble: ‘We have never seen something like this’ | Ed Zitron",
       "abstractNote": "804 498 просмотров  4 дек. 2026 г.  The Tech Report\n\n\n\n          \n          \n          \n          \n          \n          “It’s two months of flat growth… I have not seen anything like that in AI.”\n\nWriter of Where’s Your Ed At and host of the Better Offline podcast Ed Zitron joins The Tech Report’s Isaac Pound to discuss OpenAI’s serious financial issues after the company reported flat growth for two straight months and has extend the timeframe on a recent funding round to attract investors meanwhile sellers of GPU compute are struggling to sell to customers.\n\n\n💰Discount link for Where's Your Ed At: https://edzitronswheresyouredatghosti... \n\n📩 Read Ed’s newsletter: https://wheresyoured.at \n🎧 Listen to Ed’s podcast: https://betteroffline.com\n\nFor more from Ed: \nBlueSky: @edzitron.com \nTwitter: @EdZitron\n\nInstagram:   / the_tech_reprt  \nFacebook: @TheTechReport“It’s two months of flat growth… I have not seen anything like that in AI.”\n\nWriter of Where’s Your Ed At and host of the Better Offline podcast Ed Zitron joins The Tech Report’s Isaac Pound to discuss OpenAI’s serious financial issues after the company reported flat growth for two straight months and has extend the timeframe on a recent funding round to a …ещё\nещё\n\n              \n\n\n\nКак это было сделаноАвтодубляжЗвуковые дорожки на некоторых языках были созданы автоматически. ПодробнееЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n  Другие выпуски подкаста\n\n\n  \n  \n    \n    162 серии\n    \n162 серии\n\n  \n\n\n  \n    The Tech Report\n  \n  The Tech Report\n  \n\n\n\n\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    The Tech Report\n    \n      150 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО канале\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата4 дек. 2026 г.Просмотры804 498Отметки \"Нравится\"10 628\n\n\n\n\n              \n\n\n            Свернуть",
@@ -10978,6 +11022,17 @@
           "uri": "http://zotero.org/users/16981227/items/D6KE7S6A",
           "path": "/home/exuberance/Zotero/storage/D6KE7S6A/Семён Колосов - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать больш.epub",
           "select": "zotero://select/library/items/D6KE7S6A"
+        },
+        {
+          "itemType": "attachment",
+          "title": "PDF",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-12-16T13:13:31Z",
+          "dateModified": "2026-12-16T18:09:06Z",
+          "uri": "http://zotero.org/users/16981227/items/SQS5HTCC",
+          "path": "/home/exuberance/Zotero/storage/SQS5HTCC/Колосов - 2026 - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать бол.pdf",
+          "select": "zotero://select/library/items/SQS5HTCC"
         }
       ],
       "notes": [],
@@ -11039,7 +11094,7 @@
     },
     {
       "key": "H7UL79IB",
-      "version": 9461,
+      "version": 9463,
       "itemType": "book",
       "title": "SPQR: История Древнего Рима",
       "citationKey": "zotero-item-4045",
@@ -11069,7 +11124,7 @@
     },
     {
       "key": "JWFC8ELH",
-      "version": 9464,
+      "version": 9469,
       "itemType": "book",
       "title": "Sapiens: Краткая история человечества",
       "citationKey": "zotero-item-4046",
@@ -11155,6 +11210,186 @@
       "itemKey": "2NC4VRQA",
       "libraryID": 1,
       "select": "zotero://select/library/items/2NC4VRQA"
+    },
+    {
+      "key": "9FV4ZQTY",
+      "version": 9633,
+      "itemType": "book",
+      "title": "Долг. Гребер",
+      "citationKey": "zotero-item-4203",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-13T21:09:38Z",
+      "dateModified": "2026-12-13T21:13:33Z",
+      "uri": "http://zotero.org/users/16981227/items/9FV4ZQTY",
+      "itemID": 4203,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "9FV4ZQTY",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/9FV4ZQTY"
+    },
+    {
+      "key": "VEZKDSZZ",
+      "version": 9635,
+      "itemType": "book",
+      "title": "Экономикс. Г Менкью",
+      "citationKey": "zotero-item-4204",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-13T21:12:34Z",
+      "dateModified": "2026-12-13T21:13:22Z",
+      "uri": "http://zotero.org/users/16981227/items/VEZKDSZZ",
+      "itemID": 4204,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "VEZKDSZZ",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/VEZKDSZZ"
+    },
+    {
+      "key": "DN3NKRJL",
+      "version": 9638,
+      "itemType": "book",
+      "title": "Гибель империи. Уроки для современной России. Гайдар",
+      "citationKey": "zotero-item-4205",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-13T21:13:45Z",
+      "dateModified": "2026-12-13T21:13:49Z",
+      "uri": "http://zotero.org/users/16981227/items/DN3NKRJL",
+      "itemID": 4205,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "DN3NKRJL",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/DN3NKRJL"
+    },
+    {
+      "key": "8H6P5BGQ",
+      "version": 9639,
+      "itemType": "book",
+      "title": "Большие долговые кризисы. Принципы преодоления. Далио",
+      "citationKey": "zotero-item-4206",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-13T21:14:05Z",
+      "dateModified": "2026-12-13T21:14:08Z",
+      "uri": "http://zotero.org/users/16981227/items/8H6P5BGQ",
+      "itemID": 4206,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "8H6P5BGQ",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/8H6P5BGQ"
+    },
+    {
+      "key": "8XYB9QF4",
+      "version": 9642,
+      "itemType": "book",
+      "title": "Восхождение денег. Фергюсон",
+      "citationKey": "zotero-item-4207",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-13T21:14:39Z",
+      "dateModified": "2026-12-13T21:14:41Z",
+      "uri": "http://zotero.org/users/16981227/items/8XYB9QF4",
+      "itemID": 4207,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "8XYB9QF4",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/8XYB9QF4"
+    },
+    {
+      "key": "ZLXUXADQ",
+      "version": 9680,
+      "itemType": "book",
+      "title": "Гид HBR. Управление проектами",
+      "citationKey": "zotero-item-4243",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-14T07:25:00Z",
+      "dateModified": "2026-12-14T07:25:04Z",
+      "uri": "http://zotero.org/users/16981227/items/ZLXUXADQ",
+      "itemID": 4243,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "ZLXUXADQ",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/ZLXUXADQ"
+    },
+    {
+      "key": "VTAZLLRE",
+      "version": 9690,
+      "itemType": "book",
+      "title": "Суперобучение. 9 принципов самоообразования",
+      "citationKey": "zotero-item-4252",
+      "creators": [
+        {
+          "name": "Янг Скотт",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-15T20:35:25Z",
+      "dateModified": "2026-12-15T20:36:08Z",
+      "uri": "http://zotero.org/users/16981227/items/VTAZLLRE",
+      "itemID": 4252,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "VTAZLLRE",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/VTAZLLRE"
     },
     {
       "key": "JI5WGELG",

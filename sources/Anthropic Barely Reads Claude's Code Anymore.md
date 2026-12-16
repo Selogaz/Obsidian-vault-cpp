@@ -34,4 +34,4 @@ zotero-key: BR4HQBBS
 
 [🇿 Zotero](zotero://select/items/@betterstackAnthropicBarelyReads2026)
 
-Получил от [[flowing-abbyss]]
+Получил от [[flowing-abyss]]

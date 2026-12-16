@@ -140,13 +140,10 @@
   },
   "library.document": {
     "node": {
-      "kind": "collection",
+      "kind": "library",
       "library": {
         "type": "personal"
-      },
-      "path": [
-        "🗺️ productivity"
-      ]
+      }
     },
     "facets": [],
     "tags": [],
@@ -157,12 +154,20 @@
       "annotations": false
     },
     "expanded": [],
+    "cardClosed": true,
     "treeWidth": 246
   },
   "reader.annotation-colors": {
-    "highlight": "#5fb236"
+    "highlight": "#ff6666",
+    "text": "#f19837",
+    "image": "#f19837",
+    "note": "#f19837",
+    "underline": "#f19837"
   },
   "reader.recent-colors": [
+    "#f19837",
+    "#ff6666",
+    "#ffd400",
     "#5fb236"
   ],
   "log.level": "info",

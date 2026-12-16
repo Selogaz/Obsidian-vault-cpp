@@ -110,6 +110,9 @@ var zhCN = {
   '"Only link once" now behaves the same in the reading view and the editor: the reading view decides from the note text as well, so a keyword repeated in a later paragraph, a callout, a short word or a line starting with a space is linked exactly where the editor links it.': "\u300C\u53EA\u94FE\u4E00\u6B21\u300D\u5728\u9605\u8BFB\u89C6\u56FE\u4E0E\u7F16\u8F91\u89C6\u56FE\u7684\u8868\u73B0\u73B0\u5728\u5B8C\u5168\u4E00\u81F4\uFF1A\u9605\u8BFB\u89C6\u56FE\u4E5F\u6309\u6574\u7BC7\u7B14\u8BB0\u6587\u672C\u5224\u65AD\uFF0C\u8DE8\u6BB5\u91CD\u590D\u3001callout\u3001\u77ED\u8BCD\u3001\u884C\u9996\u7A7A\u683C\u7684\u94FE\u63A5\u4F4D\u7F6E\u90FD\u4E0E\u7F16\u8F91\u89C6\u56FE\u76F8\u540C\u3002",
   'The reading view no longer keeps its own "already linked" ledger. That bookkeeping is what occasionally made a whole note render without any link, so it is gone.': "\u9605\u8BFB\u89C6\u56FE\u4E0D\u518D\u7EF4\u62A4\u81EA\u5DF1\u7684\u300C\u5DF2\u94FE\u63A5\u300D\u8BB0\u8D26\uFF1B\u8FD9\u5957\u8BB0\u8D26\u4E5F\u662F\u6B64\u524D\u300C\u6574\u7BC7\u7B14\u8BB0\u4E00\u4E2A\u94FE\u63A5\u90FD\u6CA1\u6709\u300D\u7684\u6765\u6E90\uFF0C\u73B0\u5DF2\u79FB\u9664\u3002",
   "Nothing changes in the editor, and callouts in Live Preview keep their text-based lookup.": "\u7F16\u8F91\u89C6\u56FE\u65E0\u6539\u52A8\uFF1B\u5B9E\u65F6\u9884\u89C8\u91CC\u7684 callout \u4ECD\u4F7F\u7528\u539F\u6765\u7684\u6587\u672C\u5B9A\u4F4D\u65B9\u5F0F\u3002",
+  "Scrolling no longer hitches on ordinary notes: the visible text used to be scanned character by character on every viewport change (18-45 ms per scan in a large vault), which felt like a short stall each time the view moved. Scan results are now cached per line, so scrolling only scans the lines that have just entered the view.": "\u666E\u901A\u7B14\u8BB0\u6EDA\u52A8\u4E0D\u518D\u4E00\u987F\u4E00\u987F\uFF1A\u8FC7\u53BB\u6BCF\u6B21\u89C6\u53E3\u53D8\u5316\u90FD\u4F1A\u628A\u53EF\u89C1\u6587\u5B57\u9010\u5B57\u7B26\u91CD\u626B\u4E00\u904D\uFF08\u5927\u5E93\u91CC\u5355\u6B21 18\u201345ms\uFF09\uFF0C\u89C6\u53E3\u4E00\u79FB\u52A8\u5C31\u80FD\u611F\u5230\u77ED\u6682\u505C\u987F\u3002\u73B0\u5728\u626B\u63CF\u7ED3\u679C\u6309\u884C\u7F13\u5B58\uFF0C\u6EDA\u52A8\u65F6\u53EA\u626B\u521A\u8FDB\u5165\u89C6\u53E3\u7684\u884C\u3002",
+  "The scan itself is cheaper: Chinese/Japanese/Korean characters, digits and punctuation are decided by code point instead of a Unicode-property regex, and no array or set is allocated for every character.": "\u626B\u63CF\u672C\u8EAB\u4E5F\u66F4\u7701\uFF1A\u4E2D\u65E5\u97E9\u5B57\u7B26\u3001\u6570\u5B57\u3001\u6807\u70B9\u6539\u4E3A\u6309\u5B57\u7B26\u7801\u5224\u65AD\uFF0C\u4E0D\u518D\u8D70 Unicode \u5C5E\u6027\u6B63\u5219\uFF0C\u4E5F\u4E0D\u518D\u4E3A\u6BCF\u4E2A\u5B57\u7B26\u5206\u914D\u6570\u7EC4\u548C Set\u3002",
+  "Nothing changes on screen; editing, switching notes, changing a setting or re-indexing clears the cache as before.": "\u754C\u9762\u65E0\u53D8\u5316\uFF1B\u7F16\u8F91\u3001\u5207\u6362\u7B14\u8BB0\u3001\u6539\u8BBE\u7F6E\u6216\u7D22\u5F15\u66F4\u65B0\u90FD\u4F1A\u50CF\u4EE5\u524D\u4E00\u6837\u8BA9\u7F13\u5B58\u5931\u6548\u3002",
   'When enabled, body text can link to the headings of the note it is written in, independently of "Exclude self-links to the current note". A heading line still never links to its own note. Requires "Include headers".': "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF0C\u4E0E\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u4E92\u4E0D\u5F71\u54CD\u3002\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002\u6B64\u9879\u9700\u8981\u5F00\u542F\u300C\u5305\u542B\u6807\u9898\u300D\u3002",
   "When enabled, body text can link to the headings of the note it is written in. A heading line still never links to its own note.": "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF1B\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002",
   'When enabled, body text can link to the headings of the note it is written in. A heading line still never links to its own note. Requires "Include headers", and has no effect while "Exclude self-links to the current note" is on.': "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF1B\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002\u6B64\u9879\u9700\u8981\u5F00\u542F\u300C\u5305\u542B\u6807\u9898\u300D\uFF0C\u5E76\u4E14\u5728\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u5F00\u542F\u65F6\u4E0D\u751F\u6548\u3002",
@@ -1901,25 +1904,31 @@ var _PrefixTree = class {
   }
   pushChar(char) {
     const newNodes = [];
-    const queued = /* @__PURE__ */ new Set();
-    const chars = [char, char.toLowerCase()];
-    chars.forEach((c) => {
+    const lower = char.toLowerCase();
+    const cased = lower !== char;
+    const queued = cased ? /* @__PURE__ */ new Set() : null;
+    let rootQueued = false;
+    for (let variant = 0; variant < (cased ? 2 : 1); variant++) {
+      const c = variant === 0 ? char : lower;
       const isBoundary = _PrefixTree.checkWordBoundary(c);
-      if ((this.settings.matchAnyPartsOfWords || isBoundary || this.settings.matchEndOfWords || UNSPACED_SCRIPT_RE.test(c)) && !queued.has(this.root)) {
+      if ((this.settings.matchAnyPartsOfWords || isBoundary || this.settings.matchEndOfWords || UNSPACED_SCRIPT_RE.test(c)) && !rootQueued) {
         newNodes.push(new VisitedPrefixNode(this.root, true, isBoundary));
-        queued.add(this.root);
+        rootQueued = true;
       }
       for (const node of this._currentNodes) {
         const child = node.node.children.get(c);
-        const startedAtBoundary = node.startedAtWordBeginning;
-        if (child && !queued.has(child)) {
-          const newVisited = new VisitedPrefixNode(child, char === c, startedAtBoundary);
-          newVisited.formattingDelta = node.formattingDelta;
-          newNodes.push(newVisited);
+        if (!child)
+          continue;
+        if (queued) {
+          if (queued.has(child))
+            continue;
           queued.add(child);
         }
+        const newVisited = new VisitedPrefixNode(child, char === c, node.startedAtWordBeginning);
+        newVisited.formattingDelta = node.formattingDelta;
+        newNodes.push(newVisited);
       }
-    });
+    }
     this._currentNodes = newNodes;
   }
   hasWordEnd() {
@@ -1930,8 +1939,19 @@ var _PrefixTree = class {
     return false;
   }
   static checkWordBoundary(char) {
-    const pattern = /[^\p{L}\p{N}]/u;
-    return pattern.test(char);
+    const code = char.charCodeAt(0);
+    if (code < 128) {
+      const isDigit = code >= 48 && code <= 57;
+      const isUpper = code >= 65 && code <= 90;
+      const isLower = code >= 97 && code <= 122;
+      return !(isDigit || isUpper || isLower);
+    }
+    if (_PrefixTree.isCjkLetterCode(code))
+      return false;
+    return _PrefixTree.WORD_BOUNDARY_RE.test(char);
+  }
+  static isCjkLetterCode(code) {
+    return code >= 12352 && code <= 12543 || code >= 13312 && code <= 19903 || code >= 19968 && code <= 40959 || code >= 44032 && code <= 55215 || code >= 63744 && code <= 64255;
   }
   static shouldAcceptWordMatch(settings, matchedText, startsAtWordBoundary, endsAtWordBoundary) {
     if (UNSPACED_SCRIPT_RE.test(matchedText))
@@ -1995,6 +2015,7 @@ PrefixTree.editRowA = [];
 PrefixTree.editRowB = [];
 PrefixTree.IRREGULAR_VERBS = FUZZY_IRREGULAR_VERBS;
 PrefixTree.ZH_STOPWORDS = FUZZY_ZH_STOPWORDS;
+PrefixTree.WORD_BOUNDARY_RE = /[^\p{L}\p{N}]/u;
 function scoreFuzzyWindow(opts) {
   var _a2, _b2;
   const { cache, settings, text, baseFrom, endPos, rawWord, maxOffset, isWordBoundary, excludeFile, renderedFile, isCovered } = opts;
@@ -2060,6 +2081,7 @@ var LinkerCache = class {
   constructor(app, settings) {
     this.app = app;
     this.settings = settings;
+    this.scanGeneration = 0;
     const { vault } = app;
     this.vault = vault;
     this.cache = new PrefixTree(app, settings);
@@ -2095,6 +2117,7 @@ var LinkerCache = class {
     const full = force || !activeFile;
     void this.cache.updateTree(full ? void 0 : [activeFile, this.activeFilePath]).then(() => {
       var _a3;
+      this.scanGeneration++;
       if (full && this.cache.setIndexedFilePaths.size > 0) {
         if (this.cache.markReady()) {
           (_a3 = this.onReady) == null ? void 0 : _a3.call(this);
@@ -2561,6 +2584,13 @@ var VirtualMatch = class {
   }
   getFileHeaderId(file) {
     return this.fileHeaderIds.get(file.path);
+  }
+  clone(nextId) {
+    const copy = new VirtualMatch(nextId, this.originText, this.from, this.to, [...this.files], this.type, this.isSubWord, this.settings, this.plugin, this.headerId, this.isBoldContext, this.isItalicContext, this.isHighlightContext, this.isTripleStarContext, this.isStrikethroughContext, this.isCommentContext, this.isInHeaderContext, this.isFuzzy);
+    this.fileHeaderIds.forEach((headerId, path) => copy.fileHeaderIds.set(path, headerId));
+    this.fileContextDistances.forEach((distance, path) => copy.fileContextDistances.set(path, distance));
+    copy.alreadyLinkedFiles = this.alreadyLinkedFiles;
+    return copy;
   }
   targetKeys() {
     return this.files.map((file) => targetKeyOf(file.path, this.getFileHeaderId(file)));
@@ -5106,6 +5136,8 @@ var AutoLinkerPlugin = class {
     this.lastActiveFile = "";
     this.lastViewUpdate = null;
     this.firstOccurrenceCache = null;
+    this.lineScans = /* @__PURE__ */ new Map();
+    this.scanCacheGeneration = -1;
     this.cachedActiveView = void 0;
     this.lastRealActiveView = null;
     this.viewUpdateDomToFileMap = /* @__PURE__ */ new Map();
@@ -5277,6 +5309,8 @@ var AutoLinkerPlugin = class {
         return;
       }
       this.linkerCache.updateCache(force);
+      if (update.docChanged || force || fileChanged)
+        this.lineScans.clear();
       this.decorations = this.buildDecorations(update.view, updateIsOnActiveView);
       this.lastActiveFile = activeFile != null ? activeFile : "";
     }
@@ -5285,6 +5319,7 @@ var AutoLinkerPlugin = class {
   rebuildFromView() {
     if (!this.linkerCache.cache.isReady)
       return;
+    this.lineScans.clear();
     this.decorations = this.buildDecorations(this.view, true);
     this.view.dispatch({});
   }
@@ -5411,6 +5446,8 @@ var AutoLinkerPlugin = class {
     const explicitlyLinkedFiles = /* @__PURE__ */ new Set();
     const alreadyLinkedFiles = /* @__PURE__ */ new Set();
     const scanRanges = view.visibleRanges.length > 0 ? view.visibleRanges : [{ from: 0, to: Math.min(view.state.doc.length, 5e3) }];
+    let lastAddedLine = -1;
+    let lastAddedFrom = -1;
     for (const { from, to } of scanRanges) {
       this.linkerCache.reset();
       const text = view.state.doc.sliceString(from, to);
@@ -5419,198 +5456,240 @@ var AutoLinkerPlugin = class {
         collectSearchHits(text, searchQuery, from, searchHits);
       let matches = [];
       let id = 0;
-      let wordStartRel = 0;
-      for (let i = 0; i <= text.length; i) {
-        const codePoint = text.codePointAt(i);
-        const char = i < text.length ? String.fromCodePoint(codePoint) : "\n";
-        const isWordBoundary = PrefixTree.checkWordBoundary(char);
-        let currentNodes = [];
-        if (this.settings.matchAnyPartsOfWords || this.settings.matchBeginningOfWords || isWordBoundary || this.linkerCache.cache.hasWordEnd()) {
-          currentNodes = this.linkerCache.cache.getCurrentMatchNodes(i, this.settings.excludeLinksToOwnNote ? mappedFile : null, void 0, mappedFile != null ? mappedFile : null);
-          if (currentNodes.length > 0) {
-            for (const node of currentNodes) {
-              if (!PrefixTree.shouldAcceptWordMatch(this.settings, node.value, node.startsAtWordBoundary, isWordBoundary)) {
-                continue;
-              }
-              const nFrom = node.start;
-              const nTo = node.end;
-              let name = text.slice(nFrom, nTo);
-              let actualFrom = nFrom;
-              while (actualFrom < nTo && text[actualFrom] === "\n") {
-                actualFrom++;
-              }
-              if (actualFrom > nFrom) {
-                name = text.slice(actualFrom, nTo);
-              }
-              const aFrom = from + actualFrom;
-              const aTo = from + nTo;
-              let filteredFiles = Array.from(node.files).filter((file) => {
-                var _a3;
-                return !hasExcludedExtension(file.path, this.settings.excludedExtensions) && isVisibleInScope((_a3 = mappedFile == null ? void 0 : mappedFile.path) != null ? _a3 : "", file.path, scopes, realLinkedPaths);
-              });
-              let ctxDistances;
-              if (this.settings.enableContextDisambiguation && node.type === 2 /* Header */ && filteredFiles.length > 1) {
-                const ctx = this.disambiguateFilesByContext(filteredFiles, from + actualFrom, view);
-                filteredFiles = ctx.files;
-                ctxDistances = ctx.distances;
-              }
-              if (filteredFiles.length > 0) {
-                const virtualMatch = new VirtualMatch(id++, name, aFrom, aTo, filteredFiles, node.type, !isWordBoundary, this.settings, this.plugin, node.headerId);
-                if (ctxDistances) {
-                  for (const [p, d] of ctxDistances)
-                    virtualMatch.setFileContextDistance(p, d);
-                }
-                if (this.linkerCache.cache.isDerivedKeyword(name)) {
-                  virtualMatch.isFuzzy = true;
-                }
-                if (filteredFiles.length > 1) {
-                  filteredFiles.forEach((file, index) => {
-                    if (index === 0)
-                      return;
-                    const ownHeaderId = this.linkerCache.cache.getFileHeaderId(file, name);
-                    if (ownHeaderId) {
-                      virtualMatch.setFileHeaderId(file, ownHeaderId);
-                      return;
+      if (this.scanCacheGeneration !== this.linkerCache.scanGeneration) {
+        this.lineScans.clear();
+        this.scanCacheGeneration = this.linkerCache.scanGeneration;
+      }
+      if (this.lineScans.size > 800)
+        this.lineScans.clear();
+      const scanDoc = view.state.doc;
+      const firstLineNumber = scanDoc.lineAt(from).number;
+      const lastLineNumber = scanDoc.lineAt(Math.max(from, to - 1)).number;
+      for (let lineNumber = firstLineNumber; lineNumber <= lastLineNumber; lineNumber++) {
+        const cachedLine = this.lineScans.get(lineNumber);
+        if (cachedLine) {
+          for (const stored of cachedLine) {
+            if (stored.to <= from || stored.from >= to)
+              continue;
+            if (lineNumber === lastAddedLine && stored.from <= lastAddedFrom)
+              continue;
+            matches.push(stored.clone(id++));
+            lastAddedLine = lineNumber;
+            lastAddedFrom = stored.from;
+          }
+          continue;
+        }
+        const lineStartIndex = matches.length;
+        {
+          const from2 = scanDoc.line(lineNumber).from;
+          const text2 = scanDoc.sliceString(from2, scanDoc.line(lineNumber).to);
+          let wordStartRel = 0;
+          this.linkerCache.reset();
+          this.linkerCache.cache.pushChar("\n");
+          for (let i = 0; i <= text2.length; i) {
+            const codePoint = text2.codePointAt(i);
+            const char = i >= text2.length ? "\n" : codePoint > 65535 ? String.fromCodePoint(codePoint) : text2[i];
+            const isWordBoundary = PrefixTree.checkWordBoundary(char);
+            let currentNodes = [];
+            if (this.settings.matchAnyPartsOfWords || this.settings.matchBeginningOfWords || isWordBoundary || this.linkerCache.cache.hasWordEnd()) {
+              currentNodes = this.linkerCache.cache.getCurrentMatchNodes(i, this.settings.excludeLinksToOwnNote ? mappedFile : null, void 0, mappedFile != null ? mappedFile : null);
+              if (currentNodes.length > 0) {
+                for (const node of currentNodes) {
+                  if (!PrefixTree.shouldAcceptWordMatch(this.settings, node.value, node.startsAtWordBoundary, isWordBoundary)) {
+                    continue;
+                  }
+                  const nFrom = node.start;
+                  const nTo = node.end;
+                  let name = text2.slice(nFrom, nTo);
+                  let actualFrom = nFrom;
+                  while (actualFrom < nTo && text2[actualFrom] === "\n") {
+                    actualFrom++;
+                  }
+                  if (actualFrom > nFrom) {
+                    name = text2.slice(actualFrom, nTo);
+                  }
+                  const aFrom = from2 + actualFrom;
+                  const aTo = from2 + nTo;
+                  let filteredFiles = Array.from(node.files).filter((file) => {
+                    var _a3;
+                    return !hasExcludedExtension(file.path, this.settings.excludedExtensions) && isVisibleInScope((_a3 = mappedFile == null ? void 0 : mappedFile.path) != null ? _a3 : "", file.path, scopes, realLinkedPaths);
+                  });
+                  let ctxDistances;
+                  if (this.settings.enableContextDisambiguation && node.type === 2 /* Header */ && filteredFiles.length > 1) {
+                    const ctx = this.disambiguateFilesByContext(filteredFiles, from2 + actualFrom, view);
+                    filteredFiles = ctx.files;
+                    ctxDistances = ctx.distances;
+                  }
+                  if (filteredFiles.length > 0) {
+                    const virtualMatch = new VirtualMatch(id++, name, aFrom, aTo, filteredFiles, node.type, !isWordBoundary, this.settings, this.plugin, node.headerId);
+                    if (ctxDistances) {
+                      for (const [p, d] of ctxDistances)
+                        virtualMatch.setFileContextDistance(p, d);
                     }
-                    const fileNodes = this.linkerCache.cache.getCurrentMatchNodes(i, null, file, null);
-                    if (fileNodes && fileNodes.length > 0 && fileNodes[0].headerId) {
-                      virtualMatch.setFileHeaderId(file, fileNodes[0].headerId);
+                    if (this.linkerCache.cache.isDerivedKeyword(name)) {
+                      virtualMatch.isFuzzy = true;
+                    }
+                    if (filteredFiles.length > 1) {
+                      filteredFiles.forEach((file, index) => {
+                        if (index === 0)
+                          return;
+                        const ownHeaderId = this.linkerCache.cache.getFileHeaderId(file, name);
+                        if (ownHeaderId) {
+                          virtualMatch.setFileHeaderId(file, ownHeaderId);
+                          return;
+                        }
+                        const fileNodes = this.linkerCache.cache.getCurrentMatchNodes(i, null, file, null);
+                        if (fileNodes && fileNodes.length > 0 && fileNodes[0].headerId) {
+                          virtualMatch.setFileHeaderId(file, fileNodes[0].headerId);
+                        }
+                      });
+                    }
+                    matches.push(virtualMatch);
+                  }
+                }
+              }
+              if (currentNodes.length === 0 && this.settings.enableStemming) {
+                let baseFrom = wordStartRel;
+                while (baseFrom < i && /\s/.test(text2[baseFrom])) {
+                  baseFrom++;
+                }
+                const rawWord = text2.slice(baseFrom, i);
+                if (rawWord.trim().length > 0) {
+                  const maxOffset = this.settings.fuzzySlidingWindow ? Math.min(rawWord.length - 1, this.settings.fuzzySlidingWindowMaxOffset) : 0;
+                  const scored = scoreFuzzyWindow({
+                    cache: this.linkerCache.cache,
+                    settings: this.settings,
+                    text: text2,
+                    baseFrom,
+                    endPos: i,
+                    rawWord,
+                    maxOffset,
+                    isWordBoundary,
+                    excludeFile: this.settings.excludeLinksToOwnNote ? mappedFile : null,
+                    renderedFile: mappedFile != null ? mappedFile : null,
+                    isCovered: (checkFrom, checkTo) => {
+                      const aFrom = from2 + checkFrom;
+                      const aTo = from2 + checkTo;
+                      for (let k = matches.length - 1; k >= 0; k--) {
+                        const prev = matches[k];
+                        if (prev.isFuzzy)
+                          continue;
+                        if (prev.to <= aFrom)
+                          break;
+                        if (prev.from < aTo)
+                          return true;
+                      }
+                      return false;
                     }
                   });
-                }
-                matches.push(virtualMatch);
-              }
-            }
-          }
-          if (currentNodes.length === 0 && this.settings.enableStemming) {
-            let baseFrom = wordStartRel;
-            while (baseFrom < i && /\s/.test(text[baseFrom])) {
-              baseFrom++;
-            }
-            const rawWord = text.slice(baseFrom, i);
-            if (rawWord.trim().length > 0) {
-              const maxOffset = this.settings.fuzzySlidingWindow ? Math.min(rawWord.length - 1, this.settings.fuzzySlidingWindowMaxOffset) : 0;
-              const scored = scoreFuzzyWindow({
-                cache: this.linkerCache.cache,
-                settings: this.settings,
-                text,
-                baseFrom,
-                endPos: i,
-                rawWord,
-                maxOffset,
-                isWordBoundary,
-                excludeFile: this.settings.excludeLinksToOwnNote ? mappedFile : null,
-                renderedFile: mappedFile != null ? mappedFile : null,
-                isCovered: (checkFrom, checkTo) => {
-                  const aFrom = from + checkFrom;
-                  const aTo = from + checkTo;
-                  for (let k = matches.length - 1; k >= 0; k--) {
-                    const prev = matches[k];
-                    if (prev.isFuzzy)
-                      continue;
-                    if (prev.to <= aFrom)
-                      break;
-                    if (prev.from < aTo)
-                      return true;
-                  }
-                  return false;
-                }
-              });
-              const bestOffset = (_g = scored == null ? void 0 : scored.bestOffset) != null ? _g : -1;
-              const bestResults = (_h = scored == null ? void 0 : scored.bestResults) != null ? _h : null;
-              if (bestOffset >= 0) {
-                emitWinner: {
-                  const offset = bestOffset;
-                  const rawCandidate = rawWord.slice(offset);
-                  const leadWs = rawCandidate.length - rawCandidate.replace(/^\s+/, "").length;
-                  const candidate = rawCandidate.trim();
-                  if (!candidate)
-                    break emitWinner;
-                  if (candidate.length < this.linkerCache.cache.minFuzzyKeywordLen - 2)
-                    break emitWinner;
-                  if (candidate.length > this.linkerCache.cache.maxFuzzyKeywordLen * 2 + 4)
-                    break emitWinner;
-                  const fuzzyResults = bestResults != null ? bestResults : [];
-                  if (fuzzyResults.length > 0) {
-                    const topSim = fuzzyResults[0].similarity;
-                    const mergedFiles = [];
-                    const seenPaths = /* @__PURE__ */ new Set();
-                    const fuzzyFileHeaderIds = /* @__PURE__ */ new Map();
-                    for (const fr of fuzzyResults) {
-                      if (fr.similarity < topSim)
-                        break;
-                      for (const f of fr.files) {
-                        if (seenPaths.has(f.path))
-                          continue;
-                        seenPaths.add(f.path);
-                        mergedFiles.push(f);
-                        if (fr.headerId)
-                          fuzzyFileHeaderIds.set(f.path, fr.headerId);
-                      }
-                    }
-                    const fFromRel = baseFrom + offset + leadWs;
-                    const fToRel = i;
-                    const fName = text.slice(fFromRel, fToRel);
-                    const aFrom = from + fFromRel;
-                    const aTo = from + fToRel;
-                    let coveredByExact = false;
-                    for (let k = matches.length - 1; k >= 0; k--) {
-                      const prev = matches[k];
-                      if (prev.isFuzzy)
-                        continue;
-                      if (prev.to <= aFrom)
-                        break;
-                      if (prev.from < aTo) {
-                        coveredByExact = true;
-                        break;
-                      }
-                    }
-                    if (coveredByExact)
-                      break emitWinner;
-                    const filteredFiles = mergedFiles.filter((file) => {
-                      var _a3;
-                      return !hasExcludedExtension(file.path, this.settings.excludedExtensions) && isVisibleInScope((_a3 = mappedFile == null ? void 0 : mappedFile.path) != null ? _a3 : "", file.path, scopes, realLinkedPaths);
-                    });
-                    if (filteredFiles.length > 0) {
-                      const topFr = fuzzyResults[0];
-                      let fuzzyMatchType = 0 /* Note */;
-                      if (topFr.headerId) {
-                        fuzzyMatchType = 2 /* Header */;
-                      } else if (topFr.canonical) {
-                        const hasNoteMatch = filteredFiles.some((f) => f.basename.toLowerCase() === topFr.canonical.toLowerCase());
-                        if (!hasNoteMatch)
-                          fuzzyMatchType = 1 /* Alias */;
-                      }
-                      const virtualMatch = new VirtualMatch(id++, fName, aFrom, aTo, filteredFiles, fuzzyMatchType, false, this.settings, this.plugin, topFr.headerId);
-                      virtualMatch.isFuzzy = true;
-                      if (filteredFiles.length > 1) {
-                        filteredFiles.forEach((file, index) => {
-                          if (index === 0)
-                            return;
-                          const ownHeaderId = fuzzyFileHeaderIds.get(file.path);
-                          if (ownHeaderId) {
-                            virtualMatch.setFileHeaderId(file, ownHeaderId);
-                            return;
+                  const bestOffset = (_g = scored == null ? void 0 : scored.bestOffset) != null ? _g : -1;
+                  const bestResults = (_h = scored == null ? void 0 : scored.bestResults) != null ? _h : null;
+                  if (bestOffset >= 0) {
+                    emitWinner: {
+                      const offset = bestOffset;
+                      const rawCandidate = rawWord.slice(offset);
+                      const leadWs = rawCandidate.length - rawCandidate.replace(/^\s+/, "").length;
+                      const candidate = rawCandidate.trim();
+                      if (!candidate)
+                        break emitWinner;
+                      if (candidate.length < this.linkerCache.cache.minFuzzyKeywordLen - 2)
+                        break emitWinner;
+                      if (candidate.length > this.linkerCache.cache.maxFuzzyKeywordLen * 2 + 4)
+                        break emitWinner;
+                      const fuzzyResults = bestResults != null ? bestResults : [];
+                      if (fuzzyResults.length > 0) {
+                        const topSim = fuzzyResults[0].similarity;
+                        const mergedFiles = [];
+                        const seenPaths = /* @__PURE__ */ new Set();
+                        const fuzzyFileHeaderIds = /* @__PURE__ */ new Map();
+                        for (const fr of fuzzyResults) {
+                          if (fr.similarity < topSim)
+                            break;
+                          for (const f of fr.files) {
+                            if (seenPaths.has(f.path))
+                              continue;
+                            seenPaths.add(f.path);
+                            mergedFiles.push(f);
+                            if (fr.headerId)
+                              fuzzyFileHeaderIds.set(f.path, fr.headerId);
                           }
-                          const fileNodes = this.linkerCache.cache.getCurrentMatchNodes(i, null, file, null);
-                          if (fileNodes && fileNodes.length > 0 && fileNodes[0].headerId) {
-                            virtualMatch.setFileHeaderId(file, fileNodes[0].headerId);
+                        }
+                        const fFromRel = baseFrom + offset + leadWs;
+                        const fToRel = i;
+                        const fName = text2.slice(fFromRel, fToRel);
+                        const aFrom = from2 + fFromRel;
+                        const aTo = from2 + fToRel;
+                        let coveredByExact = false;
+                        for (let k = matches.length - 1; k >= 0; k--) {
+                          const prev = matches[k];
+                          if (prev.isFuzzy)
+                            continue;
+                          if (prev.to <= aFrom)
+                            break;
+                          if (prev.from < aTo) {
+                            coveredByExact = true;
+                            break;
                           }
+                        }
+                        if (coveredByExact)
+                          break emitWinner;
+                        const filteredFiles = mergedFiles.filter((file) => {
+                          var _a3;
+                          return !hasExcludedExtension(file.path, this.settings.excludedExtensions) && isVisibleInScope((_a3 = mappedFile == null ? void 0 : mappedFile.path) != null ? _a3 : "", file.path, scopes, realLinkedPaths);
                         });
+                        if (filteredFiles.length > 0) {
+                          const topFr = fuzzyResults[0];
+                          let fuzzyMatchType = 0 /* Note */;
+                          if (topFr.headerId) {
+                            fuzzyMatchType = 2 /* Header */;
+                          } else if (topFr.canonical) {
+                            const hasNoteMatch = filteredFiles.some((f) => f.basename.toLowerCase() === topFr.canonical.toLowerCase());
+                            if (!hasNoteMatch)
+                              fuzzyMatchType = 1 /* Alias */;
+                          }
+                          const virtualMatch = new VirtualMatch(id++, fName, aFrom, aTo, filteredFiles, fuzzyMatchType, false, this.settings, this.plugin, topFr.headerId);
+                          virtualMatch.isFuzzy = true;
+                          if (filteredFiles.length > 1) {
+                            filteredFiles.forEach((file, index) => {
+                              if (index === 0)
+                                return;
+                              const ownHeaderId = fuzzyFileHeaderIds.get(file.path);
+                              if (ownHeaderId) {
+                                virtualMatch.setFileHeaderId(file, ownHeaderId);
+                                return;
+                              }
+                              const fileNodes = this.linkerCache.cache.getCurrentMatchNodes(i, null, file, null);
+                              if (fileNodes && fileNodes.length > 0 && fileNodes[0].headerId) {
+                                virtualMatch.setFileHeaderId(file, fileNodes[0].headerId);
+                              }
+                            });
+                          }
+                          matches.push(virtualMatch);
+                          break emitWinner;
+                        }
                       }
-                      matches.push(virtualMatch);
-                      break emitWinner;
                     }
                   }
                 }
               }
             }
+            if (isWordBoundary)
+              wordStartRel = i;
+            this.linkerCache.cache.pushChar(char);
+            i += char.length;
+          }
+          const lineMatches = matches.splice(lineStartIndex);
+          this.lineScans.set(lineNumber, lineMatches.map((match) => match.clone(0)));
+          for (const match of lineMatches) {
+            if (match.to <= from2 || match.from >= to)
+              continue;
+            if (lineNumber === lastAddedLine && match.from <= lastAddedFrom)
+              continue;
+            matches.push(match);
+            lastAddedLine = lineNumber;
+            lastAddedFrom = match.from;
           }
         }
-        if (isWordBoundary)
-          wordStartRel = i;
-        this.linkerCache.cache.pushChar(char);
-        i += char.length;
       }
       let internalMatches = [];
       if (this.settings.enableInternalLinkSyntax && mappedFile) {
@@ -6959,11 +7038,11 @@ var LinkerSettingTab = class extends import_obsidian10.PluginSettingTab {
 
 // src/whatsNew.ts
 var import_obsidian11 = require("obsidian");
-var WHATS_NEW_VERSION = "1.24.37";
+var WHATS_NEW_VERSION = "1.24.38";
 var WHATS_NEW = [
-  '"Only link once" now behaves the same in the reading view and the editor: the reading view decides from the note text as well, so a keyword repeated in a later paragraph, a callout, a short word or a line starting with a space is linked exactly where the editor links it.',
-  'The reading view no longer keeps its own "already linked" ledger. That bookkeeping is what occasionally made a whole note render without any link, so it is gone.',
-  "Nothing changes in the editor, and callouts in Live Preview keep their text-based lookup."
+  "Scrolling no longer hitches on ordinary notes: the visible text used to be scanned character by character on every viewport change (18-45 ms per scan in a large vault), which felt like a short stall each time the view moved. Scan results are now cached per line, so scrolling only scans the lines that have just entered the view.",
+  "The scan itself is cheaper: Chinese/Japanese/Korean characters, digits and punctuation are decided by code point instead of a Unicode-property regex, and no array or set is allocated for every character.",
+  "Nothing changes on screen; editing, switching notes, changing a setting or re-indexing clears the cache as before."
 ];
 var WhatsNewModal = class extends import_obsidian11.Modal {
   constructor(app, version) {

@@ -1,5 +1,6 @@
 {
   "addDummyTextElement": false,
+  "additionalFonts": [],
   "aiDefaultImageGenerationModel": "dall-e-3",
   "aiDefaultMaxOutgoingTokens": 0,
   "aiDefaultMaxResponseTokens": 4096,
@@ -574,6 +575,11 @@
   "folder": "files/",
   "fontAssetsPath": "Excalidraw/CJK Fonts",
   "forceWrap": false,
+  "frameworkCatalog": [],
+  "frameworkCatalogCheckedAt": 0,
+  "frameworkFolder": "",
+  "frameworkInstalls": {},
+  "frameworksOnBlank": true,
   "gridSettings": {
     "COLOR": "#000000",
     "DYNAMIC_COLOR": true,
@@ -594,6 +600,7 @@
   },
   "latexBoilerplate": "\\color{blue}",
   "latexPreambleLocation": "preamble.sty",
+  "legacyVaultFontPath": null,
   "library": "deprecated",
   "library2": {
     "libraryItems": [
@@ -92320,6 +92327,7 @@
     }
   },
   "scriptFolderPath": "templates/excalidraw/scripts",
+  "showDrawingEmbedToolbar": true,
   "showLinkBrackets": true,
   "showNewDrawingInEmptyTab": true,
   "showNewVersionNotification": false,
@@ -92347,6 +92355,16 @@
   "urlPrefix": "🌐",
   "useDeclarativeSettings": true,
   "useExcalidrawExtension": false,
+  "userFonts": {
+    "favorites": [],
+    "folder": "",
+    "migrationVersion": 0,
+    "network": "offline",
+    "offered": [],
+    "registry": [],
+    "setupComplete": false
+  },
+  "visualResources": {},
   "width": "400",
   "wordWrappingDefault": 0,
   "zoomMax": 30,

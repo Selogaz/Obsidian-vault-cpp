@@ -1,6 +1,6 @@
 ---
 tags:
-  - status/wip
+  - status/done
   - project/single
   - priority/normal
   - category/study
@@ -8,7 +8,7 @@ aliases: []
 description: Подготовить и показать четырёхминутное демо автоматизации продаж Sladko в Instagram для роли Product Manager ИИ CRM.
 published:
 addition:
-status: 🟦
+status: 🟩
 priority: ◽
 category:
   - "[[study]]"
@@ -17,13 +17,13 @@ problem:
 creator:
 production:
 start: 2026-11-19
-end:
+end: 2026-12-16
 url:
 cover:
 icon: ✏️
 color: "#b87535"
 created: 2026-11-19T12:30:11+04:00
-updated: 2026-12-10T19:51:02+04:00
+updated: 2026-12-16T16:42:22+04:00
 ---
 
 ~~~~tabs
@@ -51,6 +51,8 @@ tab: ✅ Task notes
 ~~~~
 
 # Description
+
+Обидное завершение. Озвучен оффер. Но после моего последнего сообщения про опыт и про то, что я хочу вечером воскресенья заниматься dnd - отказали. Впредь не озвучивать свое желание заниматься параллельными проектами.
 
 # Tasks
 

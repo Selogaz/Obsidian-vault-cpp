@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "periodic/daily/2026-12-13.md",
+                "file": "base/additions/conspectuses/Стратегия без иллюзий конспект.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,45 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-12-13"
+              "title": "Стратегия без иллюзий конспект"
+            }
+          },
+          {
+            "id": "3144287a4ddf1dd5",
+            "type": "leaf",
+            "state": {
+              "type": "zotlit-library",
+              "state": {},
+              "icon": "zotlit-mark",
+              "title": "Zotero library"
+            }
+          },
+          {
+            "id": "24271140964563a3",
+            "type": "leaf",
+            "state": {
+              "type": "task-calendar-panel",
+              "state": {},
+              "icon": "calendar-days",
+              "title": "Abyss Tasks"
+            }
+          }
+        ]
+      },
+      {
+        "id": "123533058c2a8854",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0eeeba2fe0c89fb6",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "file:/home/exuberance/Zotero/storage/SQS5HTCC/Колосов - 2026 - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать бол.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "Колосов - 2026 - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать бол"
             }
           }
         ]
@@ -140,8 +178,22 @@
               "icon": "lucide-ghost",
               "title": "review-queue-list-view"
             }
+          },
+          {
+            "id": "f2c480ad71575db6",
+            "type": "leaf",
+            "state": {
+              "type": "zotero-annotation-view",
+              "state": {
+                "followMode": "active-tab",
+                "previousMode": "active-tab"
+              },
+              "icon": "highlighter",
+              "title": "Zotero annotations"
+            }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -176,46 +228,45 @@
   },
   "active": "bda9ef25e60d256c",
   "lastOpenFiles": [
-    "periodic/daily/2026-12-13.md",
-    "base/tasks/Подземелья Максвелла — план мобильных правок.md",
-    "periodic/daily/2026-12-12.md",
+    "file:/home/exuberance/Zotero/storage/SQS5HTCC/Колосов - 2026 - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать бол.pdf",
+    "base/additions/conspectuses/Стратегия без иллюзий конспект.md",
+    "home/help/hotkeys.md",
+    "home/index.md",
+    "base/additions/aggregators/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен - conspectuses.md",
+    "sources/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен.md",
+    "periodic/daily/2026-12-16.md",
+    "base/additions/generated/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен (2026-12-16) - AI.md",
+    "base/additions/aggregators/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен - AI.md",
+    "projects/Подземелья Максвелла.md",
+    "sources/Все о блокировках в LinkedIn  -  Ошибка _Мы не можем подтвердить личность в этой стране.md",
+    "base/additions/conspectuses/конспект — блокировка Linkedin.md",
+    "base/additions/aggregators/Все о блокировках в LinkedIn  -  Ошибка _Мы не можем подтвердить личность в этой стране - conspectuses.md",
+    "projects/Собеседование в BOS.PRO — демо Sladko.md",
+    "sources/Bleach.md",
+    "periodic/2026.canvas",
+    "base/notes/anki от flowing-abyss.md",
+    "base/additions/conversations/беседа об образовании.md",
+    "base/contacts/flowing-abyss.md",
+    "periodic/daily/2026-12-15.md",
+    "periodic/daily/2026-12-14.md",
+    "base/notes/MCP.md",
+    "base/notes/трансляция IP-адресов.md",
+    "base/categories/webdev.md",
+    "base/notes/TZ_Frontend_v0.15.md",
+    "base/notes/тз подземелья максвелла.md",
+    "base/notes/DDNS.md",
+    "home/databases/breadcrumbs.base",
     "files/Подземелья Максвелла — план мобильных правок 20261212115201167.jpg",
-    "base/notes/Подземелья Максвелла — план мобильных правок.md",
-    "base/notes/DATE_2026-12-12 TIME_11-40-11.md",
-    "periodic/daily/2026-12-11.md",
     "files/2026-12-11 20261211192106128.png",
-    "base/contacts/flowing-abbyss.md",
-    "files/flowing-abbyss 20261211192054480.png",
-    "base/additions/practice/декомпозиция стратегических целей на конкретные цели по OKR.md",
+    "files/flowing-abyss 20261211192054480.png",
     "projects/Switch to AmoCRM.md.tmp.175348.ae906033f3b0",
     "projects/Switch to AmoCRM.md.tmp.175348.785f472cec02",
     "projects/Switch to AmoCRM.md.tmp.175348.7d7b0a99ff2a",
     "projects/Switch to AmoCRM.md.tmp.175348.3a88c57958a3",
     "projects/Switch to AmoCRM.md.tmp",
     "base/additions/practice/декомпозиция стратегических целей на конкретные цели по OKR.md.tmp",
-    "periodic/daily/2026-12-10.md",
     "projects/Career advancement.md.tmp",
-    "base/additions/conspectuses/Стратегия без иллюзий конспект.md",
-    "sources/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен.md",
-    "base/notes/эссенциализм.md",
-    "base/notes/мотивация из стратегия без иллюзий.md",
-    "base/creators/Иван Замесин.md",
-    "base/notes/Алгоритм размышления о рискахи.md",
-    "base/additions/aggregators/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен - conspectuses.md",
-    "base/categories/computer science.md",
-    "home/index.md",
-    "base/categories/webdev.md",
-    "base/categories/productivity.md",
     "projects/Switch to AmoCRM.md.tmp.340678.f83f9d9da458",
-    "projects/Switch to AmoCRM.md.tmp.340678.812cd1b4d2a0",
-    "projects/Switch to AmoCRM.md.tmp.340678.8dbadacee95e",
-    "base/notes/мышление на пределе.md",
-    "zz-done-tree-test.md",
-    "base/tasks/Разобрать модель пользователя в schema.prisma.md",
-    "base/tasks/Марафон кодинга до утра понедельника.md",
-    "home/fleetings.md",
-    "periodic/daily/2026-12-09.md",
-    "periodic/2026.canvas",
     "files/AI-engineering (2026-12-04) - roadmap.canvas",
     "files/Principles of Building AI Agents (2026-12-04) - roadmap.canvas",
     "files/Switch to AmoCRM 20261201152331625.png",
