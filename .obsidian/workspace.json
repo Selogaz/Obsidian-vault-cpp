@@ -13,10 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "base/additions/conspectuses/Стратегия без иллюзий конспект.md",
+                "file": "base/notes/установка на рост.md",
                 "mode": "source",
                 "source": false,
-                "backlinks": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
                 "backlinkOpts": {
                   "collapseAll": true,
                   "extraContext": false,
@@ -28,21 +30,11 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Стратегия без иллюзий конспект"
+              "title": "установка на рост"
             }
           },
           {
-            "id": "3144287a4ddf1dd5",
-            "type": "leaf",
-            "state": {
-              "type": "zotlit-library",
-              "state": {},
-              "icon": "zotlit-mark",
-              "title": "Zotero library"
-            }
-          },
-          {
-            "id": "24271140964563a3",
+            "id": "da1c045786491a89",
             "type": "leaf",
             "state": {
               "type": "task-calendar-panel",
@@ -50,26 +42,35 @@
               "icon": "calendar-days",
               "title": "Abyss Tasks"
             }
-          }
-        ]
-      },
-      {
-        "id": "123533058c2a8854",
-        "type": "tabs",
-        "children": [
+          },
           {
-            "id": "0eeeba2fe0c89fb6",
+            "id": "48a12d34be83aa2a",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "file:/home/exuberance/Zotero/storage/SQS5HTCC/Колосов - 2026 - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать бол.pdf"
+                "file": "periodic/daily/2026-12-25.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
+                "backlinkOpts": {
+                  "collapseAll": true,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": false
+                }
               },
-              "icon": "lucide-file-text",
-              "title": "Колосов - 2026 - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать бол"
+              "icon": "lucide-file",
+              "title": "2026-12-25"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -117,8 +118,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 330.99609375,
-    "collapsed": true
+    "width": 330.99609375
   },
   "right": {
     "id": "2266a43ed4d3dbb6",
@@ -158,7 +158,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "tag:category/bioinformatics",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -178,27 +178,13 @@
               "icon": "lucide-ghost",
               "title": "review-queue-list-view"
             }
-          },
-          {
-            "id": "f2c480ad71575db6",
-            "type": "leaf",
-            "state": {
-              "type": "zotero-annotation-view",
-              "state": {
-                "followMode": "active-tab",
-                "previousMode": "active-tab"
-              },
-              "icon": "highlighter",
-              "title": "Zotero annotations"
-            }
           }
         ],
-        "currentTab": 4
+        "currentTab": 2
       }
     ],
     "direction": "horizontal",
-    "width": 332.69921875,
-    "collapsed": true
+    "width": 332.69921875
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -226,62 +212,63 @@
       "graph:Open graph view": false
     }
   },
-  "active": "bda9ef25e60d256c",
+  "active": "48a12d34be83aa2a",
   "lastOpenFiles": [
-    "file:/home/exuberance/Zotero/storage/SQS5HTCC/Колосов - 2026 - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать бол.pdf",
-    "base/additions/conspectuses/Стратегия без иллюзий конспект.md",
-    "home/help/hotkeys.md",
+    "base/notes/условие на среднее в where и having.md",
+    "projects/Switch to AmoCRM.md",
+    "base/notes/размножение строк при двух left join.md",
+    "projects/sedEU9ZCE",
+    "projects/sedpafAUI",
+    "periodic/daily/2026-12-25.md",
+    "periodic/weekly/2026-W52.md",
+    "periodic/weekly/2026-W51.md",
+    "base/notes/установка на рост.md",
+    "base/notes/имитационные модели в биологии.md",
+    "base/notes/регрессионные модели в биологии.md",
+    "base/notes/качественные модели в вычислительной биологии.md",
+    "base/notes/зависимость количества производителей хамсы от количества молоди в Азовском море.md",
+    "base/notes/формула Мальтуса.md",
+    "base/notes/быстрое создание.md",
     "home/index.md",
-    "base/additions/aggregators/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен - conspectuses.md",
-    "sources/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен.md",
-    "periodic/daily/2026-12-16.md",
-    "base/additions/generated/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен (2026-12-16) - AI.md",
-    "base/additions/aggregators/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен - AI.md",
-    "projects/Подземелья Максвелла.md",
-    "sources/Все о блокировках в LinkedIn  -  Ошибка _Мы не можем подтвердить личность в этой стране.md",
-    "base/additions/conspectuses/конспект — блокировка Linkedin.md",
-    "base/additions/aggregators/Все о блокировках в LinkedIn  -  Ошибка _Мы не можем подтвердить личность в этой стране - conspectuses.md",
-    "projects/Собеседование в BOS.PRO — демо Sladko.md",
-    "sources/Bleach.md",
-    "periodic/2026.canvas",
-    "base/notes/anki от flowing-abyss.md",
-    "base/additions/conversations/беседа об образовании.md",
-    "base/contacts/flowing-abyss.md",
-    "periodic/daily/2026-12-15.md",
-    "periodic/daily/2026-12-14.md",
-    "base/notes/MCP.md",
-    "base/notes/трансляция IP-адресов.md",
-    "base/categories/webdev.md",
-    "base/notes/TZ_Frontend_v0.15.md",
-    "base/notes/тз подземелья максвелла.md",
-    "base/notes/DDNS.md",
     "home/databases/breadcrumbs.base",
-    "files/Подземелья Максвелла — план мобильных правок 20261212115201167.jpg",
-    "files/2026-12-11 20261211192106128.png",
-    "files/flowing-abyss 20261211192054480.png",
-    "projects/Switch to AmoCRM.md.tmp.175348.ae906033f3b0",
-    "projects/Switch to AmoCRM.md.tmp.175348.785f472cec02",
-    "projects/Switch to AmoCRM.md.tmp.175348.7d7b0a99ff2a",
-    "projects/Switch to AmoCRM.md.tmp.175348.3a88c57958a3",
-    "projects/Switch to AmoCRM.md.tmp",
-    "base/additions/practice/декомпозиция стратегических целей на конкретные цели по OKR.md.tmp",
-    "projects/Career advancement.md.tmp",
-    "projects/Switch to AmoCRM.md.tmp.340678.f83f9d9da458",
+    "base/notes/рост сопровождается кризисом самоуважения.md",
+    "files/Из знаний в навыки (2026-12-23) - roadmap.canvas",
+    "base/additions/conspectuses/конспект - Как привести дела в порядок.md",
+    "base/notes/связь удачи и мастерства.md",
+    "base/creators/Эрик Хоффер.md",
+    "periodic/daily/2026-12-24.md",
+    "base/additions/conspectuses/Стратегия без иллюзий конспект.md",
+    "files/VENOM Canvas.canvas",
+    "base/additions/conversations/диалог про Obsidian, Closure и Любицкого.md",
+    "files/Pasted image 20261224215237.png",
+    "files/Pasted image 20261224215230.png",
+    "files/Pasted image 20261224215222.png",
+    "files/Pasted image 20261224215214.png",
+    "files/Pasted image 20261224215206.png",
+    "files/Pasted image 20261224215159.png",
+    "files/Pasted image 20261224215100.png",
+    "files/Pasted image 20261224215053.png",
+    "files/Pasted image 20261224215042.png",
+    "files/Pasted image 20261224215033.png",
+    "base/additions/aggregators/flowing-abbyss - conversations.md",
+    "base/categories/obsidian.md",
+    "base/additions/practice/Заполнение VENOM Canvas, задания 10.md",
+    "base/additions/aggregators/Как привести дела в порядок - conspectuses.md",
+    "sources/Как привести дела в порядок.md",
+    "base/notes/ручная правка файла между шагами агента.md.tmp",
+    "file:/home/exuberance/Загрузки/ai-engineering/boards/ai-boards.excalidraw",
+    "file:/home/exuberance/Загрузки/ai-engineering/boards/intro-board.excalidraw",
+    "base/additions/practice/Задания 7.1 - 7.5.md.tmp",
+    "file:/home/exuberance/Zotero/storage/SQS5HTCC/Колосов - 2026 - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать бол.pdf",
+    "sources/Threads pure.writing.md.tmp",
+    "projects/sedkW3FMx",
+    "periodic/2026.canvas",
     "files/AI-engineering (2026-12-04) - roadmap.canvas",
     "files/Principles of Building AI Agents (2026-12-04) - roadmap.canvas",
-    "files/Switch to AmoCRM 20261201152331625.png",
     "periodic/2025.canvas",
-    "files/2026-11-30 20261130174252623.png",
-    "files/инструкция по трассировке 20260922132913087.png",
-    "files/инструкция по трассировке 20260922132820622.png",
-    "files/DATE_2026-09-22 TIME_13-22-53 20260922132805276.png",
-    "files/инструкция по трассировке 20260922132708440.png",
-    "files/DATE_2026-09-22 TIME_06-38-09 20260922063810502.png",
     "files/Редизайн мобильного приложения для покупки билетов в S7 (2026-04-21) - roadmap.canvas",
     "periodic/2027.canvas",
     "periodic/tasks (grouped by effort)_1.canvas",
-    "periodic/2024_1.canvas",
-    "periodic/2025_1.canvas",
-    "periodic/tasks (grouped by time)_1.canvas"
+    "periodic/2024_1.canvas"
   ]
 }

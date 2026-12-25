@@ -618,10 +618,11 @@
 
 /* In Live Preview a Markdown blank line is a real CodeMirror line box. Its
    inherited 1.62 line-height made it 32.4px at the reference size — almost
-   exactly the same doubled gap as Reading mode. Only plain blank rows are
-   compacted: fenced code, quotes, lists, frontmatter and other HyperMD rows
-   keep the geometry required by their own renderers. The direct br must be
-   the line's only child: editor widgets can append a br to a populated line
+   exactly the same doubled gap as Reading mode. Obsidian 1.16 marks plain
+   blank rows with HyperMD-empty-line, including the one below the inline
+   title. Older versions leave them unmarked. The new class also appears
+   inside fenced code, so keep block-specific rows out of this rule.
+   Require a lone br because editor widgets can append a br to a populated line
    (Micropatches sidenotes do this after a footnote reference), and treating
    that line as blank collapses its leading from 32.4px to 17px. The row stays
    compact while active as well: CodeMirror centres its full-height caret
@@ -630,7 +631,15 @@
    specific 20px row in 10-headings.css wins later in the cascade. */
 .theme-dark
   .markdown-source-view.mod-cm6
-  :where(.cm-line:not([class*='HyperMD']):has(> br:only-child)) {
+  :where(
+    .cm-line:not([class*='HyperMD']):has(> br:only-child),
+    .cm-line.HyperMD-empty-line:not(
+        .HyperMD-codeblock,
+        .HyperMD-frontmatter,
+        .HyperMD-list-line,
+        .HyperMD-quote
+      ):has(> br:only-child)
+  ) {
   min-height: var(--b16-flow-gap);
   line-height: var(--b16-flow-gap);
 }
@@ -4818,15 +4827,23 @@ input[type='text'][type]:not(.metadata-input, .metadata-property-key-input) {
   -webkit-backdrop-filter: none;
 }
 
-/* The document header is another fixed navigation surface. Keep the native
-   safe-area and touch padding, but remove translucency so content never
-   shows through its controls while scrolling. */
+/* Keep the document header opaque so content never shows through its
+   controls while scrolling. */
 .is-mobile.theme-dark .view-header {
-  margin: var(--safe-area-inset-top, 0) 0 0;
+  /* Obsidian raises the sidebar button and the entire action group.
+     Use its tablet switch to drop both backplates on this opaque header. */
+  --raised: none;
+
   padding: 0 var(--size-4-3);
   background-color: var(--b16-surface-0);
   border-bottom: 1px solid var(--b16-border-faint);
   opacity: 1;
+}
+
+/* Only phones need the inset on the fixed header. On tablets Obsidian
+   already reserves it above the tab strip on .workspace > .mod-root. */
+.is-phone.theme-dark .view-header {
+  margin-top: var(--safe-area-inset-top, 0);
 }
 
 /* Heading links and programmatic navigation must land below the fixed header,
@@ -4957,8 +4974,11 @@ body.theme-dark .abyss-statistics button.abyss-compact-pane-button {
   margin-inline-start: auto;
 }
 
-/* Period and project status are the same kind of filter. */
-.theme-dark :is(.abyss-statistics-controls, .abyss-statistics-actions) select.dropdown {
+/* Period, project status and the native Rules group picker share a frame.
+   The plugin fills labeled toolbar selects and sets an 8px radius on
+   phones. Set only the background color to keep the native arrow. */
+.theme-dark :is(.abyss-statistics-controls, .abyss-statistics-actions) select.dropdown,
+.is-phone.theme-dark .abyss-center-controls select[aria-label] {
   border: 1px solid var(--b16-border-normal);
   border-radius: var(--b16-radius-control);
   background-color: transparent;
@@ -5245,12 +5265,16 @@ body.theme-dark .abyss-panel-view button.abyss-view-state-btn--active {
 }
 
 /* Sort/group and compact pane toggles share the search field's frame.
-   The panel + controls scope beats the plugin's phone-only filled-button
-   rule (body.is-phone .abyss-panel-view :is(...), 0,3,2). */
+   Rules mounts preview/back and Analysis mounts clear selection directly
+   in their headers, outside .abyss-center-controls. Both scopes beat the
+   plugin's phone fill (body.is-phone .abyss-panel-view :is(...), 0,3,2). */
 body.theme-dark
   .abyss-panel-view
   .abyss-center-controls
-  button:is(.abyss-view-state-btn, .abyss-compact-pane-button) {
+  button:is(.abyss-view-state-btn, .abyss-compact-pane-button),
+body.is-phone.theme-dark
+  :is(.abyss-center-header, .abyss-statistics-evidence-header)
+  > button:is(.abyss-view-state-btn, .abyss-compact-pane-button) {
   border: 1px solid var(--b16-border-normal);
   border-radius: var(--b16-radius-control);
   box-shadow: none;
@@ -5628,7 +5652,7 @@ body.theme-dark
   background: var(--b16-surface-2);
 }
 
-/* Tasks and projects share ViewModeSwitcher and its abyss-view-* classes.
+/* Tasks, projects and Rules share ViewModeSwitcher and its abyss-view-* classes.
    Joined controls fill the plugin's toolbar size (30px desktop, 36px phone).
    Removing the tray padding also requires restoring the buttons' height:
    the plugin otherwise subtracts 4px from each cell. */
@@ -5650,12 +5674,13 @@ body.theme-dark
   border-inline-end-width: 0;
   border-radius: 0;
 
-  &:first-child {
+  /* Rules inserts screen-reader labels alongside the buttons. */
+  &:first-of-type {
     border-start-start-radius: var(--b16-radius-control);
     border-end-start-radius: var(--b16-radius-control);
   }
 
-  &:last-child {
+  &:last-of-type {
     border-start-end-radius: var(--b16-radius-control);
     border-end-end-radius: var(--b16-radius-control);
     border-inline-end-width: 1px;
@@ -5771,10 +5796,10 @@ body.theme-dark
   }
 }
 
-/* The plugin's phone search rule paints border color as a surface and
-   hardcodes an 8px radius; Obsidian leaves only a bottom border. Restore
-   the desktop field's full frame without changing the shared height. */
-body.theme-dark .abyss-panel-view .abyss-center-controls input.abyss-center-search {
+/* Phone search uses an 8px filled surface. Obsidian also leaves rule
+   values with only a bottom border. Keep the full frame at native height. */
+body.theme-dark .abyss-panel-view .abyss-center-controls input.abyss-center-search,
+.is-phone.theme-dark .abyss-rule-clauses :is(input, textarea)[data-rule-control] {
   border: 1px solid var(--b16-border-normal);
   border-radius: var(--b16-radius-control);
   background: var(--b16-surface-0);
@@ -6948,9 +6973,13 @@ body.theme-dark
 
 /* The global button frame boxes each option and history header control.
    Keep the popover frame and Claudian's own selection and focus markers. */
-.theme-dark :is(.claudian-model-popover, .claudian-permission-toggle) button.claudian-toolbar-popover-option,
+.theme-dark
+  :is(.claudian-model-popover, .claudian-permission-toggle)
+  button.claudian-toolbar-popover-option,
 .theme-dark .claudian-permission-toggle > button.claudian-toolbar-chip,
-.theme-dark .claudian-history-menu button:is(.claudian-history-section-toggle, .claudian-session-header-btn) {
+.theme-dark
+  .claudian-history-menu
+  button:is(.claudian-history-section-toggle, .claudian-session-header-btn) {
   border: 0;
   box-shadow: none;
   border-radius: var(--b16-radius-control);
@@ -6966,7 +6995,9 @@ body.theme-dark .claudian-history-menu.claudian-nav-dropup-menu {
 
 /* Keep small section labels and timestamps legible on the menu surface. */
 .theme-dark .claudian-model-popover .claudian-toolbar-popover-heading,
-.theme-dark .claudian-history-menu :is(.claudian-history-section-label, .claudian-history-item-date) {
+.theme-dark
+  .claudian-history-menu
+  :is(.claudian-history-section-label, .claudian-history-item-date) {
   color: var(--b16-text-muted);
 }
 
@@ -6990,8 +7021,67 @@ body.theme-dark .claudian-history-menu.claudian-nav-dropup-menu {
   --claudian-model-row-height: calc(44 * var(--claudian-font-px) + 9px);
 }
 
+/* Use Obsidian's slider colors for the default effort control. Claudian's
+   provider-specific overrides and special effort styles still take priority. */
+.theme-dark .claudian-model-popover {
+  --claudian-effort-label: var(--interactive-accent);
+  --claudian-effort-fill: var(--slider-fill-background);
+}
+
+/* Back and Fast share a header. Remove the generic button frame without
+   overriding the active tier's color or Claudian's keyboard outline. */
+.theme-dark .claudian-config-header button.claudian-config-button {
+  border: 0;
+  border-radius: var(--b16-radius-control);
+  box-shadow: none;
+
+  &:where(:not(.is-active)) {
+    color: var(--b16-text-muted);
+  }
+
+  &:enabled:is(:hover, :focus-visible) {
+    background: var(--b16-surface-2);
+  }
+}
+
+.theme-dark .claudian-config-effort {
+  font-size: calc(15 * var(--claudian-font-px));
+}
+
+/* Only slim the painted track and thumb. The native range keeps its 34px
+   hit area and Claudian positions the thumb and fill together. An empty
+   data-effort identifies the regular scale, outside Sparkles and Infinity. */
+.theme-dark .claudian-model-config[data-effort=''] {
+  & .claudian-effort-track {
+    inset-block: 10px;
+    border-radius: var(--b16-radius-control);
+    background: var(--b16-surface-3);
+    box-shadow: none;
+  }
+
+  & .claudian-effort-dots > span {
+    background: color-mix(in srgb, var(--slider-thumb-background) 45%, transparent);
+
+    &.is-filled {
+      background: var(--b16-surface-0);
+    }
+  }
+
+  & .claudian-effort-thumb {
+    width: 14px;
+    height: 24px;
+    border-radius: var(--b16-radius-control);
+    background: var(--slider-thumb-background);
+    box-shadow: 0 0 0 2px var(--b16-surface-0);
+  }
+}
+
 /* Add space inside the linked-content selector's existing frame. */
-body.theme-dark .claudian-container .claudian-welcome-linked-content .claudian-linked-content-selector-row > button.claudian-linked-content-selector {
+body.theme-dark
+  .claudian-container
+  .claudian-welcome-linked-content
+  .claudian-linked-content-selector-row
+  > button.claudian-linked-content-selector {
   padding-inline: var(--size-4-2);
 }
 
@@ -7004,7 +7094,9 @@ body.theme-dark .claudian-input-info-linked > button.claudian-input-info-linked-
   color: var(--b16-text-muted);
 }
 
-body.theme-dark .claudian-input-info-linked > button.claudian-input-info-linked-main:not(:disabled):is(:hover, :focus-visible) {
+body.theme-dark
+  .claudian-input-info-linked
+  > button.claudian-input-info-linked-main:not(:disabled):is(:hover, :focus-visible) {
   padding-inline: var(--size-4-2);
   background: var(--b16-surface-2);
   color: var(--b16-text-normal);
@@ -8533,6 +8625,270 @@ body .another-quick-switcher__status__count-input {
 
 .theme-dark.theme-dark button.qa-icon-button.is-pressed {
   color: var(--b16-accent-link);
+}
+
+/* ===== 50-plugins/spaced-repetition.css ===== */
+
+/* Spaced Repetition 1.15.4 supplies its own labelled close button in both
+   toolbars. Its stylesheet hides Obsidian's old .modal-close-button, but
+   the current modal puts a .modal-header-button directly under .sr-view. */
+.theme-dark .modal.sr-view {
+  --modal-radius: var(--b16-radius-m);
+
+  & > .modal-header-button {
+    display: none;
+  }
+
+  & .sr-deck-list-header {
+    padding-block: var(--size-4-1);
+  }
+
+  & .sr-header-row {
+    padding-top: var(--size-4-2);
+  }
+}
+
+.theme-dark :is(.sr-deck-list-header, .sr-card-toolbar) {
+  background-color: var(--b16-surface-1);
+  padding-inline: var(--size-4-3);
+}
+
+.theme-dark .sr-deck-list-header select.dropdown {
+  border: var(--border-width) solid var(--b16-border-normal);
+  border-radius: var(--b16-radius-control);
+  background-color: transparent;
+  box-shadow: none;
+
+  &:hover {
+    border-color: var(--b16-border-strong);
+    background-color: var(--b16-surface-2);
+  }
+}
+
+.theme-dark .sr-view :is(.sr-button, .dropdown):focus-visible {
+  outline: var(--size-2-1) solid var(--b16-accent-link);
+  outline-offset: calc(-1 * var(--size-2-1));
+}
+
+/* Keep the plugin's four colour families on the column labels and review
+   actions. The numbers are data, so only the row gets pointer feedback. */
+.theme-dark :is(.sr-header-row, .sr-response) {
+  & :is(.sr-fg-green, .sr-bg-green) {
+    --sr-ink: var(--b16-status-ok);
+  }
+
+  & :is(.sr-fg-blue, .sr-bg-blue) {
+    --sr-ink: var(--b16-accent-link);
+  }
+
+  & :is(.sr-fg-yellow, .sr-bg-yellow) {
+    --sr-ink: var(--b16-status-warn);
+  }
+
+  & :is(.sr-fg-red, .sr-bg-red) {
+    --sr-ink: var(--b16-status-error-text);
+  }
+}
+
+.theme-dark .sr-deck-container .sr-scroll-wrapper .sr-content {
+  padding: 0 clamp(var(--size-4-1), 4cqi - var(--size-4-3), var(--size-4-3)) var(--size-4-3);
+}
+
+/* Preserve the marker column when the deck name and counts compete for space. */
+@container sr-view (width < 400px) {
+  .theme-dark .sr-deck-container .sr-tree-item-row {
+    padding-inline-end: var(--size-4-1);
+  }
+
+  .theme-dark .sr-deck-container .sr-tree-stats-container {
+    gap: var(--size-2-1);
+  }
+}
+
+.theme-dark .sr-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--b16-surface-0);
+
+  & .sr-tree-item-row {
+    border-bottom: var(--border-width) solid var(--b16-border-normal);
+  }
+
+  & :is(.sr-tree-row-text, .sr-tree-stats-count) {
+    font-size: var(--b16-font-ui-s);
+    font-weight: var(--font-semibold);
+  }
+}
+
+.theme-dark .sr-deck-container .sr-tree-item-row {
+  min-height: var(--size-4-8);
+  align-items: center;
+  border-radius: var(--b16-radius-control);
+
+  & .tree-item-inner {
+    color: inherit;
+  }
+
+  &.is-clickable:hover {
+    background-color: var(--b16-surface-2);
+    color: var(--b16-text-strong);
+  }
+}
+
+/* The plugin always renders the aggregate first, before the nested decks. */
+.theme-dark .sr-tree-container > .sr-tree-row:first-child > .sr-tree-item-row {
+  background-color: var(--b16-surface-1);
+  color: var(--b16-text-normal);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--size-4-1);
+}
+
+/* Align each guide with its parent's chevron. On wide panels the next
+   marker sits under the start of the parent label (24px per level). */
+.theme-dark .sr-tree-container {
+  --sr-dot-size: calc(var(--icon-xs) / 2);
+  --nav-item-children-margin-start: var(--size-4-3);
+  --nav-item-children-padding-start: clamp(
+    0px,
+    5cqi - var(--size-4-4),
+    var(--nav-item-children-margin-start) - var(--nav-indentation-guide-width)
+  );
+  --nav-indentation-guide-color: var(--b16-border-normal);
+  --nav-collapse-icon-color: var(--b16-list-marker);
+  --nav-collapse-icon-color-collapsed: var(--b16-list-marker);
+
+  & .tree-item-children:hover {
+    border-inline-start-color: var(--b16-border-strong);
+  }
+
+  /* Paint the marker first. The plugin hides the chevron on leaves, so
+     only branches cover the marker with their native disclosure control.
+     Keep the row colour opaque and apply icon opacity to the SVG alone. */
+  & .sr-tree-item-row {
+    background-color: var(--b16-surface-0);
+  }
+
+  & .collapse-icon {
+    background-color: inherit;
+    opacity: 1;
+  }
+
+  & .collapse-icon svg {
+    width: var(--icon-xs);
+    height: var(--icon-xs);
+    opacity: var(--icon-opacity);
+  }
+
+  /* Skip the aggregate. Use the same marker geometry as Markdown lists.
+     Obsidian supplies a zero-width space in .tree-item-self::before. */
+  & > :where(.sr-tree-row:not(:first-child)) .sr-tree-item-row::before {
+    --sr-marker-size: var(--sr-dot-size);
+
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(var(--size-4-3) - var(--sr-marker-size) / 2);
+    pointer-events: none;
+    box-sizing: border-box;
+    width: var(--sr-marker-size);
+    height: var(--sr-marker-size);
+    border-radius: var(--list-bullet-radius);
+    background-color: var(--b16-list-marker);
+  }
+
+  & .tree-item-children .sr-tree-item-row::before {
+    --sr-marker-size: calc(var(--sr-dot-size) + var(--size-2-1));
+
+    height: var(--size-2-1);
+    border-radius: 0;
+  }
+
+  & :where(.tree-item-children) .tree-item-children .sr-tree-item-row::before {
+    --sr-marker-size: var(--sr-dot-size);
+
+    height: var(--sr-marker-size);
+    border-radius: var(--list-bullet-radius);
+    background-color: transparent;
+    border: var(--b16-fold-marker-stroke) solid var(--b16-list-marker);
+  }
+
+  & :where(.tree-item-children .tree-item-children) .tree-item-children .sr-tree-item-row::before {
+    --sr-marker-size: calc(var(--sr-dot-size) - var(--size-2-1));
+
+    background-color: var(--b16-list-marker);
+    border: 0;
+  }
+}
+
+/* Match the plugin's .sr-deck-container .sr-tree-item-row:hover .sr-bg-*
+   specificity so hovering a deck never brings the filled badges back. */
+.theme-dark .sr-deck-container .sr-tree-item-row .sr-tree-stats-count {
+  min-width: clamp(var(--size-4-9), 8cqi, var(--size-4-16));
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  /* The plugin forces .sr-bg-* backgrounds in both pointer states. */
+  background-color: transparent !important;
+  /* Spaced Repetition forces white counts and .sr-fg-* label colours. */
+  color: var(--sr-ink, inherit) !important;
+}
+
+.theme-dark .sr-tree-container .sr-tree-stats-count {
+  font-weight: inherit;
+}
+
+/* Review toolbar, context and answer controls. Keep the question and
+   answer at the user's reading size. */
+.theme-dark .sr-info-section {
+  min-width: 0;
+  font-size: var(--b16-font-ui-s);
+  font-weight: var(--font-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-dark .sr-deck-info {
+  min-width: 0;
+  gap: var(--size-4-2);
+  padding: 0;
+  /* The plugin applies .sr-bg-blue to both progress groups. */
+  background-color: transparent !important;
+  /* .sr-bg-blue forces white text over the blue fill. */
+  color: var(--b16-text-normal) !important;
+
+  & .sr-divider {
+    border-color: var(--b16-border-strong);
+  }
+}
+
+.theme-dark .sr-card-container {
+  --internal-side-padding: clamp(var(--size-4-2), 3cqi, var(--size-4-6));
+
+  & .sr-scroll-wrapper .sr-content {
+    padding-top: var(--internal-side-padding);
+  }
+
+  & .sr-context {
+    color: var(--b16-text-muted);
+    font: var(--b16-font-ui-m) / var(--line-height-tight) var(--font-interface);
+    padding-bottom: var(--size-4-4);
+  }
+
+  & .sr-response {
+    gap: var(--size-4-2);
+    padding-block: var(--size-4-3);
+  }
+
+  & .sr-response-button {
+    padding-inline: var(--size-4-1);
+    /* .sr-bg-* forces a saturated fill even on .sr-response-button:hover. */
+    background-color: var(--b16-surface-1) !important;
+    /* .sr-bg-* forces white text on every review action. */
+    color: var(--sr-ink) !important;
+
+    &:hover {
+      /* Override the plugin's per-grade hover fills. */
+      background-color: var(--b16-surface-2) !important;
+    }
+  }
 }
 
 /* ===== 50-plugins/tabbed.css ===== */

@@ -158,7 +158,7 @@
     "treeWidth": 246
   },
   "reader.annotation-colors": {
-    "highlight": "#ff6666",
+    "highlight": "#5fb236",
     "text": "#f19837",
     "image": "#f19837",
     "note": "#f19837",
@@ -166,9 +166,9 @@
   },
   "reader.recent-colors": [
     "#f19837",
+    "#5fb236",
     "#ff6666",
-    "#ffd400",
-    "#5fb236"
+    "#ffd400"
   ],
   "log.level": "info",
   "log.to-file": false

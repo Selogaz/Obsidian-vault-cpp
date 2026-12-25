@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "definition": {
+        "id": "380d901f-65b2-43c7-bf74-85f32cd013f4",
+        "name": "New rule",
+        "when": {
+          "id": "when",
+          "kind": "group",
+          "match": "all",
+          "children": []
+        },
+        "then": []
+      },
+      "revision": 1,
+      "enabled": false,
+      "runCount": 0
+    }
+  ],
+  "groups": []
+}

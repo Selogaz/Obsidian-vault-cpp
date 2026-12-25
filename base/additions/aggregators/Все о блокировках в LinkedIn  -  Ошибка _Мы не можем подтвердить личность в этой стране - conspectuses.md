@@ -2,7 +2,7 @@
 tags:
   - mark/addition/aggregator
 created: 2026-12-16T17:30:06+04:00
-updated: 2026-12-16T17:30:06+04:00
+updated: 2026-12-22T18:27:22+04:00
 source:
   - "[[Все о блокировках в LinkedIn  -  Ошибка _Мы не можем подтвердить личность в этой стране]]"
 cssclasses:
@@ -13,4 +13,3 @@ cssclasses:
 
 `BUTTON[add-conspectus]`
 ![[interim.base#📓 Conspectuses]]
-

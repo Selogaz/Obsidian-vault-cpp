@@ -1,14 +1,19 @@
 ---
 tags:
   - note/basic/primary
+  - category/computer_science/ai-engineering
 aliases: []
+deck: obsidian::computer_science::ai-engineering
 icon: 📝
 color: "#70a0b5"
 created: 2026-11-25T23:55:00+04:00
 updated: 2026-11-26T00:06:56+04:00
 ---
 
+RAG
+—
 Retrieval-augmented generation - подход в работе с [[LLM]], при котором модель опирается на внешние источники данных при генерации.
+<!--SR:!fsrs,2026-12-26T07:29:37.268Z,2,2.36913529,3.4509278,2,3,0,0,2026-12-24T07:29:37.268Z-->
 
 Принцип работы:
 - подготовка базы знаний

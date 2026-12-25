@@ -1,13 +1,13 @@
 ---
 tags:
-  - status/wip
+  - status/hold
   - project/single
   - priority/normal
   - category/webdev
 aliases: []
 description:
 addition:
-status: 🟦
+status: ❄
 priority: ◽
 category:
   - "[[webdev]]"

@@ -166,7 +166,8 @@
         2041,
         2186,
         3067,
-        3070
+        3070,
+        5099
       ]
     },
     "KBFE8CL2": {
@@ -293,7 +294,12 @@
         2253,
         2255,
         3217,
-        3218
+        3218,
+        5097,
+        5098,
+        5100,
+        5101,
+        5102
       ]
     },
     "88CS2DJN": {
@@ -311,7 +317,10 @@
       "name": "⇶ psy",
       "collections": [],
       "items": [
-        3074
+        3074,
+        5097,
+        5100,
+        5101
       ]
     },
     "L6V6KVJ5": {
@@ -332,7 +341,8 @@
         1869,
         1891,
         1893,
-        1931
+        1931,
+        5095
       ]
     },
     "8HLJUJ9A": {
@@ -566,7 +576,13 @@
         4205,
         4206,
         4207,
-        4252
+        4252,
+        5024,
+        5084,
+        5096,
+        5205,
+        5336,
+        5337
       ]
     },
     "ZVMFRHCY": {
@@ -580,7 +596,8 @@
         3447,
         3449,
         3450,
-        3451
+        3451,
+        5096
       ]
     },
     "DD6MR3D9": {
@@ -1402,6 +1419,56 @@
       "select": "zotero://select/library/items/EFLY7HAH"
     },
     {
+      "key": "P9VUF2RN",
+      "version": 10800,
+      "itemType": "blogPost",
+      "title": "TfT #6 / F.A.S.T. productivity framework for knowledge workers",
+      "abstractNote": "Hey 👋 — Andrew is here!Today’s issue of Tools For Thought is about the framework I've been working on for a while. I call it FAST. And it helps knowledge workers be more productive.The issue will take about 3 minutes to read. Hope you enjoy it!",
+      "date": "2022-11-23",
+      "citationKey": "andrewTfT6FAST2022",
+      "url": "https://tftn.substack.com/p/tft-6-fast-productivity-framework",
+      "accessDate": "2026-12-21T15:04:25Z",
+      "blogTitle": "Tools for Thought",
+      "websiteType": "Substack newsletter",
+      "creators": [
+        {
+          "firstName": "",
+          "lastName": "Andrew",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-21T15:04:25Z",
+      "dateModified": "2026-12-21T15:04:25Z",
+      "uri": "http://zotero.org/users/16981227/items/P9VUF2RN",
+      "itemID": 5205,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Snapshot",
+          "url": "https://tftn.substack.com/p/tft-6-fast-productivity-framework",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-12-21T15:04:31Z",
+          "dateModified": "2026-12-21T15:04:31Z",
+          "uri": "http://zotero.org/users/16981227/items/JBGYMCLV",
+          "path": "/home/exuberance/Zotero/storage/JBGYMCLV/tft-6-fast-productivity-framework.html",
+          "select": "zotero://select/library/items/JBGYMCLV"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "P9VUF2RN",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/P9VUF2RN"
+    },
+    {
       "key": "8LKQU8JW",
       "version": 7710,
       "itemType": "videoRecording",
@@ -1486,6 +1553,49 @@
       "itemKey": "RKB7VXBT",
       "libraryID": 1,
       "select": "zotero://select/library/items/RKB7VXBT"
+    },
+    {
+      "key": "AQR9JGE2",
+      "version": 11040,
+      "itemType": "webpage",
+      "title": "An announcement from Superlogical",
+      "abstractNote": "Building the multiplexer for all work.",
+      "citationKey": "AnnouncementSuperlogical",
+      "url": "https://www.superlogical.com/",
+      "accessDate": "2026-12-24T15:13:14Z",
+      "language": "en",
+      "websiteTitle": "Superlogical",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-24T15:13:14Z",
+      "dateModified": "2026-12-24T15:13:19Z",
+      "uri": "http://zotero.org/users/16981227/items/AQR9JGE2",
+      "itemID": 5337,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Snapshot",
+          "url": "https://www.superlogical.com/",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-12-24T15:13:14Z",
+          "dateModified": "2026-12-24T15:13:14Z",
+          "uri": "http://zotero.org/users/16981227/items/ARCEMUW9",
+          "path": "/home/exuberance/Zotero/storage/ARCEMUW9/www.superlogical.com.html",
+          "select": "zotero://select/library/items/ARCEMUW9"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "AQR9JGE2",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/AQR9JGE2"
     },
     {
       "key": "NZD7N7N7",
@@ -2052,6 +2162,36 @@
       "select": "zotero://select/library/items/EFG2AMCF"
     },
     {
+      "key": "FKAQWZ3W",
+      "version": 11037,
+      "itemType": "webpage",
+      "title": "Better Stack",
+      "abstractNote": "Everything you need to build formidable software. Predictable pricing. Exceptional customer support.",
+      "citationKey": "BetterStack",
+      "url": "https://www.youtube.com/channel/UCkVfrGwV-iG9bSsgCbrNPxQ",
+      "accessDate": "2026-12-24T15:12:47Z",
+      "language": "ru-RU",
+      "websiteTitle": "YouTube",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-24T15:12:47Z",
+      "dateModified": "2026-12-24T15:12:47Z",
+      "uri": "http://zotero.org/users/16981227/items/FKAQWZ3W",
+      "itemID": 5336,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "FKAQWZ3W",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/FKAQWZ3W"
+    },
+    {
       "key": "BR4HQBBS",
       "version": 9397,
       "itemType": "videoRecording",
@@ -2137,6 +2277,37 @@
       "itemKey": "5PCPHPLX",
       "libraryID": 1,
       "select": "zotero://select/library/items/5PCPHPLX"
+    },
+    {
+      "key": "8YVXUB8G",
+      "version": 10667,
+      "itemType": "document",
+      "title": "Bleach",
+      "citationKey": "Bleach",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "🟦"
+        },
+        {
+          "tag": "📥",
+          "type": 1
+        },
+        {
+          "tag": "💎"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-18T10:53:27Z",
+      "dateModified": "2026-12-18T10:55:18Z",
+      "uri": "http://zotero.org/users/16981227/items/8YVXUB8G",
+      "itemID": 5095,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "8YVXUB8G",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/8YVXUB8G"
     },
     {
       "key": "F6CD5IB4",
@@ -2881,8 +3052,39 @@
       "select": "zotero://select/library/items/RUMJHCI5"
     },
     {
+      "key": "GN8F9MZR",
+      "version": 10667,
+      "itemType": "document",
+      "title": "Деньги - вопрос разрешения, а не усилия",
+      "citationKey": "dengiVoprosRazresheniya",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        },
+        {
+          "tag": "💎"
+        },
+        {
+          "tag": "⚛"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-18T10:53:52Z",
+      "dateModified": "2026-12-18T10:55:18Z",
+      "uri": "http://zotero.org/users/16981227/items/GN8F9MZR",
+      "itemID": 5097,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "GN8F9MZR",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/GN8F9MZR"
+    },
+    {
       "key": "BSYVW63J",
-      "version": 9695,
+      "version": 10526,
       "itemType": "videoRecording",
       "title": "Все о блокировках в LinkedIn // Ошибка \"Мы не можем подтвердить личность в этой стране\"",
       "abstractNote": "мой тг - @denisnvm\nтг канал - @nvmdrafts\n\n0:00 — Вступление\n0:40— Ошибка \"Невозможно подтвердить личность в этой стране\"\n2:37 - Можно ли обойти блокировку\n4:45 - Почему происходит блокировка аккаунта\n6:23 - Массовое аномальное поведение пользователей на платформе\n7:26 - Нелогичность информации в профиле\n7:46 - Почта при регистрации\n8:49 - Блокировка за уже старый заблокированный аккаунт\n10:10 - IP при регистрации и последующих сессиях\n14:02 - Поведение на аккаунте\n15:40 - Итог\n\n\nо чем видео:\n● что делать если вылезает ошибка \"невозможно подтвердить личность в этой стране\"\n● как обойти блокировку в Linkedin\n● как зарегистрировать аккаунт в Linkedin так, чтобы его не заблокировали",
@@ -2902,11 +3104,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-16T13:28:03Z",
-      "dateModified": "2026-12-16T13:28:34Z",
+      "dateModified": "2026-12-17T17:13:49Z",
       "uri": "http://zotero.org/users/16981227/items/BSYVW63J",
       "itemID": 4254,
       "attachments": [],
@@ -5163,6 +5368,74 @@
       "select": "zotero://select/library/items/ITAWQU7I"
     },
     {
+      "key": "D5H9KZQE",
+      "version": 10667,
+      "itemType": "document",
+      "title": "как мы становимся заложниками результатов и теряем свой путь",
+      "citationKey": "kakMyStanovimsyaZalozhnikami",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        },
+        {
+          "tag": "💎"
+        },
+        {
+          "tag": "⚛"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-18T10:53:52Z",
+      "dateModified": "2026-12-18T10:55:19Z",
+      "uri": "http://zotero.org/users/16981227/items/D5H9KZQE",
+      "itemID": 5100,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "D5H9KZQE",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/D5H9KZQE"
+    },
+    {
+      "key": "PTF83PMW",
+      "version": 10667,
+      "itemType": "blogPost",
+      "title": "как наша психика ведёт к банкротству из заботы",
+      "citationKey": "kakNashaPsihikaVedyotKBankrotstvu",
+      "url": "https://t.me/pereproshivka_mozgov/512",
+      "creators": [
+        {
+          "name": "Загузов",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        },
+        {
+          "tag": "💎"
+        },
+        {
+          "tag": "⚛"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-18T10:53:52Z",
+      "dateModified": "2026-12-18T10:55:19Z",
+      "uri": "http://zotero.org/users/16981227/items/PTF83PMW",
+      "itemID": 5101,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "PTF83PMW",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/PTF83PMW"
+    },
+    {
       "key": "6M2TKGEP",
       "version": 5674,
       "itemType": "webpage",
@@ -5632,6 +5905,68 @@
       "itemKey": "SRKG8DWJ",
       "libraryID": 1,
       "select": "zotero://select/library/items/SRKG8DWJ"
+    },
+    {
+      "key": "UTPEM78C",
+      "version": 10667,
+      "itemType": "document",
+      "title": "консультация Корвин эмиграция",
+      "citationKey": "konsultaciyaKorvinEmigraciya",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "🟩"
+        },
+        {
+          "tag": "📥",
+          "type": 1
+        },
+        {
+          "tag": "💎"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-18T10:53:52Z",
+      "dateModified": "2026-12-18T10:55:19Z",
+      "uri": "http://zotero.org/users/16981227/items/UTPEM78C",
+      "itemID": 5102,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "UTPEM78C",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/UTPEM78C"
+    },
+    {
+      "key": "HVWD7RN7",
+      "version": 10667,
+      "itemType": "document",
+      "title": "Консультация психолог Владимир",
+      "citationKey": "konsultaciyaPsihologVladimir",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "🟩"
+        },
+        {
+          "tag": "📥",
+          "type": 1
+        },
+        {
+          "tag": "💎"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-18T10:53:52Z",
+      "dateModified": "2026-12-18T10:55:18Z",
+      "uri": "http://zotero.org/users/16981227/items/HVWD7RN7",
+      "itemID": 5098,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "HVWD7RN7",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/HVWD7RN7"
     },
     {
       "key": "YN2RNSZQ",
@@ -7578,6 +7913,41 @@
       "select": "zotero://select/library/items/MVQXQDMB"
     },
     {
+      "key": "WLDC2XAT",
+      "version": 10667,
+      "itemType": "document",
+      "title": "Threads pure.writing",
+      "citationKey": "purewritingThreads",
+      "url": "https://www.threads.com/@pure.writing",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "🟩"
+        },
+        {
+          "tag": "📥",
+          "type": 1
+        },
+        {
+          "tag": "💎"
+        },
+        {
+          "tag": "💬"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-18T10:53:52Z",
+      "dateModified": "2026-12-18T10:55:19Z",
+      "uri": "http://zotero.org/users/16981227/items/WLDC2XAT",
+      "itemID": 5096,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "WLDC2XAT",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/WLDC2XAT"
+    },
+    {
       "key": "GILNPN84",
       "version": 5913,
       "itemType": "document",
@@ -8087,7 +8457,7 @@
     },
     {
       "key": "VHQ37URU",
-      "version": 5915,
+      "version": 10598,
       "itemType": "videoRecording",
       "title": "сбер собес Сорокин",
       "citationKey": "SberSobesSorokin",
@@ -8098,12 +8468,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2025-10-07T14:11:02Z",
-      "dateModified": "2026-06-01T15:35:55Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/VHQ37URU",
       "itemID": 21,
       "attachments": [
@@ -9790,7 +10163,7 @@
     },
     {
       "key": "VJPA6RZ8",
-      "version": 8788,
+      "version": 10658,
       "itemType": "videoRecording",
       "title": "10 главных AI трендов, которые нельзя упустить: чему учиться и на что не тратить время в эпоху ИИ",
       "abstractNote": "Чему учиться в эпоху ИИ, чтобы не потратить годы на навыки, которые скоро потеряют ценность? Разбираем 10 главных трендов искусственного интеллекта: что развивать человеку сегодня, чтобы использовать изменения ИИ себе в плюс, а не догонять их завтра. Какие AI-навыки будут нужны дальше и на что больше не стоит тратить время.",
@@ -9811,11 +10184,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-20T05:04:53Z",
-      "dateModified": "2026-10-20T05:04:54Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/VJPA6RZ8",
       "itemID": 3621,
       "attachments": [],
@@ -9824,6 +10200,34 @@
       "itemKey": "VJPA6RZ8",
       "libraryID": 1,
       "select": "zotero://select/library/items/VJPA6RZ8"
+    },
+    {
+      "key": "QRU3YDUN",
+      "version": 10667,
+      "itemType": "document",
+      "title": "Транскрибация видео",
+      "citationKey": "transkribaciyaVideo",
+      "url": "https://yescribe.ai/ru/youtube-transcript-generator",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥"
+        },
+        {
+          "tag": "💎"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-18T10:53:52Z",
+      "dateModified": "2026-12-18T10:55:19Z",
+      "uri": "http://zotero.org/users/16981227/items/QRU3YDUN",
+      "itemID": 5099,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "QRU3YDUN",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/QRU3YDUN"
     },
     {
       "key": "RSFGB2JT",
@@ -10706,7 +11110,7 @@
     },
     {
       "key": "QME2VA9X",
-      "version": 6340,
+      "version": 10816,
       "itemType": "book",
       "title": "Как делать полезные заметки",
       "citationKey": "zotero-item-2307",
@@ -10719,13 +11123,15 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
+        },
+        {
+          "tag": "🟩"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-17T10:29:53Z",
-      "dateModified": "2026-06-17T10:30:15Z",
+      "dateModified": "2026-12-22T15:37:29Z",
       "uri": "http://zotero.org/users/16981227/items/QME2VA9X",
       "itemID": 2307,
       "attachments": [
@@ -10749,7 +11155,7 @@
     },
     {
       "key": "9ZGM8UIT",
-      "version": 7741,
+      "version": 10658,
       "itemType": "blogPost",
       "title": "Overistimation of the importance of money",
       "citationKey": "zotero-item-3074",
@@ -10765,6 +11171,9 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "🌔"
         },
         {
@@ -10773,7 +11182,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-06-23T10:38:28Z",
-      "dateModified": "2026-06-23T13:43:47Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/9ZGM8UIT",
       "itemID": 3074,
       "attachments": [],
@@ -10798,7 +11207,7 @@
     },
     {
       "key": "3GFMDUV9",
-      "version": 7956,
+      "version": 10658,
       "itemType": "book",
       "title": "Пять элементов эффективного мышления",
       "citationKey": "zotero-item-3187",
@@ -10817,11 +11226,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-29T20:37:17Z",
-      "dateModified": "2026-06-29T20:38:00Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/3GFMDUV9",
       "itemID": 3187,
       "attachments": [
@@ -10875,7 +11287,7 @@
     },
     {
       "key": "Y4TNT6UC",
-      "version": 8077,
+      "version": 10658,
       "itemType": "book",
       "title": "Deep work",
       "citationKey": "zotero-item-3236",
@@ -10888,11 +11300,14 @@
       "tags": [
         {
           "tag": "🟦"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-02T09:34:18Z",
-      "dateModified": "2026-08-02T09:36:36Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/Y4TNT6UC",
       "itemID": 3236,
       "attachments": [
@@ -10946,7 +11361,7 @@
     },
     {
       "key": "4JBYS6BC",
-      "version": 8361,
+      "version": 10658,
       "itemType": "book",
       "title": "Как привести дела в порядок",
       "citationKey": "zotero-item-3386",
@@ -10960,11 +11375,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-29T06:52:12Z",
-      "dateModified": "2026-08-29T06:52:25Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/4JBYS6BC",
       "itemID": 3386,
       "attachments": [
@@ -10988,7 +11406,7 @@
     },
     {
       "key": "FV7BTCIB",
-      "version": 8566,
+      "version": 10658,
       "itemType": "book",
       "title": "Стратегия без иллюзий: Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен",
       "citationKey": "zotero-item-3454",
@@ -11004,11 +11422,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-16T08:39:23Z",
-      "dateModified": "2026-10-16T08:45:16Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/FV7BTCIB",
       "itemID": 3454,
       "attachments": [
@@ -11029,7 +11450,7 @@
           "tags": [],
           "relations": {},
           "dateAdded": "2026-12-16T13:13:31Z",
-          "dateModified": "2026-12-16T18:09:06Z",
+          "dateModified": "2026-12-22T15:37:52Z",
           "uri": "http://zotero.org/users/16981227/items/SQS5HTCC",
           "path": "/home/exuberance/Zotero/storage/SQS5HTCC/Колосов - 2026 - Стратегия без иллюзий Как управлять своей жизнью, чтобы обрести устойчивость и достигать бол.pdf",
           "select": "zotero://select/library/items/SQS5HTCC"
@@ -11043,7 +11464,7 @@
     },
     {
       "key": "NWXGC9GH",
-      "version": 9334,
+      "version": 10667,
       "itemType": "videoRecording",
       "title": "AI dev конференция",
       "citationKey": "zotero-item-3992",
@@ -11053,11 +11474,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-11T10:49:07Z",
-      "dateModified": "2026-11-11T10:49:27Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/NWXGC9GH",
       "itemID": 3992,
       "attachments": [],
@@ -11213,7 +11637,7 @@
     },
     {
       "key": "9FV4ZQTY",
-      "version": 9633,
+      "version": 9637,
       "itemType": "book",
       "title": "Долг. Гребер",
       "citationKey": "zotero-item-4203",
@@ -11238,7 +11662,7 @@
     },
     {
       "key": "VEZKDSZZ",
-      "version": 9635,
+      "version": 9636,
       "itemType": "book",
       "title": "Экономикс. Г Менкью",
       "citationKey": "zotero-item-4204",
@@ -11263,7 +11687,7 @@
     },
     {
       "key": "DN3NKRJL",
-      "version": 9638,
+      "version": 9641,
       "itemType": "book",
       "title": "Гибель империи. Уроки для современной России. Гайдар",
       "citationKey": "zotero-item-4205",
@@ -11288,7 +11712,7 @@
     },
     {
       "key": "8H6P5BGQ",
-      "version": 9639,
+      "version": 9640,
       "itemType": "book",
       "title": "Большие долговые кризисы. Принципы преодоления. Далио",
       "citationKey": "zotero-item-4206",
@@ -11313,7 +11737,7 @@
     },
     {
       "key": "8XYB9QF4",
-      "version": 9642,
+      "version": 9643,
       "itemType": "book",
       "title": "Восхождение денег. Фергюсон",
       "citationKey": "zotero-item-4207",
@@ -11363,7 +11787,7 @@
     },
     {
       "key": "VTAZLLRE",
-      "version": 9690,
+      "version": 9691,
       "itemType": "book",
       "title": "Суперобучение. 9 принципов самоообразования",
       "citationKey": "zotero-item-4252",
@@ -11390,6 +11814,70 @@
       "itemKey": "VTAZLLRE",
       "libraryID": 1,
       "select": "zotero://select/library/items/VTAZLLRE"
+    },
+    {
+      "key": "GU4JSISJ",
+      "version": 10487,
+      "itemType": "book",
+      "title": "Джедайские техники",
+      "citationKey": "zotero-item-5024",
+      "creators": [
+        {
+          "name": "Максим Дорофеев",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-16T18:38:23Z",
+      "dateModified": "2026-12-16T18:38:36Z",
+      "uri": "http://zotero.org/users/16981227/items/GU4JSISJ",
+      "itemID": 5024,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "GU4JSISJ",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/GU4JSISJ"
+    },
+    {
+      "key": "QIYUPMRK",
+      "version": 10567,
+      "itemType": "book",
+      "title": "Книга решений. 50 моделей стратегического мышления",
+      "citationKey": "zotero-item-5084",
+      "creators": [
+        {
+          "name": "Микаэль Крогерус",
+          "creatorType": "author"
+        },
+        {
+          "name": "Роман Чеппелер",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-17T18:42:14Z",
+      "dateModified": "2026-12-17T18:43:03Z",
+      "uri": "http://zotero.org/users/16981227/items/QIYUPMRK",
+      "itemID": 5084,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "QIYUPMRK",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/QIYUPMRK"
     },
     {
       "key": "JI5WGELG",
@@ -11444,7 +11932,7 @@
     },
     {
       "key": "LATQTVEZ",
-      "version": 5982,
+      "version": 10598,
       "itemType": "document",
       "title": "Амбициозный но ленивый тебе нужно это услышать",
       "citationKey": "амбициозный_но_ленивый_тебе_нужно_это_услышать",
@@ -11461,12 +11949,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:57:38Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/LATQTVEZ",
       "itemID": 1917,
       "attachments": [],
@@ -11491,7 +11982,7 @@
     },
     {
       "key": "WDGIBZL2",
-      "version": 5798,
+      "version": 10598,
       "itemType": "document",
       "title": "База знаний fill the gaps",
       "citationKey": "база_знаний_fill_the_gaps",
@@ -11504,6 +11995,9 @@
       ],
       "tags": [
         {
+          "tag": "💎"
+        },
+        {
           "tag": "✖"
         },
         {
@@ -11515,7 +12009,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:01:31Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/WDGIBZL2",
       "itemID": 1919,
       "attachments": [],
@@ -11540,7 +12034,7 @@
     },
     {
       "key": "F9X3DK7J",
-      "version": 5684,
+      "version": 10598,
       "itemType": "document",
       "title": "Во что превращаются различные LockModeType в разных бд eng",
       "citationKey": "во_что_превращаются_различные_lockmodetype_в_разных_бд_eng",
@@ -11554,11 +12048,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:49Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/F9X3DK7J",
       "itemID": 1921,
       "attachments": [],
@@ -11583,7 +12080,7 @@
     },
     {
       "key": "FNZC3AYQ",
-      "version": 5799,
+      "version": 10658,
       "itemType": "journalArticle",
       "title": "Вопросы и ответы к интервью Java разработчика",
       "citationKey": "вопросы_и_ответы_к_интервью_java_разработчика",
@@ -11597,12 +12094,15 @@
       ],
       "tags": [
         {
+          "tag": "💎"
+        },
+        {
           "tag": "✖"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T13:10:51Z",
-      "dateModified": "2026-06-01T15:01:45Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/FNZC3AYQ",
       "itemID": 2043,
       "attachments": [],
@@ -11627,7 +12127,7 @@
     },
     {
       "key": "N2CD7L64",
-      "version": 5897,
+      "version": 10598,
       "itemType": "document",
       "title": "Вопросы на собеседовании Frontend разработчик",
       "citationKey": "вопросы_на_собеседовании_frontend_разработчик",
@@ -11644,12 +12144,15 @@
           "tag": "🟦"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:33:29Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/N2CD7L64",
       "itemID": 1923,
       "attachments": [],
@@ -11674,7 +12177,7 @@
     },
     {
       "key": "R442Y2HW",
-      "version": 5940,
+      "version": 10598,
       "itemType": "document",
       "title": "Все задания 6 и 7 математика профиль",
       "citationKey": "все_задания_6_и_7_математика_профиль",
@@ -11688,6 +12191,9 @@
       ],
       "tags": [
         {
+          "tag": "💎"
+        },
+        {
           "tag": "✖"
         },
         {
@@ -11696,7 +12202,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:41:26Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/R442Y2HW",
       "itemID": 1925,
       "attachments": [],
@@ -11721,7 +12227,7 @@
     },
     {
       "key": "QA5GDCAK",
-      "version": 5988,
+      "version": 10598,
       "itemType": "document",
       "title": "Все про переопределение зависимостей",
       "citationKey": "все_про_переопределение_зависимостей",
@@ -11738,12 +12244,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T16:01:30Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/QA5GDCAK",
       "itemID": 1927,
       "attachments": [],
@@ -11768,7 +12277,7 @@
     },
     {
       "key": "7RNWA9GZ",
-      "version": 5684,
+      "version": 10598,
       "itemType": "document",
       "title": "Все способы разрешения N + 1",
       "citationKey": "все_способы_разрешения_n_1",
@@ -11782,11 +12291,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:49Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/7RNWA9GZ",
       "itemID": 1929,
       "attachments": [],
@@ -11811,7 +12323,7 @@
     },
     {
       "key": "65FHDXA9",
-      "version": 5941,
+      "version": 10598,
       "itemType": "document",
       "title": "Выучить язык легко",
       "citationKey": "выучить_язык_легко",
@@ -11828,12 +12340,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:41:39Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/65FHDXA9",
       "itemID": 1931,
       "attachments": [],
@@ -11858,7 +12373,7 @@
     },
     {
       "key": "QJ8EHNYP",
-      "version": 5973,
+      "version": 10598,
       "itemType": "document",
       "title": "Главные ошибки начинающих в архитектуре приложений",
       "citationKey": "главные_ошибки_начинающих_в_архитектуре_приложений",
@@ -11874,12 +12389,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:56:00Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/QJ8EHNYP",
       "itemID": 1933,
       "attachments": [],
@@ -11904,7 +12422,7 @@
     },
     {
       "key": "NC73TC6E",
-      "version": 5684,
+      "version": 10608,
       "itemType": "document",
       "title": "Демонстрация блокировок во время создания индекса",
       "citationKey": "демонстрация_блокировок_во_время_создания_индекса",
@@ -11918,11 +12436,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:49Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/NC73TC6E",
       "itemID": 1935,
       "attachments": [],
@@ -11947,7 +12468,7 @@
     },
     {
       "key": "9G5M7V3Y",
-      "version": 5684,
+      "version": 10608,
       "itemType": "document",
       "title": "Демонстрация работы LATERAL",
       "citationKey": "демонстрация_работы_lateral",
@@ -11961,11 +12482,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:49Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/9G5M7V3Y",
       "itemID": 1937,
       "attachments": [],
@@ -11990,7 +12514,7 @@
     },
     {
       "key": "37KY9QB5",
-      "version": 5684,
+      "version": 10608,
       "itemType": "document",
       "title": "Демонстрация работы разных propagation",
       "citationKey": "демонстрация_работы_разных_propagation",
@@ -12004,11 +12528,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:48Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/37KY9QB5",
       "itemID": 1939,
       "attachments": [],
@@ -12033,7 +12560,7 @@
     },
     {
       "key": "5BBLLVT3",
-      "version": 5684,
+      "version": 10608,
       "itemType": "document",
       "title": "Доклад евгения борисова про spring boot",
       "citationKey": "доклад_евгения_борисова_про_spring_boot",
@@ -12047,11 +12574,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:48Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/5BBLLVT3",
       "itemID": 1941,
       "attachments": [],
@@ -12076,7 +12606,7 @@
     },
     {
       "key": "84PS5MB3",
-      "version": 5878,
+      "version": 10608,
       "itemType": "document",
       "title": "Документация java util concurrent",
       "citationKey": "документация_java_util_concurrent",
@@ -12092,12 +12622,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:28:17Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/84PS5MB3",
       "itemID": 1945,
       "attachments": [],
@@ -12122,7 +12655,7 @@
     },
     {
       "key": "C8G9UW2Z",
-      "version": 5877,
+      "version": 10608,
       "itemType": "document",
       "title": "Документация stream API",
       "citationKey": "документация_stream_api",
@@ -12138,12 +12671,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:28:13Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/C8G9UW2Z",
       "itemID": 1943,
       "attachments": [],
@@ -12168,7 +12704,7 @@
     },
     {
       "key": "IEIRAD5U",
-      "version": 5877,
+      "version": 10608,
       "itemType": "document",
       "title": "Документация механизмы блокировки в Postgres",
       "citationKey": "документация_механизмы_блокировки_в_postgres",
@@ -12184,12 +12720,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:28:10Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/IEIRAD5U",
       "itemID": 1947,
       "attachments": [],
@@ -12214,7 +12753,7 @@
     },
     {
       "key": "FSKTHH8N",
-      "version": 5877,
+      "version": 10608,
       "itemType": "document",
       "title": "Документация по CTE",
       "citationKey": "документация_по_cte",
@@ -12230,12 +12769,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:28:08Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/FSKTHH8N",
       "itemID": 1949,
       "attachments": [],
@@ -12260,7 +12802,7 @@
     },
     {
       "key": "I2PSVS4K",
-      "version": 5877,
+      "version": 10608,
       "itemType": "document",
       "title": "Документация по view",
       "citationKey": "документация_по_view",
@@ -12276,12 +12818,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:28:06Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/I2PSVS4K",
       "itemID": 1951,
       "attachments": [],
@@ -12306,7 +12851,7 @@
     },
     {
       "key": "2AH2PV2W",
-      "version": 5877,
+      "version": 10608,
       "itemType": "document",
       "title": "Документация по индексам",
       "citationKey": "документация_по_индексам",
@@ -12322,12 +12867,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:28:04Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/2AH2PV2W",
       "itemID": 1953,
       "attachments": [],
@@ -12352,7 +12900,7 @@
     },
     {
       "key": "UBLL9L83",
-      "version": 5942,
+      "version": 10618,
       "itemType": "document",
       "title": "Задание 9 ЕГЭ информатика 2026 алексей ковальчук",
       "citationKey": "задание_9_егэ_информатика_2026_алексей_ковальчук",
@@ -12369,12 +12917,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:41:50Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/UBLL9L83",
       "itemID": 1957,
       "attachments": [],
@@ -12399,7 +12950,7 @@
     },
     {
       "key": "KIEIQIH3",
-      "version": 5943,
+      "version": 10618,
       "itemType": "document",
       "title": "ЗАДАНИЕ №9 за 210 СЕКУНД информатик родя",
       "citationKey": "задание_9_за_210_секунд_информатик_родя",
@@ -12416,12 +12967,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:41:54Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/KIEIQIH3",
       "itemID": 1955,
       "attachments": [],
@@ -12446,7 +13000,7 @@
     },
     {
       "key": "JL8FQICV",
-      "version": 5928,
+      "version": 10618,
       "itemType": "document",
       "title": "Изучение java",
       "citationKey": "изучение_java",
@@ -12463,12 +13017,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:38:07Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/JL8FQICV",
       "itemID": 1961,
       "attachments": [],
@@ -12493,7 +13050,7 @@
     },
     {
       "key": "53BG348M",
-      "version": 5997,
+      "version": 10618,
       "itemType": "document",
       "title": "ИТ-собеседование в Т‑банке",
       "citationKey": "ит_собеседование_в_тбанке",
@@ -12510,12 +13067,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T16:05:19Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/53BG348M",
       "itemID": 1959,
       "attachments": [],
@@ -12540,7 +13100,7 @@
     },
     {
       "key": "SUKVSLYH",
-      "version": 5694,
+      "version": 10618,
       "itemType": "document",
       "title": "Как и какие классы обрабатывают код внутри Transactional",
       "citationKey": "как_и_какие_классы_обрабатывают_код_внутри_transactional",
@@ -12554,11 +13114,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:45Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/SUKVSLYH",
       "itemID": 1963,
       "attachments": [],
@@ -12583,7 +13146,7 @@
     },
     {
       "key": "K66KPFNM",
-      "version": 5694,
+      "version": 10618,
       "itemType": "document",
       "title": "Как посмотреть блокировки",
       "citationKey": "как_посмотреть_блокировки",
@@ -12597,11 +13160,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:45Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/K66KPFNM",
       "itemID": 1965,
       "attachments": [],
@@ -12626,7 +13192,7 @@
     },
     {
       "key": "CRN5SUVP",
-      "version": 5704,
+      "version": 10618,
       "itemType": "document",
       "title": "Как происходит индексирование и выборка по индексу",
       "citationKey": "как_происходит_индексирование_и_выборка_по_индексу",
@@ -12640,11 +13206,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:44Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/CRN5SUVP",
       "itemID": 1967,
       "attachments": [],
@@ -12669,7 +13238,7 @@
     },
     {
       "key": "9MTZV7NX",
-      "version": 5704,
+      "version": 10618,
       "itemType": "document",
       "title": "Как сделать распределенные транзакции через Transactional (eng)",
       "citationKey": "как_сделать_распределенные_транзакции_через_transactional_eng",
@@ -12683,11 +13252,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:44Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/9MTZV7NX",
       "itemID": 1969,
       "attachments": [],
@@ -12712,7 +13284,7 @@
     },
     {
       "key": "CRQHK4ZY",
-      "version": 5704,
+      "version": 10618,
       "itemType": "document",
       "title": "Как создать свой стартер",
       "citationKey": "как_создать_свой_стартер",
@@ -12726,11 +13298,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:43Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/CRQHK4ZY",
       "itemID": 1971,
       "attachments": [],
@@ -12755,7 +13330,7 @@
     },
     {
       "key": "WQRPAUHA",
-      "version": 5969,
+      "version": 10618,
       "itemType": "document",
       "title": "Кодирование и комбинаторика ЕГЭ инф №8",
       "citationKey": "кодирование_и_комбинаторика_егэ_инф_8",
@@ -12772,12 +13347,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:55:12Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/WQRPAUHA",
       "itemID": 1973,
       "attachments": [],
@@ -12802,7 +13380,7 @@
     },
     {
       "key": "QP36X58D",
-      "version": 5984,
+      "version": 10628,
       "itemType": "document",
       "title": "ЛЕГЧАЙШИЙ СПОСОБ для задания 9 из КЕГЭ",
       "citationKey": "легчайший_способ_для_задания_9_из_кегэ",
@@ -12816,6 +13394,9 @@
       ],
       "tags": [
         {
+          "tag": "💎"
+        },
+        {
           "tag": "✖"
         },
         {
@@ -12824,7 +13405,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:58:00Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/QP36X58D",
       "itemID": 1975,
       "attachments": [],
@@ -12849,7 +13430,7 @@
     },
     {
       "key": "IKLWKA2V",
-      "version": 5975,
+      "version": 10628,
       "itemType": "document",
       "title": "Лучшее железо для сборки ПК в 2025",
       "citationKey": "лучшее_железо_для_сборки_пк_в_2025",
@@ -12866,12 +13447,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:56:16Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/IKLWKA2V",
       "itemID": 1977,
       "attachments": [],
@@ -12896,7 +13480,7 @@
     },
     {
       "key": "ZHWLWBAM",
-      "version": 5976,
+      "version": 10628,
       "itemType": "document",
       "title": "Лучшие связки ПРОЦЕССОР и ВИДЕОКАРТА на 2025. Примеры сборок ПК 2025",
       "citationKey": "лучшие_связки_процессор_и_видеокарта_на_2025_примеры_сборок_пк_2025",
@@ -12912,12 +13496,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:56:30Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/ZHWLWBAM",
       "itemID": 1979,
       "attachments": [],
@@ -12942,7 +13529,7 @@
     },
     {
       "key": "E2W4KFWY",
-      "version": 4886,
+      "version": 10628,
       "itemType": "document",
       "title": "Лучший гайд по kafka для начинающих за 1 час",
       "citationKey": "лучший_гайд_по_kafka_для_начинающих_за_1_час",
@@ -12957,11 +13544,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-05-30T14:57:00Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/E2W4KFWY",
       "itemID": 1981,
       "attachments": [],
@@ -12986,7 +13576,7 @@
     },
     {
       "key": "XXTUDVPT",
-      "version": 5981,
+      "version": 10628,
       "itemType": "document",
       "title": "Мишустин про паттерн Наблюдатель",
       "citationKey": "мишустин_про_паттерн_наблюдатель",
@@ -13003,12 +13593,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:57:33Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/XXTUDVPT",
       "itemID": 1983,
       "attachments": [],
@@ -13033,7 +13626,7 @@
     },
     {
       "key": "VXGEGIPM",
-      "version": 5704,
+      "version": 10628,
       "itemType": "document",
       "title": "Много материалов про блокировки eng",
       "citationKey": "много_материалов_про_блокировки_eng",
@@ -13047,11 +13640,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:42Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/VXGEGIPM",
       "itemID": 1985,
       "attachments": [],
@@ -13076,7 +13672,7 @@
     },
     {
       "key": "JLHV54MM",
-      "version": 8985,
+      "version": 10628,
       "itemType": "document",
       "title": "Мозг освобожденный",
       "citationKey": "мозг_освобожденный",
@@ -13090,12 +13686,15 @@
       ],
       "tags": [
         {
+          "tag": "💎"
+        },
+        {
           "tag": "✖"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-10-29T19:01:17Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/JLHV54MM",
       "itemID": 1987,
       "attachments": [],
@@ -13120,7 +13719,7 @@
     },
     {
       "key": "FNBE8TSW",
-      "version": 5704,
+      "version": 10628,
       "itemType": "document",
       "title": "Наглядно про CompletableFuture",
       "citationKey": "наглядно_про_completablefuture",
@@ -13134,11 +13733,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:42Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/FNBE8TSW",
       "itemID": 1989,
       "attachments": [],
@@ -13163,7 +13765,7 @@
     },
     {
       "key": "ZUNPAAX7",
-      "version": 5704,
+      "version": 10628,
       "itemType": "document",
       "title": "Наглядно про операции stream API",
       "citationKey": "наглядно_про_операции_stream_api",
@@ -13177,11 +13779,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:42Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/ZUNPAAX7",
       "itemID": 1991,
       "attachments": [],
@@ -13206,7 +13811,7 @@
     },
     {
       "key": "LF9K3SQW",
-      "version": 5995,
+      "version": 10658,
       "itemType": "document",
       "title": "народный пк от welson",
       "citationKey": "народный_пк_от_welson",
@@ -13223,12 +13828,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T13:10:51Z",
-      "dateModified": "2026-06-01T16:05:02Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/LF9K3SQW",
       "itemID": 2041,
       "attachments": [],
@@ -13253,7 +13861,7 @@
     },
     {
       "key": "RCG7FZWD",
-      "version": 5983,
+      "version": 10628,
       "itemType": "document",
       "title": "Не теряй баллы 1 3 10 родя",
       "citationKey": "не_теряй_баллы_1_3_10_родя",
@@ -13270,12 +13878,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:57:48Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/RCG7FZWD",
       "itemID": 1993,
       "attachments": [],
@@ -13300,7 +13911,7 @@
     },
     {
       "key": "WV8S624M",
-      "version": 5704,
+      "version": 10638,
       "itemType": "document",
       "title": "Нюансы работы и выбора экзекьюторов",
       "citationKey": "нюансы_работы_и_выбора_экзекьюторов",
@@ -13314,11 +13925,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:50:41Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/WV8S624M",
       "itemID": 1995,
       "attachments": [],
@@ -13343,7 +13957,7 @@
     },
     {
       "key": "QQSBUFIN",
-      "version": 5930,
+      "version": 10638,
       "itemType": "document",
       "title": "Паблик для вкатунов",
       "citationKey": "паблик_для_вкатунов",
@@ -13357,6 +13971,9 @@
       ],
       "tags": [
         {
+          "tag": "💎"
+        },
+        {
           "tag": "✖"
         },
         {
@@ -13365,7 +13982,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:38:31Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/QQSBUFIN",
       "itemID": 1997,
       "attachments": [],
@@ -13390,7 +14007,7 @@
     },
     {
       "key": "V6MRBYNE",
-      "version": 5704,
+      "version": 10638,
       "itemType": "document",
       "title": "Пересказ английской документации по Transactional с примерами",
       "citationKey": "пересказ_английской_документации_по_transactional_с_примерами",
@@ -13404,11 +14021,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:50:40Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/V6MRBYNE",
       "itemID": 1999,
       "attachments": [],
@@ -13433,7 +14053,7 @@
     },
     {
       "key": "9M9XIKHK",
-      "version": 5704,
+      "version": 10638,
       "itemType": "document",
       "title": "Подробно про блокировки часть 1",
       "citationKey": "подробно_про_блокировки_часть_1",
@@ -13447,11 +14067,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:50:40Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/9M9XIKHK",
       "itemID": 2001,
       "attachments": [],
@@ -13476,7 +14099,7 @@
     },
     {
       "key": "H9AJWY85",
-      "version": 5704,
+      "version": 10638,
       "itemType": "document",
       "title": "Подробно про блокировки часть 2",
       "citationKey": "подробно_про_блокировки_часть_2",
@@ -13490,11 +14113,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:50:40Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/H9AJWY85",
       "itemID": 2003,
       "attachments": [],
@@ -13519,7 +14145,7 @@
     },
     {
       "key": "HNKGSCXE",
-      "version": 5714,
+      "version": 10638,
       "itemType": "document",
       "title": "Подробное объяснение механизма работы Transactional (eng)",
       "citationKey": "подробное_объяснение_механизма_работы_transactional_eng",
@@ -13533,11 +14159,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:50:40Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/HNKGSCXE",
       "itemID": 2005,
       "attachments": [],
@@ -13562,7 +14191,7 @@
     },
     {
       "key": "ZIYM5FA8",
-      "version": 5714,
+      "version": 10638,
       "itemType": "document",
       "title": "Полезный паттерн использования volatile и Atomic с неизменяемыми объектами",
       "citationKey": "полезный_паттерн_использования_volatile_и_atomic_с_неизменяемыми_объектами",
@@ -13576,11 +14205,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:50:40Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/ZIYM5FA8",
       "itemID": 2007,
       "attachments": [],
@@ -13605,7 +14237,7 @@
     },
     {
       "key": "DEZPKC7Y",
-      "version": 5974,
+      "version": 10638,
       "itemType": "document",
       "title": "Популярные шаблоны микросервисной архитектуры за 20 минут",
       "citationKey": "популярные_шаблоны_микросервисной_архитектуры_за_20_минут",
@@ -13622,12 +14254,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T15:56:09Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/DEZPKC7Y",
       "itemID": 2009,
       "attachments": [],
@@ -13698,7 +14333,7 @@
     },
     {
       "key": "YEBIGZD3",
-      "version": 5714,
+      "version": 10638,
       "itemType": "document",
       "title": "Пример настройки нескольких DataSource и распределенных транзакций (eng)",
       "citationKey": "пример_настройки_нескольких_datasource_и_распределенных_транзакций_eng",
@@ -13712,11 +14347,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:50:39Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/YEBIGZD3",
       "itemID": 2013,
       "attachments": [],
@@ -13741,7 +14379,7 @@
     },
     {
       "key": "ECRLXPR5",
-      "version": 5714,
+      "version": 10638,
       "itemType": "document",
       "title": "Пример работы с неизменяемыми объектами в многопоточной среде",
       "citationKey": "пример_работы_с_неизменяемыми_объектами_в_многопоточной_среде",
@@ -13755,11 +14393,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:50:39Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/ECRLXPR5",
       "itemID": 2015,
       "attachments": [],
@@ -13784,7 +14425,7 @@
     },
     {
       "key": "ASG9NNJQ",
-      "version": 5929,
+      "version": 10648,
       "itemType": "document",
       "title": "Простые мысли vk",
       "citationKey": "простые_мысли_vk",
@@ -13800,12 +14441,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T15:38:24Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/ASG9NNJQ",
       "itemID": 2017,
       "attachments": [],
@@ -13830,7 +14474,7 @@
     },
     {
       "key": "K3P5MEBX",
-      "version": 5918,
+      "version": 10648,
       "itemType": "document",
       "title": "Роадмап тг ника",
       "citationKey": "роадмап_тг_ника",
@@ -13847,12 +14491,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T15:36:23Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/K3P5MEBX",
       "itemID": 2019,
       "attachments": [],
@@ -13877,7 +14524,7 @@
     },
     {
       "key": "NQ3LK7W9",
-      "version": 5898,
+      "version": 10648,
       "itemType": "document",
       "title": "Руководство по вкатыванию в Backend на Java",
       "citationKey": "руководство_по_вкатыванию_в_backend_на_java",
@@ -13894,12 +14541,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T15:33:42Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/NQ3LK7W9",
       "itemID": 2021,
       "attachments": [],
@@ -13924,7 +14574,7 @@
     },
     {
       "key": "7GSLIRQW",
-      "version": 5714,
+      "version": 10648,
       "itemType": "document",
       "title": "Сложности при работе с временными таблицами",
       "citationKey": "сложности_при_работе_с_временными_таблицами",
@@ -13938,11 +14588,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:50:37Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/7GSLIRQW",
       "itemID": 2023,
       "attachments": [],
@@ -13967,7 +14620,7 @@
     },
     {
       "key": "PFEGL83G",
-      "version": 5915,
+      "version": 10648,
       "itemType": "document",
       "title": "Собесы",
       "citationKey": "собесы",
@@ -13984,12 +14637,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T15:35:53Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/PFEGL83G",
       "itemID": 2025,
       "attachments": [],
@@ -14014,7 +14670,7 @@
     },
     {
       "key": "XCYBHE7N",
-      "version": 5714,
+      "version": 10648,
       "itemType": "document",
       "title": "Создание билдера для работы с неизменяемыми объектами",
       "citationKey": "создание_билдера_для_работы_с_неизменяемыми_объектами",
@@ -14028,11 +14684,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💎"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:50:37Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/XCYBHE7N",
       "itemID": 2027,
       "attachments": [],
@@ -14057,7 +14716,7 @@
     },
     {
       "key": "N3Y9HQZ5",
-      "version": 5852,
+      "version": 10648,
       "itemType": "document",
       "title": "Спецификация JVM",
       "citationKey": "спецификация_jvm",
@@ -14073,12 +14732,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T15:23:36Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/N3Y9HQZ5",
       "itemID": 2029,
       "attachments": [],
@@ -14103,7 +14765,7 @@
     },
     {
       "key": "FAGG56E8",
-      "version": 5998,
+      "version": 10648,
       "itemType": "document",
       "title": "Список книг",
       "citationKey": "список_книг",
@@ -14119,12 +14781,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T16:05:29Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/FAGG56E8",
       "itemID": 2031,
       "attachments": [],
@@ -14149,7 +14814,7 @@
     },
     {
       "key": "NTA9LJSQ",
-      "version": 5852,
+      "version": 10648,
       "itemType": "document",
       "title": "Устройство и работа JVM",
       "citationKey": "устройство_и_работа_jvm",
@@ -14165,12 +14830,15 @@
           "tag": "📥"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T15:23:32Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/NTA9LJSQ",
       "itemID": 2033,
       "attachments": [],
@@ -14195,7 +14863,7 @@
     },
     {
       "key": "QEH6MEJC",
-      "version": 5945,
+      "version": 10648,
       "itemType": "document",
       "title": "Учебник по React для начинающих",
       "citationKey": "учебник_по_react_для_начинающих",
@@ -14213,12 +14881,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💎"
+        },
+        {
           "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T15:42:09Z",
+      "dateModified": "2026-12-18T10:55:19Z",
       "uri": "http://zotero.org/users/16981227/items/QEH6MEJC",
       "itemID": 2035,
       "attachments": [],
@@ -14243,7 +14914,7 @@
     },
     {
       "key": "UWRP4Q9Q",
-      "version": 5754,
+      "version": 10658,
       "itemType": "document",
       "title": "я перестал ошибаться после этого разбора задания 11 родя",
       "citationKey": "я_перестал_ошибаться_после_этого_разбора_задания_11_родя",
@@ -14257,12 +14928,15 @@
       ],
       "tags": [
         {
+          "tag": "💎"
+        },
+        {
           "tag": "✖"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-06-01T14:52:57Z",
+      "dateModified": "2026-12-18T10:55:18Z",
       "uri": "http://zotero.org/users/16981227/items/UWRP4Q9Q",
       "itemID": 2039,
       "attachments": [],

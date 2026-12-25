@@ -81,3 +81,14 @@ body:not(.is-mobile) .mod-root > :where(.workspace-tabs:only-of-type)
   + .menu-separator:has(~ .menu-group .menu-item:not(.custom-menu-hide-item)) {
   display: block !important;
 }
+
+/* Footnote definitions are hidden in Reading view only:
+   Micropatches "Footnotes in the margin" shows them beside the text.
+   Live Preview keeps them visible: a hidden footnote block at the end of
+   a note swallows any text appended to it, and that text then disappears.
+   Print and PDF export keep the footnotes. */
+@media screen {
+  .markdown-rendered section.footnotes {
+    display: none;
+  }
+}

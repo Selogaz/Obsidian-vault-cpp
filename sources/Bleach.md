@@ -7,6 +7,7 @@ aliases: []
 description:
 published:
 addition:
+zotero: "[🇿](zotero://select/items/@Bleach)"
 status: 🟦
 rating:
 scientificity:
@@ -23,7 +24,8 @@ cover:
 icon: 🌸
 color: "#d090b5"
 created: 2026-11-08T20:08:37+04:00
-updated: 2026-12-16T16:30:12+04:00
+updated: 2026-12-18T14:54:02+04:00
+citekey: Bleach
 ---
 
 ~~~~tabs

@@ -44,9 +44,10 @@ views:
     sort:
       - property: formula.created_relative
         direction: DESC
-    fallbackToContent: true
     textPreviewLines: 8
     thumbnailSize: 90
+    titleProperty: file.name
+    newView: false
   - type: table
     name: 👻 Orphans (list)
     filters:

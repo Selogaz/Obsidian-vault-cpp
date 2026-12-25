@@ -25,6 +25,7 @@ On the left is the name, on the right are the prefixes (separator `|`).
 
 computer_science – cs
 computer_science,ai-engineering – aie
+computer_science,sql – sql
 english – en|eng
 bioinformatics – binf
 work – w

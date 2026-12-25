@@ -17,6 +17,11 @@
       }
     }
   },
+  "interfaceLanguage": "auto",
+  "recognitionLanguages": [
+    "en",
+    "ru"
+  ],
   "firstDayOfWeek": 1,
   "timeTrackingReminderMinutes": 30,
   "taskPrefix": "#task/one-off",
@@ -33,7 +38,6 @@
   },
   "pinnedTags": [
     "#task/next_action",
-    "#category/computer_science",
     "#task/one-off",
     "#task/someday",
     "#task/multistep",
@@ -309,7 +313,8 @@
     "openCalendarMonth": "M",
     "openProjects": "P",
     "openSearch": "S",
-    "openStatistics": "A"
+    "openStatistics": "A",
+    "openRules": "R"
   },
   "desktop": {
     "defaultView": "month",

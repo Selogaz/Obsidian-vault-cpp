@@ -1,12 +1,12 @@
 ---
 tags:
-  - status/wip
+  - status/hold
   - project/single
   - priority/high
 aliases: []
 description:
 addition:
-status: 🟦
+status: ❄
 priority: ⏫
 category:
 meta:

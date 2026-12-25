@@ -11,7 +11,7 @@ published:
 addition:
   - "[[Threads pure.writing - conspectuses|📓]]"
   - "[[Threads pure.writing - practices|💪]]"
-zotero:
+zotero: "[🇿](zotero://select/items/@purewritingThreads)"
 status: 🟩
 rating:
 scientificity: 💬
@@ -30,7 +30,8 @@ cover:
 icon: 🌐
 color: "#7575c0"
 created: 2026-11-02T12:38:14+04:00
-updated: 2026-11-02T12:41:00+04:00
+updated: 2026-12-18T14:54:02+04:00
+citekey: purewritingThreads
 ---
 
 ~~~~tabs
