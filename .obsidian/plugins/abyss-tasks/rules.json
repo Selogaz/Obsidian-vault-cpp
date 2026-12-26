@@ -3,19 +3,327 @@
   "rules": [
     {
       "definition": {
-        "id": "380d901f-65b2-43c7-bf74-85f32cd013f4",
-        "name": "New rule",
+        "id": "flex-tomorrow",
+        "name": "Гибкие: запланировать на завтра",
         "when": {
           "id": "when",
           "kind": "group",
           "match": "all",
-          "children": []
+          "children": [
+            {
+              "id": "plan",
+              "kind": "predicate",
+              "field": "tags",
+              "op": "has",
+              "value": "#plan/tomorrow"
+            },
+            {
+              "id": "tag",
+              "kind": "predicate",
+              "field": "tags",
+              "op": "has",
+              "value": "#task/next_action"
+            },
+            {
+              "id": "state",
+              "kind": "group",
+              "match": "any",
+              "children": [
+                {
+                  "id": "todo",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "todo"
+                },
+                {
+                  "id": "wip",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "in-progress"
+                }
+              ]
+            },
+            {
+              "id": "notwait",
+              "kind": "predicate",
+              "field": "status",
+              "op": "notEquals",
+              "value": "w"
+            },
+            {
+              "id": "nodue",
+              "kind": "predicate",
+              "field": "due",
+              "op": "empty"
+            },
+            {
+              "id": "nostart",
+              "kind": "predicate",
+              "field": "start",
+              "op": "empty"
+            },
+            {
+              "id": "norec",
+              "kind": "predicate",
+              "field": "recurrence",
+              "op": "empty"
+            },
+            {
+              "id": "notfuture",
+              "kind": "group",
+              "match": "none",
+              "children": [
+                {
+                  "id": "future",
+                  "kind": "predicate",
+                  "field": "scheduled",
+                  "op": "after",
+                  "value": {
+                    "source": "today"
+                  }
+                }
+              ]
+            }
+          ]
         },
-        "then": []
+        "then": [
+          {
+            "id": "d",
+            "kind": "setDate",
+            "field": "scheduled",
+            "mode": "set",
+            "source": {
+              "source": "today",
+              "offset": 1
+            }
+          },
+          {
+            "id": "t",
+            "kind": "clear",
+            "field": "time"
+          },
+          {
+            "id": "x",
+            "kind": "removeTag",
+            "value": "#plan/tomorrow"
+          }
+        ]
       },
       "revision": 1,
+      "enabled": true,
+      "runCount": 6
+    },
+    {
+      "definition": {
+        "id": "plan-tag-clean",
+        "name": "Снять тег plan/tomorrow с остальных",
+        "when": {
+          "id": "when",
+          "kind": "group",
+          "match": "all",
+          "children": [
+            {
+              "id": "plan",
+              "kind": "predicate",
+              "field": "tags",
+              "op": "has",
+              "value": "#plan/tomorrow"
+            }
+          ]
+        },
+        "then": [
+          {
+            "id": "x",
+            "kind": "removeTag",
+            "value": "#plan/tomorrow"
+          }
+        ]
+      },
+      "revision": 1,
+      "enabled": true,
+      "runCount": 4
+    },
+    {
+      "definition": {
+        "id": "flex-today",
+        "name": "Гибкие: показать сегодня",
+        "when": {
+          "id": "when",
+          "kind": "group",
+          "match": "all",
+          "children": [
+            {
+              "id": "tag",
+              "kind": "predicate",
+              "field": "tags",
+              "op": "has",
+              "value": "#task/next_action"
+            },
+            {
+              "id": "state",
+              "kind": "group",
+              "match": "any",
+              "children": [
+                {
+                  "id": "todo",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "todo"
+                },
+                {
+                  "id": "wip",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "in-progress"
+                }
+              ]
+            },
+            {
+              "id": "notwait",
+              "kind": "predicate",
+              "field": "status",
+              "op": "notEquals",
+              "value": "w"
+            },
+            {
+              "id": "nodue",
+              "kind": "predicate",
+              "field": "due",
+              "op": "empty"
+            },
+            {
+              "id": "nostart",
+              "kind": "predicate",
+              "field": "start",
+              "op": "empty"
+            },
+            {
+              "id": "norec",
+              "kind": "predicate",
+              "field": "recurrence",
+              "op": "empty"
+            },
+            {
+              "id": "nosch",
+              "kind": "predicate",
+              "field": "scheduled",
+              "op": "empty"
+            }
+          ]
+        },
+        "then": [
+          {
+            "id": "d",
+            "kind": "setDate",
+            "field": "scheduled",
+            "mode": "fill",
+            "source": {
+              "source": "today"
+            }
+          }
+        ]
+      },
+      "revision": 2,
       "enabled": false,
-      "runCount": 0
+      "runCount": 6
+    },
+    {
+      "definition": {
+        "id": "flex-roll",
+        "name": "Гибкие: перенести несделанное",
+        "when": {
+          "id": "when",
+          "kind": "group",
+          "match": "all",
+          "children": [
+            {
+              "id": "tag",
+              "kind": "predicate",
+              "field": "tags",
+              "op": "has",
+              "value": "#task/next_action"
+            },
+            {
+              "id": "state",
+              "kind": "group",
+              "match": "any",
+              "children": [
+                {
+                  "id": "todo",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "todo"
+                },
+                {
+                  "id": "wip",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "in-progress"
+                }
+              ]
+            },
+            {
+              "id": "notwait",
+              "kind": "predicate",
+              "field": "status",
+              "op": "notEquals",
+              "value": "w"
+            },
+            {
+              "id": "nodue",
+              "kind": "predicate",
+              "field": "due",
+              "op": "empty"
+            },
+            {
+              "id": "nostart",
+              "kind": "predicate",
+              "field": "start",
+              "op": "empty"
+            },
+            {
+              "id": "norec",
+              "kind": "predicate",
+              "field": "recurrence",
+              "op": "empty"
+            },
+            {
+              "id": "old",
+              "kind": "predicate",
+              "field": "scheduled",
+              "op": "before",
+              "value": {
+                "source": "today"
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "id": "d",
+            "kind": "setDate",
+            "field": "scheduled",
+            "mode": "set",
+            "source": {
+              "source": "today"
+            }
+          },
+          {
+            "id": "t",
+            "kind": "clear",
+            "field": "time"
+          }
+        ]
+      },
+      "revision": 1,
+      "enabled": true,
+      "runCount": 1
     }
   ],
   "groups": []

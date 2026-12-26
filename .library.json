@@ -128,7 +128,8 @@
         4046,
         4047,
         4048,
-        4254
+        4254,
+        5341
       ]
     },
     "QVNRAYT7": {
@@ -582,7 +583,8 @@
         5096,
         5205,
         5336,
-        5337
+        5337,
+        5339
       ]
     },
     "ZVMFRHCY": {
@@ -11878,6 +11880,73 @@
       "itemKey": "QIYUPMRK",
       "libraryID": 1,
       "select": "zotero://select/library/items/QIYUPMRK"
+    },
+    {
+      "key": "ABD9DZVZ",
+      "version": 11045,
+      "itemType": "book",
+      "title": "Опыты",
+      "citationKey": "zotero-item-5339",
+      "creators": [
+        {
+          "name": "Мишель Эке́м де Монтень",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-25T12:28:49Z",
+      "dateModified": "2026-12-25T12:28:54Z",
+      "uri": "http://zotero.org/users/16981227/items/ABD9DZVZ",
+      "itemID": 5339,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Ebook",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-12-25T12:29:06Z",
+          "dateModified": "2026-12-25T12:29:06Z",
+          "uri": "http://zotero.org/users/16981227/items/7PFTG7CM",
+          "path": "/home/exuberance/Zotero/storage/7PFTG7CM/Мишель Эке́м де Монтень - Опыты.epub",
+          "select": "zotero://select/library/items/7PFTG7CM"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "ABD9DZVZ",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/ABD9DZVZ"
+    },
+    {
+      "key": "5F538YH8",
+      "version": 0,
+      "itemType": "film",
+      "title": "Гонки „Пушечное ядро“",
+      "citationKey": "zotero-item-5341",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-25T12:35:34Z",
+      "dateModified": "2026-12-25T12:35:37Z",
+      "uri": "http://zotero.org/users/16981227/items/5F538YH8",
+      "itemID": 5341,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "5F538YH8",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/5F538YH8"
     },
     {
       "key": "JI5WGELG",

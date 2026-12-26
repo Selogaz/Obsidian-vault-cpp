@@ -11,9 +11,25 @@ created: 2026-12-25T12:56:49+04:00
 updated: 2026-12-25T12:56:49+04:00
 ---
 
-**У товара 3 фото и 4 отзыва. Сколько строк он даст, если к `products` присоединить через `LEFT JOIN` и `photos`, и `reviews` по `product_id`?**
+```text
+products       photos             reviews
+id | name      id | product_id    id | product_id
+---+-------    ---+-----------    ---+-----------
+ 1 | Чайник    11 | 1             21 | 1
+               12 | 1             22 | 1
+               13 | 1             23 | 1
+                                  24 | 1
+```
+```sql
+SELECT p.name, ph.id, r.id
+FROM products p
+LEFT JOIN photos ph ON ph.product_id = p.id
+LEFT JOIN reviews r ON r.product_id = p.id;
+```
+**Сколько строк вернёт запрос?**
 —
 12: каждое фото встанет в пару с каждым отзывом (3 × 4).[^1]
+<!--SR:!fsrs,2026-12-30T07:51:09.779Z,4,3.94605407,1,2,2,0,0,2026-12-26T07:51:09.779Z-->
 
 ## Подробнее
 
@@ -21,6 +37,6 @@ updated: 2026-12-25T12:56:49+04:00
 
 Если совпадений справа нет, `LEFT JOIN` оставляет одну строку с `NULL`: товар без фото с 4 отзывами даст 4 строки.
 
-Связано: [[left join для клиентов без заказов]]
+Связано: [[потеря клиентов без заказов при соединении таблиц]]
 
 [^1]: [PostgreSQL: Table Expressions](https://www.postgresql.org/docs/current/queries-table-expressions.html)

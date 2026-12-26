@@ -38,28 +38,90 @@
   },
   "pinnedTags": [
     "#task/next_action",
+    "#plan/tomorrow",
     "#task/one-off",
     "#task/someday",
     "#task/multistep",
-    "#context/work/dev",
-    "#context/work/self-product"
+    "#effort/easy",
+    "#effort/medium",
+    "#effort/hard",
+    "#time/quick",
+    "#time/moderate",
+    "#time/lengthy",
+    "#time/long"
   ],
   "archivedTags": [],
   "archivedTagPrefixes": [],
   "tagGroups": [
     {
-      "id": "group-1789196995062",
-      "name": "category",
-      "mode": "prefix",
-      "prefix": "category",
-      "color": "#86c1b9"
+      "id": "discovered:prefix:effort",
+      "name": "effort-easy",
+      "mode": "manual",
+      "prefix": "effort",
+      "tags": [
+        "#effort/easy"
+      ],
+      "color": "#7fc97f"
     },
     {
-      "id": "group-1789197016829",
-      "name": "type",
-      "mode": "prefix",
-      "prefix": "task",
-      "color": "#c49bbb"
+      "id": "discovered:prefix:effort::1",
+      "name": "effort-medium",
+      "mode": "manual",
+      "prefix": "effort",
+      "color": "#f7ca88",
+      "tags": [
+        "#effort/medium"
+      ]
+    },
+    {
+      "id": "discovered:prefix:effort::2",
+      "name": "effort-hard",
+      "mode": "manual",
+      "prefix": "effort",
+      "tags": [
+        "#effort/hard"
+      ],
+      "color": "#ab4642"
+    },
+    {
+      "id": "group-1798222117050",
+      "name": "time-quick",
+      "mode": "manual",
+      "prefix": "",
+      "color": "#a9d6e5",
+      "tags": [
+        "#time/quick"
+      ]
+    },
+    {
+      "id": "group-1798222155684",
+      "name": "time-moderate",
+      "mode": "manual",
+      "prefix": "",
+      "color": "#6fb0e0",
+      "tags": [
+        "#time/moderate"
+      ]
+    },
+    {
+      "id": "group-1798222189985",
+      "name": "time-lengthy",
+      "mode": "manual",
+      "prefix": "",
+      "color": "#8f9be0",
+      "tags": [
+        "#time/lengthy"
+      ]
+    },
+    {
+      "id": "group-1798222229907",
+      "name": "time-long",
+      "mode": "manual",
+      "prefix": "",
+      "tags": [
+        "#time/long"
+      ],
+      "color": "#b07fd0"
     }
   ],
   "taskInsertionMode": "append",

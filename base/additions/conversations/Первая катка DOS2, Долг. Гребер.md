@@ -1,7 +1,7 @@
 ---
 tags:
   - mark/addition/conversation
-status: 🟩
+status: 🟥
 contact:
   - "[[flowing-abyss]]"
 description:

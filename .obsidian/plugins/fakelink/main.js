@@ -113,6 +113,8 @@ var zhCN = {
   "Scrolling no longer hitches on ordinary notes: the visible text used to be scanned character by character on every viewport change (18-45 ms per scan in a large vault), which felt like a short stall each time the view moved. Scan results are now cached per line, so scrolling only scans the lines that have just entered the view.": "\u666E\u901A\u7B14\u8BB0\u6EDA\u52A8\u4E0D\u518D\u4E00\u987F\u4E00\u987F\uFF1A\u8FC7\u53BB\u6BCF\u6B21\u89C6\u53E3\u53D8\u5316\u90FD\u4F1A\u628A\u53EF\u89C1\u6587\u5B57\u9010\u5B57\u7B26\u91CD\u626B\u4E00\u904D\uFF08\u5927\u5E93\u91CC\u5355\u6B21 18\u201345ms\uFF09\uFF0C\u89C6\u53E3\u4E00\u79FB\u52A8\u5C31\u80FD\u611F\u5230\u77ED\u6682\u505C\u987F\u3002\u73B0\u5728\u626B\u63CF\u7ED3\u679C\u6309\u884C\u7F13\u5B58\uFF0C\u6EDA\u52A8\u65F6\u53EA\u626B\u521A\u8FDB\u5165\u89C6\u53E3\u7684\u884C\u3002",
   "The scan itself is cheaper: Chinese/Japanese/Korean characters, digits and punctuation are decided by code point instead of a Unicode-property regex, and no array or set is allocated for every character.": "\u626B\u63CF\u672C\u8EAB\u4E5F\u66F4\u7701\uFF1A\u4E2D\u65E5\u97E9\u5B57\u7B26\u3001\u6570\u5B57\u3001\u6807\u70B9\u6539\u4E3A\u6309\u5B57\u7B26\u7801\u5224\u65AD\uFF0C\u4E0D\u518D\u8D70 Unicode \u5C5E\u6027\u6B63\u5219\uFF0C\u4E5F\u4E0D\u518D\u4E3A\u6BCF\u4E2A\u5B57\u7B26\u5206\u914D\u6570\u7EC4\u548C Set\u3002",
   "Nothing changes on screen; editing, switching notes, changing a setting or re-indexing clears the cache as before.": "\u754C\u9762\u65E0\u53D8\u5316\uFF1B\u7F16\u8F91\u3001\u5207\u6362\u7B14\u8BB0\u3001\u6539\u8BBE\u7F6E\u6216\u7D22\u5F15\u66F4\u65B0\u90FD\u4F1A\u50CF\u4EE5\u524D\u4E00\u6837\u8BA9\u7F13\u5B58\u5931\u6548\u3002",
+  'Fixed a regression from 1.24.38: when a longer keyword started at the same position as a shorter one (for example an alias "\u5BB6\u7535\u96F6\u90E8\u4EF6" and a shorter alias "\u5BB6\u7535"), Live Preview linked only the shorter one. The duplicate check compared start positions instead of the match itself, so the longer match was dropped before the longest-match rule could see it.': "\u4FEE\u590D 1.24.38 \u5F15\u5165\u7684\u56DE\u5F52\uFF1A\u957F\u77ED\u4E24\u4E2A\u522B\u540D\u4ECE\u540C\u4E00\u4F4D\u7F6E\u5F00\u59CB\u65F6\uFF08\u4F8B\u5982\u522B\u540D\u300C\u5BB6\u7535\u96F6\u90E8\u4EF6\u300D\u548C\u300C\u5BB6\u7535\u300D\uFF09\uFF0C\u7F16\u8F91\u89C6\u56FE\u53EA\u94FE\u4E86\u77ED\u7684\u90A3\u4E2A\u3002\u53BB\u91CD\u7528\u7684\u662F\u8D77\u59CB\u4F4D\u7F6E\u800C\u4E0D\u662F\u5339\u914D\u672C\u8EAB\uFF0C\u957F\u5339\u914D\u5728\u6700\u957F\u5339\u914D\u89C4\u5219\u770B\u5230\u4E4B\u524D\u5C31\u88AB\u4E22\u6389\u4E86\u3002",
+  "Reading view and the editor now agree again: the whole alias wins.": "\u9605\u8BFB\u89C6\u56FE\u4E0E\u7F16\u8F91\u89C6\u56FE\u91CD\u65B0\u4E00\u81F4\uFF1A\u5B8C\u6574\u7684\u957F\u522B\u540D\u4F18\u5148\u3002",
   'When enabled, body text can link to the headings of the note it is written in, independently of "Exclude self-links to the current note". A heading line still never links to its own note. Requires "Include headers".': "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF0C\u4E0E\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u4E92\u4E0D\u5F71\u54CD\u3002\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002\u6B64\u9879\u9700\u8981\u5F00\u542F\u300C\u5305\u542B\u6807\u9898\u300D\u3002",
   "When enabled, body text can link to the headings of the note it is written in. A heading line still never links to its own note.": "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF1B\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002",
   'When enabled, body text can link to the headings of the note it is written in. A heading line still never links to its own note. Requires "Include headers", and has no effect while "Exclude self-links to the current note" is on.': "\u542F\u7528\u540E\uFF0C\u7B14\u8BB0\u6B63\u6587\u53EF\u4EE5\u94FE\u63A5\u5230\u672C\u7BC7\u7B14\u8BB0\u81EA\u8EAB\u7684\u6807\u9898\uFF1B\u6807\u9898\u884C\u672C\u8EAB\u4ECD\u7136\u4E0D\u4F1A\u94FE\u63A5\u5230\u81EA\u5DF1\u6240\u5728\u7684\u7B14\u8BB0\u3002\u6B64\u9879\u9700\u8981\u5F00\u542F\u300C\u5305\u542B\u6807\u9898\u300D\uFF0C\u5E76\u4E14\u5728\u300C\u6392\u9664\u6307\u5411\u81EA\u8EAB\u7684\u94FE\u63A5\u300D\u5F00\u542F\u65F6\u4E0D\u751F\u6548\u3002",
@@ -5446,8 +5448,7 @@ var AutoLinkerPlugin = class {
     const explicitlyLinkedFiles = /* @__PURE__ */ new Set();
     const alreadyLinkedFiles = /* @__PURE__ */ new Set();
     const scanRanges = view.visibleRanges.length > 0 ? view.visibleRanges : [{ from: 0, to: Math.min(view.state.doc.length, 5e3) }];
-    let lastAddedLine = -1;
-    let lastAddedFrom = -1;
+    const addedMatches = /* @__PURE__ */ new Set();
     for (const { from, to } of scanRanges) {
       this.linkerCache.reset();
       const text = view.state.doc.sliceString(from, to);
@@ -5468,14 +5469,14 @@ var AutoLinkerPlugin = class {
       for (let lineNumber = firstLineNumber; lineNumber <= lastLineNumber; lineNumber++) {
         const cachedLine = this.lineScans.get(lineNumber);
         if (cachedLine) {
-          for (const stored of cachedLine) {
+          for (const [index, stored] of cachedLine.entries()) {
             if (stored.to <= from || stored.from >= to)
               continue;
-            if (lineNumber === lastAddedLine && stored.from <= lastAddedFrom)
+            const key = `${lineNumber}:${index}`;
+            if (addedMatches.has(key))
               continue;
+            addedMatches.add(key);
             matches.push(stored.clone(id++));
-            lastAddedLine = lineNumber;
-            lastAddedFrom = stored.from;
           }
           continue;
         }
@@ -5680,14 +5681,14 @@ var AutoLinkerPlugin = class {
           }
           const lineMatches = matches.splice(lineStartIndex);
           this.lineScans.set(lineNumber, lineMatches.map((match) => match.clone(0)));
-          for (const match of lineMatches) {
+          for (const [index, match] of lineMatches.entries()) {
             if (match.to <= from2 || match.from >= to)
               continue;
-            if (lineNumber === lastAddedLine && match.from <= lastAddedFrom)
+            const key = `${lineNumber}:${index}`;
+            if (addedMatches.has(key))
               continue;
+            addedMatches.add(key);
             matches.push(match);
-            lastAddedLine = lineNumber;
-            lastAddedFrom = match.from;
           }
         }
       }
@@ -7038,11 +7039,10 @@ var LinkerSettingTab = class extends import_obsidian10.PluginSettingTab {
 
 // src/whatsNew.ts
 var import_obsidian11 = require("obsidian");
-var WHATS_NEW_VERSION = "1.24.38";
+var WHATS_NEW_VERSION = "1.24.39";
 var WHATS_NEW = [
-  "Scrolling no longer hitches on ordinary notes: the visible text used to be scanned character by character on every viewport change (18-45 ms per scan in a large vault), which felt like a short stall each time the view moved. Scan results are now cached per line, so scrolling only scans the lines that have just entered the view.",
-  "The scan itself is cheaper: Chinese/Japanese/Korean characters, digits and punctuation are decided by code point instead of a Unicode-property regex, and no array or set is allocated for every character.",
-  "Nothing changes on screen; editing, switching notes, changing a setting or re-indexing clears the cache as before."
+  'Fixed a regression from 1.24.38: when a longer keyword started at the same position as a shorter one (for example an alias "\u5BB6\u7535\u96F6\u90E8\u4EF6" and a shorter alias "\u5BB6\u7535"), Live Preview linked only the shorter one. The duplicate check compared start positions instead of the match itself, so the longer match was dropped before the longest-match rule could see it.',
+  "Reading view and the editor now agree again: the whole alias wins."
 ];
 var WhatsNewModal = class extends import_obsidian11.Modal {
   constructor(app, version) {

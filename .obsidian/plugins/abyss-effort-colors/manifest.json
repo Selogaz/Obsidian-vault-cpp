@@ -1,0 +1,9 @@
+{
+  "id": "abyss-effort-colors",
+  "name": "Abyss Effort Colors",
+  "version": "1.0.0",
+  "minAppVersion": "1.11.5",
+  "description": "Красит блоки планировщика Abyss Tasks по тегу #effort/* в любом месте строки. Цвета берёт из групп тегов Abyss Tasks.",
+  "author": "Selogaz",
+  "isDesktopOnly": false
+}
