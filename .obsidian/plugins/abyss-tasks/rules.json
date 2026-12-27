@@ -113,7 +113,7 @@
       },
       "revision": 1,
       "enabled": true,
-      "runCount": 6
+      "runCount": 9
     },
     {
       "definition": {
@@ -324,6 +324,66 @@
       "revision": 1,
       "enabled": true,
       "runCount": 1
+    },
+    {
+      "definition": {
+        "id": "close-subtasks",
+        "name": "Подзадачи: закрыть вместе с родителем",
+        "when": {
+          "id": "when",
+          "kind": "group",
+          "match": "all",
+          "children": [
+            {
+              "id": "state",
+              "kind": "group",
+              "match": "any",
+              "children": [
+                {
+                  "id": "todo",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "todo"
+                },
+                {
+                  "id": "wip",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "in-progress"
+                }
+              ]
+            },
+            {
+              "id": "parentdone",
+              "kind": "related",
+              "relation": "ancestors",
+              "quantifier": "any",
+              "where": {
+                "id": "done",
+                "kind": "predicate",
+                "field": "category",
+                "op": "equals",
+                "value": "done"
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "id": "close",
+            "kind": "setStatus",
+            "target": "self",
+            "value": {
+              "defaultFor": "done"
+            }
+          }
+        ]
+      },
+      "revision": 1,
+      "enabled": false,
+      "runCount": 0
     }
   ],
   "groups": []

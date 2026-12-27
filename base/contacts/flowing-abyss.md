@@ -6,6 +6,7 @@ aliases: []
 description:
 addition:
   - "[[flowing-abbyss - conversations|👅]]"
+  - "[[flowing-abyss - conversations|👅]]"
 category:
   - "[[obsidian]]"
 meta:
@@ -44,7 +45,7 @@ tab: ➕ Additions
 
 ![[flowing-abyss 20260226202402869.png]]
 
-На момент [[2026-11]] играем в Baludrs Gate 3 по субботам.
+На момент [[2026-11]] играем в Baludrs Gate 3 по субботам
 
 # Вопросы
 

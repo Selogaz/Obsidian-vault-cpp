@@ -129,7 +129,8 @@
         4047,
         4048,
         4254,
-        5341
+        5341,
+        5342
       ]
     },
     "QVNRAYT7": {
@@ -10581,6 +10582,42 @@
       "itemKey": "Y4W5U893",
       "libraryID": 1,
       "select": "zotero://select/library/items/Y4W5U893"
+    },
+    {
+      "key": "HD3ESVWF",
+      "version": 11050,
+      "itemType": "videoRecording",
+      "title": "Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм: в чем больше смысла?»",
+      "abstractNote": "Поддержать проект можно по ссылкам:\nЕсли вы в России: https://boosty.to/vertdider\nЕсли вы не в России:   / vertdider  \n\nЗнаменитые атеисты и популяризаторы науки часто выходят на дебаты с христианскими авторитетами. Несколько менее часто они сталкиваются с гигантами исламской мысли. Мы хотим предложить вам к просмотру дебаты Лоуренса Краусса и Хамзы Тзортзиса, которые, на наш взгляд, как бы сказать… весьма жгут. Они обсуждают, в чем больше смысла, в исламе или атеизме, ищут ошибки в книге «Вселенная из ничего» и меряют длину в Крауссах.\n\nПеревод: Андрей Лексингтон, Елена Смотрова, Екатерина Соколова, Кирилл Попов, Кирилл Клоперон, Влад Шевченко\nРедактирование: Екатерина Соколова, Елена Смотрова\nОзвучивание: Александр Качкин\nМонтаж: Александр Качкин\nОбложка: Софья Зозуля\n\nСайт студии: http://vertdider.com\n\nМы в социальных сетях:\n— http://vk.com/studio_vd\n— https://t.me/vertdider\n—   / vert_dider  \n— http://coub.com/vertdider",
+      "date": "2015",
+      "citationKey": "vertdiderDebatyLourensaKraussa2015",
+      "url": "https://www.youtube.com/watch?v=fCjw_2jB71I",
+      "accessDate": "2026-12-26T18:32:07Z",
+      "shortTitle": "Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм",
+      "libraryCatalog": "YouTube",
+      "creators": [
+        {
+          "name": "Vert Dider",
+          "creatorType": "creator"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-26T18:32:07Z",
+      "dateModified": "2026-12-26T18:32:07Z",
+      "uri": "http://zotero.org/users/16981227/items/HD3ESVWF",
+      "itemID": 5342,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "HD3ESVWF",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/HD3ESVWF"
     },
     {
       "key": "Y5Z2BP99",
