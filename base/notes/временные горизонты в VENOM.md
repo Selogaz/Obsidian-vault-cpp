@@ -1,6 +1,7 @@
 ---
 tags:
   - note/basic/primary
+  - mark/aggregator
 aliases: []
 icon: 📝
 color: "#70a0b5"

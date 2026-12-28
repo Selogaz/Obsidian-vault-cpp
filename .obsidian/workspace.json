@@ -11,16 +11,6 @@
             "id": "bda9ef25e60d256c",
             "type": "leaf",
             "state": {
-              "type": "task-calendar-panel",
-              "state": {},
-              "icon": "calendar-days",
-              "title": "Abyss Tasks"
-            }
-          },
-          {
-            "id": "c58c8b3484184ffe",
-            "type": "leaf",
-            "state": {
               "type": "markdown",
               "state": {
                 "file": "periodic/daily/2026-12-28.md",
@@ -44,12 +34,22 @@
             }
           },
           {
-            "id": "d12c443beee6e695",
+            "id": "0d6ea57031662c8e",
+            "type": "leaf",
+            "state": {
+              "type": "task-calendar-panel",
+              "state": {},
+              "icon": "calendar-days",
+              "title": "Abyss Tasks"
+            }
+          },
+          {
+            "id": "f6c18c5397a3f7ed",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "base/notes/30 минут ЕГЭ днём как разгрузка между задачами.md",
+                "file": "sources/ФИЗИК Семихатов_ Квантовые парадоксы, Мультивселенные, Телепортация, Понять невидимое.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -66,10 +66,37 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "30 минут ЕГЭ днём как разгрузка между задачами"
+              "title": "ФИЗИК Семихатов_ Квантовые парадоксы, Мультивселенные, Телепортация, Понять невидимое"
+            }
+          },
+          {
+            "id": "e48ede9982fe0d51",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "base/additions/conspectuses/конспект физик Семихватов, кватовые парадоксы, мультивселенные.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
+                "backlinkOpts": {
+                  "collapseAll": true,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": false
+                }
+              },
+              "icon": "lucide-file",
+              "title": "конспект физик Семихватов, кватовые парадоксы, мультивселенные"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -213,34 +240,39 @@
       "graph:Open graph view": false
     }
   },
-  "active": "bda9ef25e60d256c",
+  "active": "e48ede9982fe0d51",
   "lastOpenFiles": [
-    "base/notes/связывание источников.md",
+    "base/notes/теорема Белла.md",
+    "base/additions/conspectuses/конспект физик Семихватов, кватовые парадоксы, мультивселенные.md",
+    "sources/ФИЗИК Семихатов_ Квантовые парадоксы, Мультивселенные, Телепортация, Понять невидимое.md",
+    "files/конспект физик Семихватов, кватовые парадоксы, мультивселенные 20261228214256663.png",
+    "files/конспект физик Семихватов, кватовые парадоксы, мультивселенные 20261228205631272.png",
+    "base/additions/aggregators/ФИЗИК Семихатов_ Квантовые парадоксы, Мультивселенные, Телепортация, Понять невидимое - conspectuses.md",
     "periodic/daily/2026-12-28.md",
-    "periodic/daily/2026-12-27.md",
+    "home/fleetings.md",
+    "base/notes/гонять агентов на фикстурах.md",
+    "files/2026-12-28 20261228181137858.png",
+    "sources/Bleach.md",
+    "files/Bleach 20261228181133076.png",
+    "home/databases/breadcrumbs.base",
+    "base/_hierarchy/самопознание.md",
+    "base/_hierarchy/деньги и отношение к себе.md",
+    "base/categories/productivity.md",
+    "base/categories/health.md",
+    "base/_meta-notes/money.md",
+    "home/index.md",
     "base/additions/conspectuses/конспект дебаты Краусса и Тзортзиса.md",
-    "sources/Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм_ в чем больше смысла_».md",
-    "base/notes/BDRip vs WEB-DL.md",
-    "base/additions/aggregators/Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм_ в чем больше смысла_» - conspectuses.md",
-    "base/notes/agile по Колосову.md",
-    "base/notes/Готовность к изменениям важнее следования первоначальному плану.md",
-    "base/notes/разные направления - хорошо, а не плохо.md",
-    "base/notes/css all.md",
-    "periodic/daily/2026-06-10.md",
-    "base/notes/harness определение.md",
-    "base/notes/LLM.md",
-    "base/_hierarchy/сети.md",
-    "base/_hierarchy/RAG-система.md",
-    "base/_meta-notes/AI-engineering.md",
-    "base/categories/computer science.md",
-    "home/prefixes.md",
-    "base/notes/путь для шаблонов alt e.md",
-    "base/additions/practice/Карта трендов.md",
-    "base/notes/иерархическая vs mark aggregator.md",
-    "templates/create/additions/practice/aggregator.md",
-    "templates/create/notes/basic/primary/manifest.md",
-    "base/notes/продуктивная прокрастинация.md",
-    "base/notes/MVP в менеджменте.md",
+    "periodic/weekly/2026-W53.md",
+    "periodic/daily/2026-12-27.md",
+    "periodic/daily/2026-12-26.md",
+    "base/additions/conspectuses/Стратегия без иллюзий конспект.md",
+    "base/notes/эмерджентность.md",
+    "base/notes/философия ставок.md",
+    "base/_hierarchy/Стратегирование.md",
+    "base/notes/цикл Колба.md",
+    "base/notes/андрагоника.md",
+    "base/additions/aggregators/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен - conspectuses.md",
+    "sources/Стратегия без иллюзий_ Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен.md",
     "base/notes/sedFRWHbj",
     "files/AI-engineering (2026-12-04) - roadmap.canvas",
     "periodic/weekly/sedwxmFzw",
@@ -254,7 +286,6 @@
     "periodic/yearly/2026.md.tmp.317821.6d89d637f000",
     "projects/sedEU9ZCE",
     "projects/sedpafAUI",
-    "home/databases/breadcrumbs.base",
     "files/Из знаний в навыки (2026-12-23) - roadmap.canvas",
     "files/Pasted image 20261224215237.png",
     "files/Pasted image 20261224215230.png",
@@ -262,10 +293,6 @@
     "files/Pasted image 20261224215214.png",
     "files/Pasted image 20261224215206.png",
     "files/Pasted image 20261224215159.png",
-    "files/Pasted image 20261224215100.png",
-    "files/Pasted image 20261224215053.png",
-    "files/Pasted image 20261224215042.png",
-    "files/Pasted image 20261224215033.png",
     "base/notes/ручная правка файла между шагами агента.md.tmp",
     "file:/home/exuberance/Загрузки/ai-engineering/boards/ai-boards.excalidraw",
     "file:/home/exuberance/Загрузки/ai-engineering/boards/intro-board.excalidraw",
