@@ -12,5 +12,5 @@ updated: 2026-10-30T14:48:19+04:00
 
 **Путь для шаблонов alt e**
 —
-templates/create/used/'daily - enhanced.md'
 templates/create/used/daily - enhanced.md
+<!--SR:!fsrs,2026-12-29T07:44:06.383Z,1,1.37716224,6.72239265,2,4,0,0,2026-12-28T07:44:06.383Z-->

@@ -143,13 +143,6 @@
         "Alt"
       ],
       "key": "F5"
-    },
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "F"
     }
   ],
   "obsidian-better-internal-link-inserter:use-selected-word-as-alias": [
@@ -294,14 +287,7 @@
       "key": "B"
     }
   ],
-  "obsidian-another-quick-switcher:search-command_landmark-search": [
-    {
-      "modifiers": [
-        "Mod"
-      ],
-      "key": "O"
-    }
-  ],
+  "obsidian-another-quick-switcher:search-command_landmark-search": [],
   "obsidian-markdown-formatting-assistant-plugin:open-callouts-selector": [
     {
       "modifiers": [
@@ -1545,21 +1531,12 @@
       "key": "F"
     }
   ],
-  "hybrid-search:search-title": [
+  "hybrid-search:search-hybrid": [
     {
       "modifiers": [
         "Mod"
       ],
       "key": "O"
-    }
-  ],
-  "hybrid-search:search-hybrid": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "F"
     }
   ],
   "task-calendar:open-panel": [
@@ -1613,6 +1590,21 @@
         "Shift"
       ],
       "key": "ArrowRight"
+    }
+  ],
+  "random-note": [
+    {
+      "modifiers": [],
+      "key": "F8"
+    }
+  ],
+  "hybrid-search:search-title": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "F"
     }
   ]
 }

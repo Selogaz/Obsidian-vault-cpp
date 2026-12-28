@@ -130,7 +130,9 @@
         4048,
         4254,
         5341,
-        5342
+        5342,
+        5343,
+        5344
       ]
     },
     "QVNRAYT7": {
@@ -169,7 +171,9 @@
         2186,
         3067,
         3070,
-        5099
+        5099,
+        5345,
+        5347
       ]
     },
     "KBFE8CL2": {
@@ -2166,7 +2170,7 @@
     },
     {
       "key": "FKAQWZ3W",
-      "version": 11037,
+      "version": 11040,
       "itemType": "webpage",
       "title": "Better Stack",
       "abstractNote": "Everything you need to build formidable software. Predictable pricing. Exceptional customer support.",
@@ -6318,6 +6322,48 @@
       "itemKey": "XTGLPB7C",
       "libraryID": 1,
       "select": "zotero://select/library/items/XTGLPB7C"
+    },
+    {
+      "key": "PIM3XI3T",
+      "version": 0,
+      "itemType": "book",
+      "title": "Почему мы существуем? Величайшая из когда-либо рассказанных историй",
+      "citationKey": "lourensmaksvellkraussPochemuMySushchestvuem",
+      "creators": [
+        {
+          "name": "Лоуренс Максвелл Краусс",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-27T19:05:15Z",
+      "dateModified": "2026-12-27T19:05:26Z",
+      "uri": "http://zotero.org/users/16981227/items/PIM3XI3T",
+      "itemID": 5347,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Ebook",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-12-27T19:06:36Z",
+          "dateModified": "2026-12-27T19:06:36Z",
+          "uri": "http://zotero.org/users/16981227/items/NJDTMDAM",
+          "path": "/home/exuberance/Zotero/storage/NJDTMDAM/Лоуренс Максвелл Краусс - Почему мы существуем Величайшая из когда-либо рассказанных историй.epub",
+          "select": "zotero://select/library/items/NJDTMDAM"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "PIM3XI3T",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/PIM3XI3T"
     },
     {
       "key": "YRNG3HVR",
@@ -10585,7 +10631,7 @@
     },
     {
       "key": "HD3ESVWF",
-      "version": 11050,
+      "version": 11063,
       "itemType": "videoRecording",
       "title": "Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм: в чем больше смысла?»",
       "abstractNote": "Поддержать проект можно по ссылкам:\nЕсли вы в России: https://boosty.to/vertdider\nЕсли вы не в России:   / vertdider  \n\nЗнаменитые атеисты и популяризаторы науки часто выходят на дебаты с христианскими авторитетами. Несколько менее часто они сталкиваются с гигантами исламской мысли. Мы хотим предложить вам к просмотру дебаты Лоуренса Краусса и Хамзы Тзортзиса, которые, на наш взгляд, как бы сказать… весьма жгут. Они обсуждают, в чем больше смысла, в исламе или атеизме, ищут ошибки в книге «Вселенная из ничего» и меряют длину в Крауссах.\n\nПеревод: Андрей Лексингтон, Елена Смотрова, Екатерина Соколова, Кирилл Попов, Кирилл Клоперон, Влад Шевченко\nРедактирование: Екатерина Соколова, Елена Смотрова\nОзвучивание: Александр Качкин\nМонтаж: Александр Качкин\nОбложка: Софья Зозуля\n\nСайт студии: http://vertdider.com\n\nМы в социальных сетях:\n— http://vk.com/studio_vd\n— https://t.me/vertdider\n—   / vert_dider  \n— http://coub.com/vertdider",
@@ -10603,13 +10649,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "👓"
+        },
+        {
+          "tag": "💎"
+        },
+        {
+          "tag": "🟩"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-26T18:32:07Z",
-      "dateModified": "2026-12-26T18:32:07Z",
+      "dateModified": "2026-12-28T07:30:12Z",
       "uri": "http://zotero.org/users/16981227/items/HD3ESVWF",
       "itemID": 5342,
       "attachments": [],
@@ -11162,10 +11213,10 @@
       ],
       "tags": [
         {
-          "tag": "💎"
+          "tag": "🟩"
         },
         {
-          "tag": "🟩"
+          "tag": "💎"
         }
       ],
       "relations": {},
@@ -11962,7 +12013,7 @@
     },
     {
       "key": "5F538YH8",
-      "version": 0,
+      "version": 11049,
       "itemType": "film",
       "title": "Гонки „Пушечное ядро“",
       "citationKey": "zotero-item-5341",
@@ -11984,6 +12035,98 @@
       "itemKey": "5F538YH8",
       "libraryID": 1,
       "select": "zotero://select/library/items/5F538YH8"
+    },
+    {
+      "key": "CNJQ9M2Q",
+      "version": 11054,
+      "itemType": "film",
+      "title": "Mr Robot",
+      "citationKey": "zotero-item-5343",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-27T18:24:12Z",
+      "dateModified": "2026-12-27T18:24:18Z",
+      "uri": "http://zotero.org/users/16981227/items/CNJQ9M2Q",
+      "itemID": 5343,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "CNJQ9M2Q",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/CNJQ9M2Q"
+    },
+    {
+      "key": "UHU8KHKB",
+      "version": 11056,
+      "itemType": "film",
+      "title": "Hidden Figures",
+      "citationKey": "zotero-item-5344",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-27T18:26:54Z",
+      "dateModified": "2026-12-27T18:27:00Z",
+      "uri": "http://zotero.org/users/16981227/items/UHU8KHKB",
+      "itemID": 5344,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "UHU8KHKB",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/UHU8KHKB"
+    },
+    {
+      "key": "AN2MXC3J",
+      "version": 11059,
+      "itemType": "book",
+      "title": "Всё из ничего: Как возникла Вселенная",
+      "citationKey": "zotero-item-5345",
+      "creators": [
+        {
+          "name": "Лоуренс Максвелл Краусс",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-27T19:04:05Z",
+      "dateModified": "2026-12-27T19:04:15Z",
+      "uri": "http://zotero.org/users/16981227/items/AN2MXC3J",
+      "itemID": 5345,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Ebook",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-12-27T19:04:21Z",
+          "dateModified": "2026-12-27T19:04:21Z",
+          "uri": "http://zotero.org/users/16981227/items/PZMCYPES",
+          "path": "/home/exuberance/Zotero/storage/PZMCYPES/Лоуренс Максвелл Краусс - Всё из ничего Как возникла Вселенная.epub",
+          "select": "zotero://select/library/items/PZMCYPES"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "AN2MXC3J",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/AN2MXC3J"
     },
     {
       "key": "JI5WGELG",

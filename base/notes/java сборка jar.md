@@ -8,7 +8,7 @@ deck: obsidian::java
 icon: </>
 color: "#ab4642"
 created: 2025-06-13T09:54:27+03:00
-updated: 2025-09-21T12:01:04+03:00
+updated: 2026-12-27T18:38:50+04:00
 sr-due: 2026-09-20
 sr-interval: 364
 sr-ease: 290

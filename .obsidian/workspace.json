@@ -11,9 +11,19 @@
             "id": "bda9ef25e60d256c",
             "type": "leaf",
             "state": {
+              "type": "task-calendar-panel",
+              "state": {},
+              "icon": "calendar-days",
+              "title": "Abyss Tasks"
+            }
+          },
+          {
+            "id": "c58c8b3484184ffe",
+            "type": "leaf",
+            "state": {
               "type": "markdown",
               "state": {
-                "file": "periodic/daily/2026-12-27.md",
+                "file": "periodic/daily/2026-12-28.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -30,33 +40,36 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-12-27"
+              "title": "2026-12-28"
             }
           },
           {
-            "id": "fb37e2efb55452c8",
+            "id": "d12c443beee6e695",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "files/Drawing 2026-12-27 14.27.11.md"
+                "file": "base/notes/30 минут ЕГЭ днём как разгрузка между задачами.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
+                "backlinkOpts": {
+                  "collapseAll": true,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": false
+                }
               },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-12-27 14.27.11"
-            }
-          },
-          {
-            "id": "4d7b434c479c0923",
-            "type": "leaf",
-            "state": {
-              "type": "task-calendar-panel",
-              "state": {},
-              "icon": "calendar-days",
-              "title": "Abyss Tasks"
+              "icon": "lucide-file",
+              "title": "30 минут ЕГЭ днём как разгрузка между задачами"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -180,6 +193,7 @@
       "zotlit:Open Zotero library": false,
       "life-tracker:Life Tracker: quick add": false,
       "obsidian-local-images-plus:Local Images Plus  0.20.8\r\nLocalize attachments (plugin folder)": false,
+      "random-note:Open random note": false,
       "periodic-notes:Open today's daily note": false,
       "zotlit:Open Zotero annotations": false,
       "dynamic-views:Create new Grid base": false,
@@ -199,37 +213,37 @@
       "graph:Open graph view": false
     }
   },
-  "active": "4d7b434c479c0923",
+  "active": "bda9ef25e60d256c",
   "lastOpenFiles": [
+    "base/notes/связывание источников.md",
+    "periodic/daily/2026-12-28.md",
     "periodic/daily/2026-12-27.md",
-    "files/Drawing 2026-12-27 14.27.11.md",
-    "periodic/daily/2026-12-26.md",
-    "home/fleetings.md",
-    "base/additions/conversations/беседа 26.12.2026.md",
-    "base/contacts/flowing-abyss.md",
-    "base/additions/aggregators/flowing-abyss - conversations.md",
-    "base/contacts/Владимир Кравчук психолог.md",
-    "base/additions/conversations/консультация 26.12.2026.md",
+    "base/additions/conspectuses/конспект дебаты Краусса и Тзортзиса.md",
+    "sources/Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм_ в чем больше смысла_».md",
+    "base/notes/BDRip vs WEB-DL.md",
+    "base/additions/aggregators/Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм_ в чем больше смысла_» - conspectuses.md",
+    "base/notes/agile по Колосову.md",
+    "base/notes/Готовность к изменениям важнее следования первоначальному плану.md",
+    "base/notes/разные направления - хорошо, а не плохо.md",
+    "base/notes/css all.md",
+    "periodic/daily/2026-06-10.md",
+    "base/notes/harness определение.md",
+    "base/notes/LLM.md",
+    "base/_hierarchy/сети.md",
+    "base/_hierarchy/RAG-система.md",
+    "base/_meta-notes/AI-engineering.md",
+    "base/categories/computer science.md",
+    "home/prefixes.md",
+    "base/notes/путь для шаблонов alt e.md",
+    "base/additions/practice/Карта трендов.md",
+    "base/notes/иерархическая vs mark aggregator.md",
+    "templates/create/additions/practice/aggregator.md",
+    "templates/create/notes/basic/primary/manifest.md",
+    "base/notes/продуктивная прокрастинация.md",
+    "base/notes/MVP в менеджменте.md",
     "base/notes/sedFRWHbj",
-    "base/notes/rag для короткой инструкции.md",
-    "base/notes/когда rag не нужен.md",
-    "base/notes/нужный фрагмент rag за пределами выборки.md",
-    "base/notes/подготовка промпта в rag.md",
-    "base/notes/RAG методы исправления поиска.md",
-    "base/notes/RAG методы исправления проблем на этапе генерации.md",
-    "base/notes/бот неправильно определяет текущую дату, что делать?.md",
-    "base/notes/количество страниц промпта, который может обработать модель без RAG, согласно рекомендациям Anthropic 2024 года.md",
-    "base/notes/в каких случаях RAG использовать неуместно.md",
     "files/AI-engineering (2026-12-04) - roadmap.canvas",
-    "projects/Из знаний в навыки.md",
-    "base/notes/RAG поведение при изменении базы.md",
-    "base/notes/RAG и фрагменты.md",
-    "periodic/monthly/2026-12.md",
     "periodic/weekly/sedwxmFzw",
-    "periodic/weekly/2026-W52.md",
-    "base/notes/утренний английский работает.md",
-    "base/notes/лишний курс при отборе по средней оценке.md",
-    "base/notes/поиск медленного места в запросе postgresql.md",
     "periodic/tasks (grouped by priority).canvas",
     "periodic/tasks (grouped by effort).canvas",
     "periodic/tasks (grouped by time).canvas",

@@ -53,12 +53,6 @@
               "value": "w"
             },
             {
-              "id": "nodue",
-              "kind": "predicate",
-              "field": "due",
-              "op": "empty"
-            },
-            {
               "id": "nostart",
               "kind": "predicate",
               "field": "start",
@@ -100,6 +94,11 @@
             }
           },
           {
+            "id": "cd",
+            "kind": "clear",
+            "field": "due"
+          },
+          {
             "id": "t",
             "kind": "clear",
             "field": "time"
@@ -111,9 +110,9 @@
           }
         ]
       },
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
-      "runCount": 9
+      "runCount": 17
     },
     {
       "definition": {
@@ -141,9 +140,9 @@
           }
         ]
       },
-      "revision": 1,
+      "revision": 3,
       "enabled": true,
-      "runCount": 4
+      "runCount": 16
     },
     {
       "definition": {
@@ -384,6 +383,71 @@
       "revision": 1,
       "enabled": false,
       "runCount": 0
+    },
+    {
+      "definition": {
+        "id": "timer-start-in-progress",
+        "name": "Таймер: запустить при In progress",
+        "when": {
+          "id": "when",
+          "kind": "group",
+          "match": "all",
+          "children": [
+            {
+              "id": "wip",
+              "kind": "predicate",
+              "field": "status",
+              "op": "equals",
+              "value": "/"
+            }
+          ]
+        },
+        "then": [
+          {
+            "id": "timer",
+            "kind": "startTimer"
+          }
+        ]
+      },
+      "revision": 2,
+      "enabled": true,
+      "runCount": 2
+    },
+    {
+      "definition": {
+        "id": "timer-stop-other-status",
+        "name": "Таймер: остановить вне In progress",
+        "when": {
+          "id": "when",
+          "kind": "group",
+          "match": "all",
+          "children": [
+            {
+              "id": "notwip",
+              "kind": "predicate",
+              "field": "status",
+              "op": "notEquals",
+              "value": "/"
+            },
+            {
+              "id": "running",
+              "kind": "predicate",
+              "field": "running",
+              "op": "equals",
+              "value": true
+            }
+          ]
+        },
+        "then": [
+          {
+            "id": "timer",
+            "kind": "stopTimer"
+          }
+        ]
+      },
+      "revision": 2,
+      "enabled": true,
+      "runCount": 1
     }
   ],
   "groups": []

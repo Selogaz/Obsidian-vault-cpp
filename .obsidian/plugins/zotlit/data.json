@@ -140,14 +140,17 @@
   },
   "library.document": {
     "node": {
-      "kind": "library",
+      "kind": "collection",
       "library": {
         "type": "personal"
-      }
+      },
+      "path": [
+        "🗺️ artistic"
+      ]
     },
     "facets": [],
     "tags": [],
-    "search": "стр",
+    "search": "",
     "sort": [],
     "card": {
       "allFields": false,
