@@ -1,0 +1,9 @@
+{
+  "id": "abyss-trello-import",
+  "name": "Trello Import for Abyss Tasks",
+  "version": "0.1.0",
+  "minAppVersion": "1.11.5",
+  "description": "Imports Trello boards into Abyss Tasks projects.",
+  "author": "Selogaz",
+  "isDesktopOnly": false
+}
