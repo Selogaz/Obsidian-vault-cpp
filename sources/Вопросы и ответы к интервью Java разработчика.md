@@ -1,14 +1,15 @@
 ---
 tags:
+  - status/drop
   - source/article/paper
   - category/java
 aliases: []
 description:
 addition:
 zotero: "[🇿](zotero://select/items/@вопросы_и_ответы_к_интервью_java_разработчика)"
-status: 📥
+status: ⬛
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[java]]"
 meta:
@@ -24,7 +25,7 @@ cover: https://opengraph.githubassets.com/d9b4ad6de7aa7dceb117c18602eecdd1908dff
 icon: 📃
 color: "#7575c0"
 created: 2025-05-20T09:14:45+03:00
-updated: 2026-10-22T10:00:42+04:00
+updated: 2026-12-29T22:02:34+04:00
 citekey: вопросы_и_ответы_к_интервью_java_разработчика
 total_hours: 0
 ---

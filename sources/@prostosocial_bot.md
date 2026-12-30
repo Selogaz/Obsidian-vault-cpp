@@ -9,7 +9,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@prostosocial_bot)"
 status: ⬛
 rating:
-scientificity:
+scientificity: 📢
 category:
   - "[[health]]"
 meta: []
@@ -21,7 +21,7 @@ end: 2026-09-26
 icon: 📃
 color: "#7575c0"
 created: 2025-05-21T15:46:55+03:00
-updated: 2026-10-29T18:47:23+04:00
+updated: 2026-12-29T21:58:11+04:00
 citekey: prostosocial_bot
 total_hours: 0
 ---

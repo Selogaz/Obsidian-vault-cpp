@@ -8,7 +8,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@доклад_евгения_борисова_про_spring_boot)"
 status: 📥
 rating:
-scientificity:
+scientificity: 👓
 category:
   - "[[java]]"
 meta:
@@ -21,7 +21,7 @@ end:
 icon: 📹
 color: "#2a9070"
 created: 2025-09-20T08:08:03+03:00
-updated: 2026-10-31T15:52:03+04:00
+updated: 2026-12-29T21:58:02+04:00
 citekey: доклад_евгения_борисова_про_spring_boot
 total_hours: 0
 ---

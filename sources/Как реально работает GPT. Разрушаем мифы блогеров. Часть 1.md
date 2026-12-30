@@ -12,7 +12,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@vladimirivanovKakRealnoRabotaet2025)"
 status: 🟦
 rating:
-scientificity:
+scientificity: 📢
 category:
   - "[[computer science]]"
 meta:
@@ -27,7 +27,7 @@ url:
 icon: 📹
 color: "#2a9070"
 created: 2026-10-23T21:56:57+04:00
-updated: 2026-10-23T21:57:17+04:00
+updated: 2026-12-29T21:58:07+04:00
 related: []
 citekey: vladimirivanovKakRealnoRabotaet2025
 zotero-key: 5DBK8MJU

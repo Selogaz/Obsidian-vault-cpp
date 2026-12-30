@@ -11,7 +11,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@FreeCodeCamporga)"
 status: 🟥
 rating:
-scientificity:
+scientificity: 📢
 category:
   - "[[computer science]]"
 meta:
@@ -25,7 +25,7 @@ url:
 icon: 📃
 color: "#7575c0"
 created: 2026-06-23T00:43:45+03:00
-updated: 2026-06-23T00:43:45+03:00
+updated: 2026-12-29T21:57:54+04:00
 citekey: FreeCodeCamporga
 related:
 ---

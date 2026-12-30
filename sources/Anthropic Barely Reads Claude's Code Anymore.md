@@ -12,7 +12,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@betterstackAnthropicBarelyReads2026)"
 status: ⚛
 rating:
-scientificity:
+scientificity: 📢
 category:
   - "[[webdev]]"
 meta: []
@@ -26,7 +26,7 @@ url:
 icon: 📹
 color: "#2a9070"
 created: 2026-11-25T20:38:23+04:00
-updated: 2026-11-25T22:20:06+04:00
+updated: 2026-12-29T21:58:00+04:00
 related: []
 citekey: betterstackAnthropicBarelyReads2026
 zotero-key: BR4HQBBS

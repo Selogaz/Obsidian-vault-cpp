@@ -13,7 +13,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@bhagwatPrinciplesBuildingAI)"
 status: 🟦
 rating:
-scientificity:
+scientificity: 👓
 category:
   - "[[webdev]]"
 meta: []
@@ -26,7 +26,7 @@ url: []
 icon: 📃
 color: "#7575c0"
 created: 2026-11-26T00:42:22+04:00
-updated: 2026-11-26T00:45:51+04:00
+updated: 2026-12-29T21:57:46+04:00
 related: []
 citekey: bhagwatPrinciplesBuildingAI
 zotero-key: 5PCPHPLX

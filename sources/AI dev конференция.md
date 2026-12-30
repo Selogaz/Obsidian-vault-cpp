@@ -13,7 +13,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@zotero-item-3992)"
 status: ⚛
 rating:
-scientificity:
+scientificity: 👓
 category:
   - "[[webdev]]"
 meta: []
@@ -26,7 +26,7 @@ url:
 icon: 📹
 color: "#2a9070"
 created: 2026-11-11T14:49:36+04:00
-updated: 2026-11-13T17:31:02+04:00
+updated: 2026-12-29T21:57:54+04:00
 related: []
 citekey: zotero-item-3992
 zotero-key: NWXGC9GH

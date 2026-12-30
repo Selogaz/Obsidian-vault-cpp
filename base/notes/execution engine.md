@@ -7,7 +7,7 @@ deck: obsidian::work
 icon: </>
 color: "#ab4642"
 created: 2025-05-21 17:49:08+03:00
-updated: 2025-09-21T12:49:56+03:00
+updated: 2026-12-29T23:52:14+04:00
 sr-due: 2026-11-02
 sr-interval: 407
 sr-ease: 290

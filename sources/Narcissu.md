@@ -9,7 +9,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@narcissu)"
 status: ⬛
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[english]]"
 meta:
@@ -21,7 +21,7 @@ end: 2026-09-26
 icon: 🎮
 color: "#3a9560"
 created: 2026-03-20T16:26:03+03:00
-updated: 2026-06-02T13:19:26+03:00
+updated: 2026-12-29T21:58:05+04:00
 citekey: narcissu
 ---
 

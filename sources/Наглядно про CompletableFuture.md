@@ -8,7 +8,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@наглядно_про_completablefuture)"
 status: 📥
 rating:
-scientificity:
+scientificity: 📢
 category:
   - "[[java]]"
 meta:
@@ -21,7 +21,7 @@ end:
 icon: 📹
 color: "#2a9070"
 created: 2025-09-19T19:53:34+03:00
-updated: 2026-10-31T15:52:07+04:00
+updated: 2026-12-29T21:58:09+04:00
 citekey: наглядно_про_completablefuture
 total_hours: 0
 ---

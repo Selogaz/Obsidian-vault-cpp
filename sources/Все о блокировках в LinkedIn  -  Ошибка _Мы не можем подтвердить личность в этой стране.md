@@ -12,7 +12,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@denisnvmVseBlokirovkahLinkedIn2026)"
 status: 🟩
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[artistic]]"
 meta: []
@@ -27,7 +27,7 @@ url:
 icon: 📹
 color: "#2a9070"
 created: 2026-12-16T17:29:32+04:00
-updated: 2026-12-16T19:31:00+04:00
+updated: 2026-12-29T21:57:56+04:00
 related: []
 citekey: denisnvmVseBlokirovkahLinkedIn2026
 zotero-key: BSYVW63J

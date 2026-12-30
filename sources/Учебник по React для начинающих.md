@@ -12,7 +12,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@учебник_по_react_для_начинающих)"
 status: 🟩
 rating: 🌔
-scientificity:
+scientificity: 📢
 category:
   - "[[webdev]]"
 meta:
@@ -28,7 +28,7 @@ cover:
 icon: 📹
 color: "#2a9070"
 created: 2026-05-26T20:51:18+03:00
-updated: 2026-05-26T20:55:30+03:00
+updated: 2026-12-29T21:58:00+04:00
 citekey: учебник_по_react_для_начинающих
 ---
 

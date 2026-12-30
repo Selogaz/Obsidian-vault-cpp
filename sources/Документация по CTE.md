@@ -8,7 +8,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@документация_по_cte)"
 status: 📥
 rating:
-scientificity:
+scientificity: 👓
 category:
   - "[[java]]"
 meta:
@@ -21,7 +21,7 @@ end:
 icon: 📃
 color: "#7575c0"
 created: 2025-09-26T09:11:46+03:00
-updated: 2026-10-31T15:52:04+04:00
+updated: 2026-12-29T21:58:10+04:00
 citekey: документация_по_cte
 total_hours: 0
 ---

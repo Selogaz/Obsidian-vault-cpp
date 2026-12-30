@@ -10,7 +10,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@spilkeSpringBystro)"
 status: ⬛
 rating:
-scientificity:
+scientificity: 👓
 category:
   - "[[java]]"
 meta:
@@ -21,7 +21,7 @@ production:
 end: 2026-09-26
 icon: 📖
 color: "#b5b570"
-updated: 2026-10-31T15:52:01+04:00
+updated: 2026-12-29T21:58:04+04:00
 citekey: spilkeSpringBystro
 ---
 

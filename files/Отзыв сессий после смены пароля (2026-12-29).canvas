@@ -1,0 +1,39 @@
+{
+	"nodes":[
+		{"id":"745871757f3a6f12","type":"group","label":"Что такое сессия","color":"6","x":-40,"y":300,"width":1660,"height":280},
+		{"id":"9108c09fbc90dbd5","type":"group","label":"Смена пароля на устройстве A","color":"5","x":-40,"y":680,"width":2380,"height":300},
+		{"id":"660121c9f704323a","type":"group","label":"Что происходит на устройстве B","color":"1","x":-40,"y":1080,"width":1780,"height":500},
+		{"id":"a929b200934a0b63","type":"group","label":"Состояние проверки","color":"4","x":-40,"y":1680,"width":1780,"height":300},
+		{"id":"1708e755b1604ab8","type":"text","x":0,"y":0,"width":900,"height":160,"text":"# Отзыв сессий после смены пароля\n\nКак работает сейчас, на 2026-12-29. **Пароль меняют на устройстве A, устройство B теряет доступ** при следующей проверке на сервере.","color":"5"},
+		{"id":"b6833ab6ef12bcc6","type":"file","x":980,"y":0,"width":500,"height":220,"file":"base/tasks/Проверить отзыв сессий после смены пароля.md"},
+		{"id":"52cc7bf742f6a626","type":"text","x":0,"y":340,"width":460,"height":200,"text":"### 1. Вход\n\nКаждый вход создаёт отдельную сессию с новым `familyId`"},
+		{"id":"18d19c0f33150bb7","type":"text","x":560,"y":340,"width":460,"height":200,"text":"### 2. Запись в Postgres\n\nСтрока `RefreshSession`: `familyId`, срок, `revokedAt = null`. Это источник истины","color":"6"},
+		{"id":"a4b9b7a2e6b7c450","type":"text","x":1120,"y":340,"width":460,"height":200,"text":"### 3. Токены\n\nAccess-токен на 15 минут несёт `familyId`. Refresh-токен получает новый access, `familyId` остаётся тем же"},
+		{"id":"c85d04a512ec2267","type":"text","x":0,"y":720,"width":380,"height":220,"text":"### 1. Смена пароля на A\n\n`PATCH /api/profile/password`"},
+		{"id":"8c3fcabb136181db","type":"text","x":480,"y":720,"width":380,"height":220,"text":"### 2. Проверки\n\nНе больше 5 попыток за 60 с. Текущий пароль верен, новый от него отличается"},
+		{"id":"83443364fbcd920b","type":"text","x":960,"y":720,"width":380,"height":220,"text":"### 3. Одна транзакция\n\n- Блокировка строки `User`\n- Новый хеш пароля\n- `revokedAt` всем сессиям с другим `familyId`","color":"2"},
+		{"id":"a690772c91c9d91f","type":"text","x":1440,"y":720,"width":380,"height":220,"text":"### 4. Очистка Redis\n\nУдаляются ключи отозванных сессий. Если не вышло, отзыв всё равно действует"},
+		{"id":"bc1fd43e94d98d83","type":"text","x":1920,"y":720,"width":380,"height":220,"text":"### 5. Ответ 204\n\nУстройство A продолжает работать","color":"4"},
+		{"id":"ff194416e8d136eb","type":"text","x":0,"y":1120,"width":500,"height":160,"text":"### Обычный запрос\n\nСервер ищет в Postgres активную строку с этим `familyId`"},
+		{"id":"2664b22656c4df34","type":"text","x":600,"y":1120,"width":500,"height":160,"text":"### Обновление токена\n\nСервер проверяет ключ в Redis, затем строку в Postgres"},
+		{"id":"e1747b75137732eb","type":"text","x":1200,"y":1120,"width":500,"height":160,"text":"### Открытый SSE истории игр\n\nСессия перепроверяется каждые 15 секунд"},
+		{"id":"2cc82e2cb03ecaef","type":"text","x":0,"y":1400,"width":500,"height":140,"text":"### 401 `session_revoked`\n\nДаже если access-токен ещё не истёк","color":"1"},
+		{"id":"b11461bb947402ec","type":"text","x":600,"y":1400,"width":500,"height":140,"text":"### 401\n\nНовый access-токен не выдаётся","color":"1"},
+		{"id":"8dcf4802faab8405","type":"text","x":1200,"y":1400,"width":500,"height":140,"text":"### `auth_expired`\n\nСобытие уходит клиенту, поток закрывается","color":"1"},
+		{"id":"20427a6add2e5529","type":"text","x":0,"y":1720,"width":500,"height":220,"text":"### Проверено на staging\n\n- B после смены пароля: 401 на запрос и на обновление токена\n- A продолжает работать\n- Старый пароль не подходит, новый подходит","color":"4"},
+		{"id":"eb25d6d337786545","type":"text","x":600,"y":1720,"width":500,"height":220,"text":"### Осталось проверить\n\nЗакрытие SSE у админа. По коду до 15 секунд, нужен вход админа","color":"3"},
+		{"id":"15de81e9834f7840","type":"text","x":1200,"y":1720,"width":500,"height":220,"text":"### Не проверялось\n\nИнтерфейс: что видит пользователь на втором устройстве. Проверка шла запросами к API","color":"3"}
+	],
+	"edges":[
+		{"id":"a175bd4d6a1fcea6","fromNode":"52cc7bf742f6a626","fromSide":"right","toNode":"18d19c0f33150bb7","toSide":"left"},
+		{"id":"25b88fb5a4bdedba","fromNode":"18d19c0f33150bb7","fromSide":"right","toNode":"a4b9b7a2e6b7c450","toSide":"left"},
+		{"id":"5f4702ce745027ec","fromNode":"c85d04a512ec2267","fromSide":"right","toNode":"8c3fcabb136181db","toSide":"left"},
+		{"id":"188d4cf778c37d05","fromNode":"8c3fcabb136181db","fromSide":"right","toNode":"83443364fbcd920b","toSide":"left"},
+		{"id":"b71e36844983bd11","fromNode":"83443364fbcd920b","fromSide":"right","toNode":"a690772c91c9d91f","toSide":"left"},
+		{"id":"9d1c6e6101b9961a","fromNode":"a690772c91c9d91f","fromSide":"right","toNode":"bc1fd43e94d98d83","toSide":"left"},
+		{"id":"6d3fa4614a46d0fd","fromNode":"ff194416e8d136eb","fromSide":"bottom","toNode":"2cc82e2cb03ecaef","toSide":"top","label":"отозвана","color":"1"},
+		{"id":"457aa5924abc5b1d","fromNode":"2664b22656c4df34","fromSide":"bottom","toNode":"b11461bb947402ec","toSide":"top","label":"отозвана","color":"1"},
+		{"id":"52002974cc62d31c","fromNode":"e1747b75137732eb","fromSide":"bottom","toNode":"8dcf4802faab8405","toSide":"top","label":"отозвана","color":"1"},
+		{"id":"bee954fe4555d2af","fromNode":"83443364fbcd920b","fromSide":"bottom","toNode":"2664b22656c4df34","toSide":"top","label":"B отозвана","color":"2"}
+	]
+}

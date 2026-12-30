@@ -8,7 +8,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@руководство_по_вкатыванию_в_backend_на_java)"
 status: 📥
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[java]]"
 meta:
@@ -24,7 +24,7 @@ cover:
 icon: 📃
 color: "#7575c0"
 created: 2025-05-20T15:58:18+03:00
-updated: 2026-10-29T18:47:24+04:00
+updated: 2026-12-29T21:57:59+04:00
 citekey: руководство_по_вкатыванию_в_backend_на_java
 total_hours: 0
 ---

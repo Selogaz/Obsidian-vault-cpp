@@ -12,7 +12,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@zotero-item-3236)"
 status: 🟩
 rating:
-scientificity:
+scientificity: 📢
 category:
   - "[[productivity]]"
 meta:
@@ -26,7 +26,7 @@ url:
 icon: 📖
 color: "#b5b570"
 created: 2026-08-02T12:41:24+03:00
-updated: 2026-08-29T10:59:16+03:00
+updated: 2026-12-29T21:58:05+04:00
 citekey: zotero-item-3236
 related:
 ---

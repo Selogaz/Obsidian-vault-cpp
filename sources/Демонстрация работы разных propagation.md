@@ -8,7 +8,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@демонстрация_работы_разных_propagation)"
 status: 📥
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[java]]"
 meta:
@@ -21,7 +21,7 @@ end:
 icon: 📃
 color: "#7575c0"
 created: 2025-09-20T08:40:13+03:00
-updated: 2026-10-31T15:52:03+04:00
+updated: 2026-12-29T21:58:05+04:00
 citekey: демонстрация_работы_разных_propagation
 total_hours: 0
 ---

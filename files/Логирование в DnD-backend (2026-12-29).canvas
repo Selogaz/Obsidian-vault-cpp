@@ -1,0 +1,38 @@
+{
+	"nodes":[
+		{"id":"1e3c16fa947c28df","type":"group","label":"Основной лог: любой запрос к API","color":"5","x":-40,"y":300,"width":2240,"height":300},
+		{"id":"27921d564d06fc13","type":"group","label":"Отдельный файл: запросы игрового сервера","color":"6","x":-40,"y":700,"width":2240,"height":300},
+		{"id":"87c2e785246e8fb8","type":"group","label":"Кто читает логи в админке","color":"4","x":-40,"y":1100,"width":2240,"height":480},
+		{"id":"8ee8288fd8ed222f","type":"group","label":"Что мешает сохранять каждое действие пользователя","color":"1","x":-40,"y":1680,"width":2240,"height":320},
+		{"id":"0763526f720900ad","type":"text","x":0,"y":0,"width":900,"height":180,"text":"# Логирование в DnD-backend\n\nКак работает сейчас, на 2026-12-29. **Почти всё пишется в stdout контейнера**, в файл попадают только запросы игрового сервера.","color":"5"},
+		{"id":"399d682b4df8bda8","type":"file","x":980,"y":0,"width":500,"height":220,"file":"base/tasks/Изучить, куда пишется логирование.md"},
+		{"id":"144534f4b3ae30f1","type":"text","x":0,"y":340,"width":460,"height":220,"text":"### 1. Запрос завершён\n\n`HttpLoggingMiddleware` ждёт конца ответа"},
+		{"id":"6472b81a50129c9e","type":"text","x":560,"y":340,"width":460,"height":220,"text":"### 2. Pino пишет JSON\n\n- `http_request`: метод, URL, статус, время, IP\n- `http_exception`: ошибки, их пишет фильтр"},
+		{"id":"1f89be2797e3d9e5","type":"text","x":1120,"y":340,"width":460,"height":220,"text":"### 3. stdout контейнера\n\n`dnd_api`. Уровень задаёт `LOG_LEVEL`, по умолчанию `info`","color":"2"},
+		{"id":"18f3954432c1a961","type":"text","x":1680,"y":340,"width":460,"height":220,"text":"### 4. Docker хранит лог\n\nСмотреть: `docker compose logs -f api`"},
+		{"id":"66425a8cd3d52232","type":"text","x":0,"y":740,"width":460,"height":220,"text":"### 1. Запрос игрового сервера\n\n`/api/internal/game/*`"},
+		{"id":"3f4ceb07abbc08ab","type":"text","x":560,"y":740,"width":460,"height":220,"text":"### 2. Проверка\n\nЗадан `INTERNAL_REQUEST_LOG_FILE`, и запрос относится к комнате? Если нет, в файл ничего не пишется"},
+		{"id":"b681aaab1d554fa5","type":"text","x":1120,"y":740,"width":460,"height":220,"text":"### 3. Строка JSONL\n\nКомната, метод, путь, статус, время. Без тела запроса и токенов"},
+		{"id":"f8ac78268d492882","type":"text","x":1680,"y":740,"width":460,"height":220,"text":"### 4. Файл на диске\n\nСтроки только дописываются","color":"2"},
+		{"id":"d9c8f4dddfa3ee33","type":"text","x":0,"y":1140,"width":460,"height":180,"text":"### `dnd-voice`\n\n`dm.log`, по HTTP через `VOICE_LOG_URL`"},
+		{"id":"7586b6b0099a13e4","type":"text","x":0,"y":1360,"width":460,"height":180,"text":"### `dnd-openai-bridge`\n\n`realtime-events.jsonl`, по HTTP через `BRIDGE_LOG_URL`"},
+		{"id":"be1bef3d12084fe2","type":"text","x":840,"y":1240,"width":460,"height":200,"text":"### Бэкенд собирает три источника\n\nК чужим логам ходит с `LOG_READ_TOKEN`. Сам их не пишет"},
+		{"id":"7932e87fd594053f","type":"text","x":1680,"y":1240,"width":460,"height":200,"text":"### История игр в админке\n\nstdout-логи сюда не попадают","color":"4"},
+		{"id":"f1d2c8419718d60a","type":"text","x":0,"y":1720,"width":460,"height":240,"text":"### `userId` всегда `null`\n\nВ `http_request` код читает `user.id`, а id лежит в `user.sub`. Кто сделал запрос, не видно","color":"1"},
+		{"id":"3788df007fa0a8a3","type":"text","x":560,"y":1720,"width":460,"height":240,"text":"### Логи теряются при деплое\n\nКонтейнер `api` удаляется, с драйвером `json-file` пропадает и лог. Файл JSONL без volume тоже","color":"1"},
+		{"id":"39e00431ecac327c","type":"text","x":1120,"y":1720,"width":460,"height":240,"text":"### Нет журнала действий\n\nВидны метод и URL, но не содержание действия. Общей таблицы действий в базе нет","color":"1"},
+		{"id":"fc1bacd30aab5816","type":"text","x":1680,"y":1720,"width":460,"height":240,"text":"### Не проверялось\n\nДрайвер логов и переменные окружения на тестовом сервере. Ротация в `docker-compose.yml` не задана","color":"3"}
+	],
+	"edges":[
+		{"id":"e62a00ac6aea6ed0","fromNode":"144534f4b3ae30f1","fromSide":"right","toNode":"6472b81a50129c9e","toSide":"left"},
+		{"id":"711dfd36b43ca189","fromNode":"6472b81a50129c9e","fromSide":"right","toNode":"1f89be2797e3d9e5","toSide":"left"},
+		{"id":"f3ece60295c6e54c","fromNode":"1f89be2797e3d9e5","fromSide":"right","toNode":"18f3954432c1a961","toSide":"left"},
+		{"id":"ba620f09307a5a38","fromNode":"66425a8cd3d52232","fromSide":"right","toNode":"3f4ceb07abbc08ab","toSide":"left"},
+		{"id":"7cbd3891569f0558","fromNode":"3f4ceb07abbc08ab","fromSide":"right","toNode":"b681aaab1d554fa5","toSide":"left","label":"да"},
+		{"id":"e7097272f0028db7","fromNode":"b681aaab1d554fa5","fromSide":"right","toNode":"f8ac78268d492882","toSide":"left"},
+		{"id":"fb3e69a6aa0f6afc","fromNode":"d9c8f4dddfa3ee33","fromSide":"right","toNode":"be1bef3d12084fe2","toSide":"left"},
+		{"id":"a54f7a0ca39377d9","fromNode":"7586b6b0099a13e4","fromSide":"right","toNode":"be1bef3d12084fe2","toSide":"left"},
+		{"id":"a3ed4cf8ff8c0065","fromNode":"be1bef3d12084fe2","fromSide":"right","toNode":"7932e87fd594053f","toSide":"left"},
+		{"id":"ee5cffbc3b57799f","fromNode":"f8ac78268d492882","fromSide":"bottom","toNode":"be1bef3d12084fe2","toSide":"top","label":"локальный файл","color":"6"}
+	]
+}

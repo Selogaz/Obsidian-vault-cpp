@@ -11,7 +11,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@vershininPolnostyuAvtomatizirovalMontazh2026)"
 status: 📥
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[webdev]]"
 meta: []
@@ -25,7 +25,7 @@ url:
 icon: 📹
 color: "#2a9070"
 created: 2026-11-09T19:31:21+04:00
-updated: 2026-11-09T19:32:02+04:00
+updated: 2026-12-29T21:58:01+04:00
 related: []
 citekey: vershininPolnostyuAvtomatizirovalMontazh2026
 zotero-key: Y4W5U893

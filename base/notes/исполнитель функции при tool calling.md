@@ -2,13 +2,13 @@
 tags:
   - note/specific/exact
   - category/computer_science/ai-engineering
-aliases:
+aliases: []
 deck: obsidian::computer_science::ai-engineering
 cssclasses:
 icon: 📝
 color: "#d0a570"
 created: 2026-12-24T11:27:39+04:00
-updated: 2026-12-24T11:27:39+04:00
+updated: 2026-12-29T23:37:52+04:00
 ---
 
 **Кто выполняет функцию при tool calling: модель или приложение?**

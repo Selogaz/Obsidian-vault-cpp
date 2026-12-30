@@ -9,7 +9,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@spring_i_spring_boot_razrabotka_oblachnyh_prilozheniy_na_java_fedor_urvanov)"
 status: ⬛
 rating:
-scientificity:
+scientificity: 👓
 category:
   - "[[java]]"
 meta:
@@ -22,7 +22,7 @@ end: 2026-09-26
 icon: 📖
 color: "#b5b570"
 created: 2025-05-31T20:58:17+03:00
-updated: 2026-10-31T15:52:01+04:00
+updated: 2026-12-29T21:58:08+04:00
 citekey: spring_i_spring_boot_razrabotka_oblachnyh_prilozheniy_na_java_fedor_urvanov
 total_hours: 0
 ---

@@ -10,7 +10,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@Bleach)"
 status: 🟦
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[japanese]]"
 meta:
@@ -24,7 +24,7 @@ cover:
 icon: 🌸
 color: "#d090b5"
 created: 2026-11-08T20:08:37+04:00
-updated: 2026-12-28T18:11:35+04:00
+updated: 2026-12-29T21:57:56+04:00
 citekey: Bleach
 ---
 

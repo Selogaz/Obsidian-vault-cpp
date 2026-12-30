@@ -112,7 +112,7 @@
       },
       "revision": 2,
       "enabled": true,
-      "runCount": 26
+      "runCount": 33
     },
     {
       "definition": {
@@ -142,7 +142,7 @@
       },
       "revision": 3,
       "enabled": true,
-      "runCount": 16
+      "runCount": 17
     },
     {
       "definition": {
@@ -411,7 +411,7 @@
       },
       "revision": 2,
       "enabled": true,
-      "runCount": 9
+      "runCount": 20
     },
     {
       "definition": {
@@ -447,7 +447,138 @@
       },
       "revision": 2,
       "enabled": true,
-      "runCount": 9
+      "runCount": 20
+    },
+    {
+      "definition": {
+        "id": "recurring-daily-roll",
+        "name": "Повторяющиеся: перенести на сегодня",
+        "when": {
+          "id": "when",
+          "kind": "group",
+          "match": "all",
+          "children": [
+            {
+              "id": "daily",
+              "kind": "predicate",
+              "field": "recurrence",
+              "op": "equals",
+              "value": "every day"
+            },
+            {
+              "id": "state",
+              "kind": "group",
+              "match": "any",
+              "children": [
+                {
+                  "id": "todo",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "todo"
+                },
+                {
+                  "id": "wip",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "in-progress"
+                }
+              ]
+            },
+            {
+              "id": "old",
+              "kind": "predicate",
+              "field": "due",
+              "op": "before",
+              "value": {
+                "source": "today"
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "id": "d",
+            "kind": "setDate",
+            "field": "due",
+            "mode": "set",
+            "source": {
+              "source": "today"
+            }
+          }
+        ]
+      },
+      "revision": 1,
+      "enabled": false,
+      "runCount": 0
+    },
+    {
+      "definition": {
+        "id": "recurring-saturday-skip",
+        "name": "Повторяющиеся: пропустить прошедшие субботы",
+        "when": {
+          "id": "when",
+          "kind": "group",
+          "match": "all",
+          "children": [
+            {
+              "id": "saturday",
+              "kind": "predicate",
+              "field": "recurrence",
+              "op": "equals",
+              "value": "every week on Saturday"
+            },
+            {
+              "id": "state",
+              "kind": "group",
+              "match": "any",
+              "children": [
+                {
+                  "id": "todo",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "todo"
+                },
+                {
+                  "id": "wip",
+                  "kind": "predicate",
+                  "field": "category",
+                  "op": "equals",
+                  "value": "in-progress"
+                }
+              ]
+            },
+            {
+              "id": "old",
+              "kind": "predicate",
+              "field": "due",
+              "op": "before",
+              "value": {
+                "source": "today",
+                "offset": -2
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "id": "d",
+            "kind": "setDate",
+            "field": "due",
+            "mode": "set",
+            "source": {
+              "source": "task",
+              "field": "due",
+              "offset": 7
+            }
+          }
+        ]
+      },
+      "revision": 1,
+      "enabled": false,
+      "runCount": 0
     }
   ],
   "groups": []

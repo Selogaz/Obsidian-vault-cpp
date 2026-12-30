@@ -10,7 +10,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@gongledKafkaZa202023)"
 status: 📥
 rating:
-scientificity:
+scientificity: 👓
 category:
   - "[[java]]"
 meta:
@@ -26,7 +26,7 @@ url:
 icon: 📃
 color: "#7575c0"
 created: 2025-09-26T13:52:17+03:00
-updated: 2026-10-31T15:52:01+04:00
+updated: 2026-12-29T21:58:11+04:00
 citekey: gongledKafkaZa202023
 related:
 total_hours: 0

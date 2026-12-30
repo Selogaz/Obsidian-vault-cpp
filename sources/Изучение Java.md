@@ -8,7 +8,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@изучение_java)"
 status: 📥
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[java]]"
 meta:
@@ -24,7 +24,7 @@ cover: https://cdn4.cdn-telegram.org/file/JC8kaBpdl-IkVA7wSDogCCHbVZ2zsKaWARCr6L
 icon: 📃
 color: "#7575c0"
 created: 2025-05-20T16:08:03+03:00
-updated: 2026-10-31T15:52:04+04:00
+updated: 2026-12-29T21:58:12+04:00
 citekey: изучение_java
 total_hours: 0
 ---

@@ -12,7 +12,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@SWBANDAnatoliyVlasov)"
 status: 🟦
 rating:
-scientificity:
+scientificity: 📢
 category:
   - "[[productivity]]"
 meta:
@@ -26,7 +26,7 @@ url:
 icon: 📃
 color: "#7575c0"
 created: 2026-10-08T20:56:34+04:00
-updated: 2026-10-08T20:58:17+04:00
+updated: 2026-12-29T21:57:55+04:00
 related: []
 citekey: SWBANDAnatoliyVlasov
 zotero-key: LEQZA7HU

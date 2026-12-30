@@ -10,7 +10,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@repo_dnd_frontend)"
 status: 🟦
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[webdev]]"
 meta:
@@ -25,7 +25,7 @@ cover:
 icon: 🌐
 color: "#7575c0"
 created: 2026-04-23T15:23:23+03:00
-updated: 2026-06-22T01:03:21+03:00
+updated: 2026-12-29T21:57:57+04:00
 citekey: repo_dnd_frontend
 ---
 

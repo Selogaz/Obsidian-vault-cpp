@@ -6,10 +6,10 @@ aliases: []
 icon: ❗
 color: "#c85545"
 created: 2026-03-21T00:00:00+07:00
-updated: 2026-03-21T00:00:00+07:00
+updated: 2026-12-29T23:56:44+04:00
 ---
 
-**Тезис:** ML Observability и Model Monitoring — практичная тема
+**Тезис:** ML Observability и Model Monitoring – практичная тема
 
 Фокус:
 - Мониторинг ML-моделей в production

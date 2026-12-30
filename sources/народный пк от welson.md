@@ -9,7 +9,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@народный_пк_от_welson)"
 status: 📥
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[computer science]]"
 meta:
@@ -25,7 +25,7 @@ cover:
 icon: 📹
 color: "#2a9070"
 created: 2025-10-16T10:08:16+03:00
-updated: 2026-10-29T19:01:53+04:00
+updated: 2026-12-29T21:58:09+04:00
 citekey: народный_пк_от_welson
 genre:
 related:

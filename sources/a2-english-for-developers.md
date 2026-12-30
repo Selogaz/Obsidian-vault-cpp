@@ -12,7 +12,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@FreeCodeCamporg)"
 status: 🟦
 rating:
-scientificity:
+scientificity: 📢
 category:
   - "[[english]]"
 meta:
@@ -26,7 +26,7 @@ url:
 icon: 📃
 color: "#7575c0"
 created: 2026-06-23T00:10:22+03:00
-updated: 2026-08-09T21:33:57+03:00
+updated: 2026-12-29T21:57:50+04:00
 citekey: FreeCodeCamporg
 related:
 ---

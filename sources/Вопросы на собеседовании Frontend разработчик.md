@@ -10,7 +10,7 @@ addition:
 zotero: "[🇿](zotero://select/items/@вопросы_на_собеседовании_frontend_разработчик)"
 status: 🟦
 rating:
-scientificity:
+scientificity: 💬
 category:
   - "[[webdev]]"
 meta:
@@ -25,7 +25,7 @@ cover:
 icon: 🌐
 color: "#7575c0"
 created: 2026-05-26T22:46:35+03:00
-updated: 2026-05-26T22:54:20+03:00
+updated: 2026-12-29T21:57:55+04:00
 citekey: вопросы_на_собеседовании_frontend_разработчик
 ---
 

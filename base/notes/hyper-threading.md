@@ -7,7 +7,7 @@ deck: obsidian::computer_science
 icon: 📝
 color: "#d0a570"
 created: 2025-10-23T17:43:08+03:00
-updated: 2025-10-23T17:43:08+03:00
+updated: 2026-12-29T22:36:44+04:00
 ---
 
 **Hyper-threading**
