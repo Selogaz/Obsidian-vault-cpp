@@ -2,7 +2,7 @@
 tags:
   - mark/addition/aggregator
 created: 2026-12-27T21:54:33+04:00
-updated: 2026-12-27T21:54:33+04:00
+updated: 2026-12-30T18:14:35+04:00
 source:
   - "[[Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм_ в чем больше смысла_»]]"
 cssclasses:
@@ -13,4 +13,3 @@ cssclasses:
 
 `BUTTON[add-conspectus]`
 ![[interim.base#📓 Conspectuses]]
-

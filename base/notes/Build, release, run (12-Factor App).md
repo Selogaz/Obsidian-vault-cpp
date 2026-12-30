@@ -8,7 +8,7 @@ cssclasses:
 icon: 📝
 color: "#d0a570"
 created: 2026-12-29T20:35:28+04:00
-updated: 2026-12-30T10:57:35+04:00
+updated: 2026-12-30T12:04:52+04:00
 ---
 
 **Build, release, run (12-Factor App)**
