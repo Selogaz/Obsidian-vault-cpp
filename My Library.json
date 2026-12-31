@@ -176,7 +176,8 @@
         5347,
         5349,
         5350,
-        5351
+        5351,
+        5353
       ]
     },
     "KBFE8CL2": {
@@ -697,10 +698,14 @@
       "itemType": "attachment",
       "title": "871.pdf",
       "url": "https://www.redcross-irkutsk.org/upload/catalog/files/products/871.pdf",
-      "tags": [],
+      "tags": [
+        {
+          "tag": "👓"
+        }
+      ],
       "relations": {},
       "dateAdded": "2026-11-11T16:39:44Z",
-      "dateModified": "2026-11-11T16:39:44Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/M5P7BBRG",
       "path": "/home/exuberance/Zotero/storage/M5P7BBRG/871.pdf",
       "select": "zotero://select/library/items/M5P7BBRG"
@@ -709,17 +714,21 @@
       "itemType": "attachment",
       "title": "https://www.redcross-irkutsk.org/upload/catalog/files/products/871.pdf",
       "url": "https://www.redcross-irkutsk.org/upload/catalog/files/products/871.pdf",
-      "tags": [],
+      "tags": [
+        {
+          "tag": "👓"
+        }
+      ],
       "relations": {},
       "dateAdded": "2026-11-11T16:39:50Z",
-      "dateModified": "2026-11-11T16:39:50Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/UDY6Q9P9",
       "path": "/home/exuberance/Zotero/storage/UDY6Q9P9/871.pdf",
       "select": "zotero://select/library/items/UDY6Q9P9"
     },
     {
       "key": "XEU9I9SW",
-      "version": 9174,
+      "version": 11169,
       "itemType": "webpage",
       "title": "(132) 5 СКУЧНЫХ IT-бизнесов, которые сделали $1.000.000 (это можно повторить) - YouTube",
       "citationKey": "1325SKUChNYH",
@@ -728,16 +737,18 @@
       "creators": [],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "🟩"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-06T07:58:34Z",
-      "dateModified": "2026-11-06T15:27:26Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/XEU9I9SW",
       "itemID": 3863,
       "attachments": [],
@@ -749,7 +760,7 @@
     },
     {
       "key": "B3VK4YUU",
-      "version": 9426,
+      "version": 11189,
       "itemType": "webpage",
       "title": "(151) 9 NEW Claude Mods that can truly change how you work - YouTube",
       "citationKey": "1519NEW",
@@ -760,11 +771,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-02T10:29:15Z",
-      "dateModified": "2026-12-02T10:29:15Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/B3VK4YUU",
       "itemID": 4023,
       "attachments": [],
@@ -1032,7 +1046,7 @@
     },
     {
       "key": "HNUQD2JN",
-      "version": 6328,
+      "version": 11119,
       "itemType": "book",
       "title": "Why Nations Fail: The Origins of Power, Prosperity, and Poverty",
       "date": "2012",
@@ -1061,11 +1075,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-17T09:18:28Z",
-      "dateModified": "2026-06-17T09:19:49Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/HNUQD2JN",
       "itemID": 2303,
       "attachments": [
@@ -1175,7 +1192,7 @@
     },
     {
       "key": "48QRZRYV",
-      "version": 9425,
+      "version": 11189,
       "itemType": "videoRecording",
       "title": "Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic",
       "abstractNote": "1,2 млн просмотров  2 нед. назад\n\n\n  \n  1 224 163 просмотра • 12 нояб. 2026 г.\n\n\n\n\n          \n          \n          \n          \n          \n          The models have gotten really good, and most of what we've added to our Claude Code setups over the past year is now holding them back. In this talk I'll go through what Claude Code best practices look like for the Claude 5.5 models, what's still worth keeping, and what you no longer need to think about.\n …ещё\nещё\n\n              \n  \n    \n      \n    \n    \n        \n      Конспект\n    \n    \n      Lydia Hallie explores how the evolution of AI models necessitates a shift in developer workflows. By leveraging auto-mode, sandboxed environments, and automated verification, developers can move from manual oversight to managing complex, long-running agentic sessions that handle larger codebases efficiently.\n    \n    \n      \n      \n        \n          Краткий пересказ от ИИ\n        \n        \n          \n            ИИ может ошибаться. Перепроверяйте ответы.\n            \n          \n        \n      \n    \n  \n  \n    \n    \n      \n      Конспект\n    \n    \n    \n  \n\nLydia Hallie explores how the evolution of AI models necessitates a shift in developer workflows. By leveraging auto-mode, sandboxed environments, and automated verification, developers can move from manual oversight to managing complex, long-running agentic sessions that handle larger codebases efficiently.\n\n\n\n\n\nКак это было сделаноАвтодубляжЗвуковые дорожки на некоторых языках были созданы автоматически. ПодробнееЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  \n  \n  \n    \n      Эпизоды\n      \n    \n  \n  \n  \n  \n  Показать все\n\n\n  \n  \n\n\n  \n    \n       \n    \n    \n  \n  \n    \n  \n    \n  \n  \n    Evolution of workflow\n    Evolution of workflow\n    0:00\n  \n\n\n  \n    Evolution of workflow\n  \n  0:00\n\n\n\n\n  \n    \n  \n  \n    Rethinking best practices\n    Rethinking best practices\n    2:14\n  \n\n\n  \n    Rethinking best practices\n  \n  2:14\n\n\n\n\n  \n    \n  \n  \n    Managing auto mode\n    Managing auto mode\n    4:11\n  \n\n\n  \n    Managing auto mode\n  \n  4:11\n\n\n\n\n  \n    \n  \n  \n    Safety and environment\n    Safety and environment\n    5:30\n  \n\n\n  \n    Safety and environment\n  \n  5:30\n\n\n\n\n  \n    \n  \n  \n    Cloud-based environments\n    Cloud-based environments\n    8:16\n  \n\n\n  \n    Cloud-based environments\n  \n  8:16\n\n\n\n\n  \n    \n  \n  \n    Verification strategies\n    Verification strategies\n    10:53\n  \n\n\n  \n    Verification strategies\n  \n  10:53\n\n\n\n\n  \n    \n  \n  \n    Scaling with CI and PRs\n    Scaling with CI and PRs\n    14:00\n  \n\n\n  \n    Scaling with CI and PRs\n  \n  14:00\n\n\n\n\n  \n    \n  \n  \n    Orchestration and conclusion\n    Orchestration and conclusion\n    15:10\n  \n\n\n  \n    Orchestration and conclusion\n  \n  15:10\n\n\n\n\n  \n  \n    \n       \n    \n    \n  \n\n\n\nУпомянутые люди1 человекЛидия Халли\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    AI Engineer\n    \n      1,08 млн подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО каналеLinkedin — Work with us!\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата12 нояб. 2026 г.Просмотры1 224 163Отметки \"Нравится\"13 196\n\n\n\n\n              \n\n\n            Свернуть",
@@ -1194,11 +1211,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-02T10:28:57Z",
-      "dateModified": "2026-12-02T10:28:57Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/48QRZRYV",
       "itemID": 4022,
       "attachments": [],
@@ -1210,7 +1230,7 @@
     },
     {
       "key": "HNCKTATY",
-      "version": 6212,
+      "version": 11119,
       "itemType": "journalArticle",
       "title": "\"Give me a break!\" A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance",
       "abstractNote": "Recovery activities during short breaks taken between work tasks are solutions for preventing the impairing effects of accumulated strain. No wonder then that a growing body of scientific literature from various perspectives emerged on this topic. The present meta-analysis is aimed at estimating the efficacy of micro-breaks in enhancing well-being (vigor and fatigue) and performance, as well as in which conditions and for whom are the micro-breaks most effective. We searched the existent literature on this topic and aggregated the existing data from experimental and quasi-experimental studies. The systematic search revealed 19 records, which resulted in 22 independent study samples (N = 2335). Random-effects meta-analyses shown statistically significant but small effects of micro-breaks in boosting vigor (d = .36, p < .001; k = 9, n = 913), reducing fatigue (d = .35, p < .001; k = 9, n = 803), and a non-significant effect on increasing overall performance (d = .16, p = .116; k = 15, n = 1132). Sub-groups analyses on performance types revealed significant effects only for tasks with less cognitive demands. A meta-regression showed that the longer the break, the greater the boost was on performance. Overall, the data support the role of micro-breaks for well-being, while for performance, recovering from highly depleting tasks may need more than 10-minute breaks. Therefore, future studies should focus on this issue.",
@@ -1266,6 +1286,9 @@
           "type": 1
         },
         {
+          "tag": "🅱️"
+        },
+        {
           "tag": "Attention",
           "type": 1
         },
@@ -1300,7 +1323,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-06-15T20:53:36Z",
-      "dateModified": "2026-06-15T20:53:43Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/HNCKTATY",
       "itemID": 2235,
       "attachments": [
@@ -1325,7 +1348,7 @@
     },
     {
       "key": "U85IMCPP",
-      "version": 0,
+      "version": 11224,
       "itemType": "book",
       "title": "Всё, что движется. Прогулки по беспокойной Вселенной",
       "citationKey": "alekseysemihatovVsyoChtoDvizhetsya",
@@ -1339,11 +1362,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-28T18:50:56Z",
-      "dateModified": "2026-12-28T18:51:08Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/U85IMCPP",
       "itemID": 5351,
       "attachments": [],
@@ -1355,7 +1381,7 @@
     },
     {
       "key": "VCD92UB6",
-      "version": 7410,
+      "version": 11129,
       "itemType": "book",
       "title": "Getting things done: the art of stress-free productivity",
       "date": "2003",
@@ -1378,11 +1404,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-18T09:41:39Z",
-      "dateModified": "2026-06-18T09:41:39Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/VCD92UB6",
       "itemID": 3043,
       "attachments": [
@@ -1460,7 +1489,7 @@
     },
     {
       "key": "P9VUF2RN",
-      "version": 10800,
+      "version": 11219,
       "itemType": "blogPost",
       "title": "TfT #6 / F.A.S.T. productivity framework for knowledge workers",
       "abstractNote": "Hey 👋 — Andrew is here!Today’s issue of Tools For Thought is about the framework I've been working on for a while. I call it FAST. And it helps knowledge workers be more productive.The issue will take about 3 minutes to read. Hope you enjoy it!",
@@ -1481,11 +1510,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-21T15:04:25Z",
-      "dateModified": "2026-12-21T15:04:25Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/P9VUF2RN",
       "itemID": 5205,
       "attachments": [
@@ -1596,7 +1628,7 @@
     },
     {
       "key": "AQR9JGE2",
-      "version": 11040,
+      "version": 11219,
       "itemType": "webpage",
       "title": "An announcement from Superlogical",
       "abstractNote": "Building the multiplexer for all work.",
@@ -1610,11 +1642,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-24T15:13:14Z",
-      "dateModified": "2026-12-24T15:13:19Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/AQR9JGE2",
       "itemID": 5337,
       "attachments": [
@@ -1636,6 +1671,46 @@
       "itemKey": "AQR9JGE2",
       "libraryID": 1,
       "select": "zotero://select/library/items/AQR9JGE2"
+    },
+    {
+      "key": "S9TVTCGK",
+      "version": 0,
+      "itemType": "webpage",
+      "title": "ARU — ARU — Руководство по оптимизации Arch Linux",
+      "citationKey": "ARUARURukovodstvo",
+      "url": "https://ventureo.codeberg.page/",
+      "accessDate": "2026-12-30T17:49:35Z",
+      "creators": [],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-12-30T17:49:35Z",
+      "dateModified": "2026-12-30T17:49:39Z",
+      "uri": "http://zotero.org/users/16981227/items/S9TVTCGK",
+      "itemID": 5353,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "ARU — ARU — Руководство по оптимизации Arch Linux",
+          "url": "https://ventureo.codeberg.page/",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-12-30T17:49:38Z",
+          "dateModified": "2026-12-30T17:49:38Z",
+          "uri": "http://zotero.org/users/16981227/items/UE6CILW8",
+          "path": "/home/exuberance/Zotero/storage/UE6CILW8/ventureo.codeberg.page.html",
+          "select": "zotero://select/library/items/UE6CILW8"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "S9TVTCGK",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/S9TVTCGK"
     },
     {
       "key": "NZD7N7N7",
@@ -1718,7 +1793,7 @@
     },
     {
       "key": "SK8CCC36",
-      "version": 9354,
+      "version": 11179,
       "itemType": "webpage",
       "title": "Authorizing OAuth apps",
       "abstractNote": "You can connect your GitHub identity to third-party applications using OAuth. When authorizing an OAuth app, you should ensure you trust the application, review who it's developed by, and review the kinds of information the application wants to access.",
@@ -1732,11 +1807,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-13T06:19:21Z",
-      "dateModified": "2026-11-13T06:19:21Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/SK8CCC36",
       "itemID": 4000,
       "attachments": [
@@ -1761,7 +1839,7 @@
     },
     {
       "key": "IRR2H8N6",
-      "version": 8556,
+      "version": 11159,
       "itemType": "videoRecording",
       "title": "7 шагов к финансовой безопасности: Мой план (с циферками)",
       "abstractNote": "Предыдущий доклад про уход от продажи времени:    • ИСПОВЕДЬ СВИТЧЕРА В АЙТИ: Как перестать ра...  \nПДФ презентация этого доклада в тг: https://t.me/iosgetthrough/1592",
@@ -1784,11 +1862,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-09T15:16:42Z",
-      "dateModified": "2026-10-16T08:39:12Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/IRR2H8N6",
       "itemID": 3449,
       "attachments": [],
@@ -1800,7 +1881,7 @@
     },
     {
       "key": "X5CXIL89",
-      "version": 8556,
+      "version": 11159,
       "itemType": "videoRecording",
       "title": "ИСПОВЕДЬ СВИТЧЕРА В АЙТИ: Как перестать работать и начать зарабатывать",
       "abstractNote": "С чего начать вам -    • Как я создала 10 источников дохода: Полный...  \nPDF презентация доклада в тг: https://t.me/iosgetthrough/1157",
@@ -1823,11 +1904,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-09T20:30:19Z",
-      "dateModified": "2026-10-16T08:39:12Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/X5CXIL89",
       "itemID": 3450,
       "attachments": [],
@@ -1839,7 +1923,7 @@
     },
     {
       "key": "BTQUI5JQ",
-      "version": 8528,
+      "version": 11159,
       "itemType": "videoRecording",
       "title": "Как я создала 10 источников дохода: Полный роадмап с цифрами",
       "abstractNote": "с чего вам начать -    • Как использовать найм прежде, чем он испол...   \nпдф презентация по теме видео со всеми шагами - https://t.me/iosgetthrough/1533",
@@ -1860,11 +1944,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-02T19:08:21Z",
-      "dateModified": "2026-10-02T19:08:28Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/BTQUI5JQ",
       "itemID": 3443,
       "attachments": [],
@@ -1876,7 +1963,7 @@
     },
     {
       "key": "QNZPQSXY",
-      "version": 8556,
+      "version": 11159,
       "itemType": "videoRecording",
       "title": "Как я создала 10 источников дохода: Полный роадмап с цифрами",
       "abstractNote": "с чего вам начать -    • Как использовать найм прежде, чем он испол...   \nпдф презентация по теме видео со всеми шагами - https://t.me/iosgetthrough/1533",
@@ -1895,15 +1982,18 @@
       ],
       "tags": [
         {
-          "tag": "🟦"
+          "tag": "🟩"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-09T20:38:13Z",
-      "dateModified": "2026-10-16T08:39:12Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/QNZPQSXY",
       "itemID": 3451,
       "attachments": [],
@@ -2113,7 +2203,7 @@
     },
     {
       "key": "ANILWS97",
-      "version": 7748,
+      "version": 11129,
       "itemType": "journalArticle",
       "title": "Entrepreneurship: Productive, Unproductive, and Destructive",
       "abstractNote": "The basic hypothesis is that, while the total supply of entrepreneurs varies among societies, the productive contribution of the society's entrepreneurial activities varies much more because of their allocation between productive activities such as innovation and largely unproductive activities such as rent seeking or organized crime. This allocation is heavily influenced by the relative payoffs society offers to such activities. This implies that policy can influence the allocation of entrepreneurship more effectively than it can influence its supply. Historical evidence from ancient Rome, early China, and the Middle Ages and Renaissance in Europe is used to investigate the hypotheses.",
@@ -2142,11 +2232,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "🅰️"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-23T06:29:02Z",
-      "dateModified": "2026-06-24T10:55:37Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/ANILWS97",
       "itemID": 3072,
       "attachments": [],
@@ -2203,7 +2296,7 @@
     },
     {
       "key": "FKAQWZ3W",
-      "version": 11040,
+      "version": 11219,
       "itemType": "webpage",
       "title": "Better Stack",
       "abstractNote": "Everything you need to build formidable software. Predictable pricing. Exceptional customer support.",
@@ -2217,11 +2310,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-24T15:12:47Z",
-      "dateModified": "2026-12-24T15:12:47Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/FKAQWZ3W",
       "itemID": 5336,
       "attachments": [],
@@ -2233,7 +2329,7 @@
     },
     {
       "key": "BR4HQBBS",
-      "version": 9397,
+      "version": 11179,
       "itemType": "videoRecording",
       "title": "Anthropic Barely Reads Claude's Code Anymore",
       "abstractNote": "33 тыс. просмотров  1 мес. назад\n\n\n  \n  33 193 просмотра • 19 окт. 2026 г.\n\n\n\n\n          \n          \n          \n          \n          \n          Anthropic says Claude now writes about 90% of Claude Code's own code, and the Claude Code team has shared how they review all of it. We break down their layered review flow, from verification in your own Claude session to multi-agent Code Review, a blocking security review, CI checks and risk tiers where low-risk changes need no human approval at all. \n …ещё\nещё\n\n              \n  \n    \n      \n    \n    \n        \n      Конспект\n    \n    \n      Better Stack explores Anthropic's automated code review system, detailing how AI handles the majority of the process. The analysis covers the multi-layered evaluation pipeline, strategies for minimizing human oversight, and the evolving responsibilities of engineers as they manage high-frequency deployment workflows within the company's codebase.\n    \n    \n      \n      \n        \n          Краткий пересказ от ИИ\n        \n        \n          \n            ИИ может ошибаться. Перепроверяйте ответы.\n            \n          \n        \n      \n    \n  \n  \n    \n    \n      \n      Конспект\n    \n    \n    \n  \n\nBetter Stack explores Anthropic's automated code review system, detailing how AI handles the majority of the process. The analysis covers the multi-layered evaluation pipeline, strategies for minimizing human oversight, and the evolving responsibilities of engineers as they manage high-frequency deployment workflows within the company's codebase.\n\n\n\n\n\nЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  \n  \n  \n    \n      Эпизоды\n      \n    \n  \n  \n  \n  \n  Показать все\n\n\n  \n  \n\n\n  \n    \n       \n    \n    \n  \n  \n    \n  \n    \n  \n  \n    Intro\n    Intro\n    0:00\n  \n\n\n  \n    Intro\n  \n  0:00\n\n\n\n\n  \n    \n  \n  \n    Why they needed this\n    Why they needed this\n    0:29\n  \n\n\n  \n    Why they needed this\n  \n  0:29\n\n\n\n\n  \n    \n  \n  \n    The review layers\n    The review layers\n    1:21\n  \n\n\n  \n    The review layers\n  \n  1:21\n\n\n\n\n  \n    \n  \n  \n    Claude reviews every PR\n    Claude reviews every PR\n    1:52\n  \n\n\n  \n    Claude reviews every PR\n  \n  1:52\n\n\n\n\n  \n    \n  \n  \n    Security review and CI\n    Security review and CI\n    2:57\n  \n\n\n  \n    Security review and CI\n  \n  2:57\n\n\n\n\n  \n    \n  \n  \n    Risk tiers\n    Risk tiers\n    3:35\n  \n\n\n  \n    Risk tiers\n  \n  3:35\n\n\n\n\n  \n    \n  \n  \n    Testing the reviewer\n    Testing the reviewer\n    4:22\n  \n\n\n  \n    Testing the reviewer\n  \n  4:22\n\n\n\n\n  \n    \n  \n  \n    The 50-round loop\n    The 50-round loop\n    5:17\n  \n\n\n  \n    The 50-round loop\n  \n  5:17\n\n\n\n\n  \n  \n    \n       \n    \n    \n  \n\n\n\n\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    Better Stack\n    \n      268 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО каналеLinkedInInstagramTikTok\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата19 окт. 2026 г.Просмотры33 193Отметки \"Нравится\"407\n\n\n\n\n              \n\n\n            Свернуть",
@@ -2250,16 +2346,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
         },
         {
-          "tag": "💎"
+          "tag": "📢"
+        },
+        {
+          "tag": "⚛"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-25T16:37:56Z",
-      "dateModified": "2026-11-26T08:13:55Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/BR4HQBBS",
       "itemID": 4004,
       "attachments": [],
@@ -2271,7 +2369,7 @@
     },
     {
       "key": "5PCPHPLX",
-      "version": 9397,
+      "version": 11179,
       "itemType": "journalArticle",
       "title": "Principles of Building AI Agents",
       "citationKey": "bhagwatPrinciplesBuildingAI",
@@ -2286,16 +2384,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "🟦"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-25T20:40:15Z",
-      "dateModified": "2026-11-26T08:13:55Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/5PCPHPLX",
       "itemID": 4006,
       "attachments": [
@@ -2320,7 +2420,7 @@
     },
     {
       "key": "8YVXUB8G",
-      "version": 10667,
+      "version": 11209,
       "itemType": "document",
       "title": "Bleach",
       "citationKey": "Bleach",
@@ -2330,16 +2430,15 @@
           "tag": "🟦"
         },
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
         },
         {
-          "tag": "💎"
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-18T10:53:27Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/8YVXUB8G",
       "itemID": 5095,
       "attachments": [],
@@ -2506,7 +2605,7 @@
     },
     {
       "key": "9PKLT3Y4",
-      "version": 9348,
+      "version": 11179,
       "itemType": "journalArticle",
       "title": "{Cognitive Complexity} a new way of measuring understandability",
       "abstractNote": "Cyclomatic Complexity was initially formulated as a measurement of the “testability and maintainability” of the control flow of a module. While it excels at measuring the former, its underlying mathematical model is unsatisfactory at producing a value that measures the latter. This white paper describes a new metric that breaks from the use of mathematical models to evaluate code in order to remedy Cyclomatic Complexity’s shortcomings and produce a measurement that more accurately reflects the relative difficulty of understanding, and therefore of maintaining methods, classes, and applications.",
@@ -2525,11 +2624,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-13T06:12:40Z",
-      "dateModified": "2026-11-13T06:12:57Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/9PKLT3Y4",
       "itemID": 3996,
       "attachments": [
@@ -2554,7 +2656,7 @@
     },
     {
       "key": "TTEITJZA",
-      "version": 8059,
+      "version": 11149,
       "itemType": "computerProgram",
       "title": "realiti4/claude-swap",
       "abstractNote": "Switch between multiple Claude Code accounts, with automatic rate-limit rotation, usage dashboard, and parallel sessions",
@@ -2577,6 +2679,9 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         },
         {
           "tag": "account-manager",
@@ -2613,7 +2718,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-07-10T07:16:52Z",
-      "dateModified": "2026-07-10T07:16:52Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/TTEITJZA",
       "itemID": 3232,
       "attachments": [],
@@ -2676,7 +2781,7 @@
     },
     {
       "key": "I8PSPZ52",
-      "version": 8054,
+      "version": 11149,
       "itemType": "webpage",
       "title": "Y Combinator",
       "abstractNote": "Y Combinator created a new model for funding early stage startups. Four times a year we invest in a large number of startups.",
@@ -2690,11 +2795,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-07-04T12:57:01Z",
-      "dateModified": "2026-07-04T12:57:01Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/I8PSPZ52",
       "itemID": 3230,
       "attachments": [
@@ -2769,7 +2877,7 @@
     },
     {
       "key": "94V57JUQ",
-      "version": 5744,
+      "version": 11119,
       "itemType": "webpage",
       "title": "Coveralls - GitHub Marketplace",
       "abstractNote": "Ensure that new code is fully covered, and see coverage trends emerge. Works with any CI service",
@@ -2786,11 +2894,14 @@
         {
           "tag": "/unread",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-31T20:10:26Z",
-      "dateModified": "2026-06-01T14:51:02Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/94V57JUQ",
       "itemID": 2060,
       "attachments": [
@@ -2922,7 +3033,7 @@
     },
     {
       "key": "MZUGVG76",
-      "version": 9631,
+      "version": 11199,
       "itemType": "videoRecording",
       "title": "AI ENGINEER С НУЛЯ — ПОЛНЫЙ КУРС 2027 (LLM, RAG, Агенты, MCP, LangGraph)",
       "abstractNote": "73 486 просмотров  5 дек. 2026 г.  #ИИ #AIEngineering #Программирование\n\n\n\n          \n          \n          \n          \n          \n          AI-инжиниринг (AI Engineering) с нуля — полный курс AI Engineer на русском: 5 часов практики. Разбираем, что учить, чтобы стать ИИ-инженером в 2026–2027 годах: LLM, RAG, AI-агенты, LangGraph и MCP.\n\nТГ БОТ (материалы для видоса) — https://t.me/notbelman_bot?start=youtube\n\nМой ТГ-канал — https://t.me/notbelman\nМенторство до оффера на AI-инженера (backend+AI) — https://gomafia.co/\n\nЗа курс мы с нуля пишем на Python AI-карьерного ассистента. Он ищет вакансии, сравнивает их с твоим резюме, отвечает по заметкам с собеседований и ведёт трекер откликов. Модели не обучаем: берём готовые через Claude API и встраиваем их в обычный бэкенд на FastAPI. Именно этим AI-инженер и занимается на работе.\n\nСначала разберёмся, как устроена LLM: токены, контекст, откуда берутся галлюцинации. Потом отправим первый запрос к API и шаг за шагом нарастим проект: чат со стримингом, строгий JSON через Structured Output и Pydantic, вызов инструментов (Tool Calling) и свой цикл агента без фреймворков. Дальше подключим PostgreSQL с pgvector, сделаем поиск по смыслу на эмбеддингах, гибридный поиск и RAG со ссылками на источники. А потом соберём того же агента на LangGraph, где опасные действия он сначала согласует с пользователем.\n\nВторая половина курса — про то, что отличает учебный проект от продакшена. Пишем MCP-серверы на Python и Go, тестируем ответы агента через evals, смотрим трейсинг и стоимость каждого запроса, защищаемся от prompt injection, режем расходы на токены кэшированием и выбором моделей. В конце запускаем модель локально через Ollama, дорабатываем проект с Claude Code и пробегаемся по вопросам, которые задают на собеседованиях AI Engineer / LLM Engineer.\n\nЧто нужно знать заранее: база программирования и бэкенда — HTTP, JSON, SQL, терминал, Git и Docker. Python знать не обязательно, синтаксис объясняю по ходу. После каждого блока есть задания, а в папке Steps лежит готовый код, чтобы сверяться.\n\nТаймкоды:\n\n00:00 Что будет в курсе по AI Engineering\n01:33 Кто такой AI-инженер: рынок, зарплаты и задачи\n08:15 Что нужно знать перед курсом\n09:39 Проект курса: AI-карьерный ассистент\n12:15 Как проходить курс и где взять код\n13:07 [Блок 1] Как устроена LLM: токены, контекст и галлюцинации\n20:18 [Блок 2] Первый запрос к LLM и чат со стримингом на FastAPI\n50:54 [Блок 3] Structured Output: строгий JSON и Pydantic\n1:11:13 [Блок 4] Tool Calling и цикл AI-агента с нуля\n1:49:02 [Блок 5] Поиск по смыслу: эмбеддинги и pgvector\n2:23:01 [Блок 6] RAG и гибридный поиск\n2:47:28 [Блок 7] AI-агенты на LangGraph и Human-in-the-loop\n3:15:55 [Блок 8] MCP: свой сервер на Python и Go\n3:34:06 [Блок 9] Evals и трейсинг\n4:10:17 [Блок 10] Безопасность и расходы: prompt injection, кэш, лимиты\n4:28:05 [Блок 11] Локальные LLM: Ollama, Qwen и vLLM\n4:38:05 [Блок 12] Claude Code и вопросы с собеседований\n4:45:05 Итоги курса\n\n#AIEngineering #ИИ #Программирование #ДаниилБелман #БэкендAI-инжиниринг (AI Engineering) с нуля — полный курс AI Engineer на русском: 5 часов практики. Разбираем, что учить, чтобы стать ИИ-инженером в 2026–2027 годах: LLM, RAG, AI-агенты, LangGraph и MCP.\n\nТГ БОТ (материалы для видоса) — https://t.me/notbelman_bot?start=youtube …ещё\nещё\n\n              \n\n\n\nЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  \n  \n  \n    \n      Эпизоды\n      \n    \n  \n  \n  \n  \n  Показать все\n\n\n  \n  \n\n\n  \n    \n       \n    \n    \n  \n  \n    \n  \n    \n  \n  \n    Что будет в курсе по AI Engineering\n    Что будет в курсе по AI Engineering\n    0:00\n  \n\n\n  \n    Что будет в курсе по AI Engineering\n  \n  0:00\n\n\n\n\n  \n    \n  \n  \n    Кто такой AI-инженер: рынок, зарплаты и задачи\n    Кто такой AI-инженер: рынок, зарплаты и задачи\n    1:33\n  \n\n\n  \n    Кто такой AI-инженер: рынок, зарплаты и задачи\n  \n  1:33\n\n\n\n\n  \n    \n  \n  \n    Что нужно знать перед курсом\n    Что нужно знать перед курсом\n    8:15\n  \n\n\n  \n    Что нужно знать перед курсом\n  \n  8:15\n\n\n\n\n  \n    \n  \n  \n    Проект курса: AI-карьерный ассистент\n    Проект курса: AI-карьерный ассистент\n    9:39\n  \n\n\n  \n    Проект курса: AI-карьерный ассистент\n  \n  9:39\n\n\n\n\n  \n    \n  \n  \n    Как проходить курс и где взять код\n    Как проходить курс и где взять код\n    12:15\n  \n\n\n  \n    Как проходить курс и где взять код\n  \n  12:15\n\n\n\n\n  \n    \n  \n  \n    [Блок 1] Как устроена LLM: токены, контекст и галлюцинации\n    [Блок 1] Как устроена LLM: токены, контекст и галлюцинации\n    13:07\n  \n\n\n  \n    [Блок 1] Как устроена LLM: токены, контекст и галлюцинации\n  \n  13:07\n\n\n\n\n  \n    \n  \n  \n    [Блок 2] Первый запрос к LLM и чат со стримингом на FastAPI\n    [Блок 2] Первый запрос к LLM и чат со стримингом на FastAPI\n    20:18\n  \n\n\n  \n    [Блок 2] Первый запрос к LLM и чат со стримингом на FastAPI\n  \n  20:18\n\n\n\n\n  \n    \n  \n  \n    [Блок 3] Structured Output: строгий JSON и Pydantic\n    [Блок 3] Structured Output: строгий JSON и Pydantic\n    50:54\n  \n\n\n  \n    [Блок 3] Structured Output: строгий JSON и Pydantic\n  \n  50:54\n\n\n\n\n  \n  \n    \n       \n    \n    \n  \n\n\n\n\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    Даниил Белман\n    \n      4,14 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО канале\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата5 дек. 2026 г.Просмотры73 486Отметки \"Нравится\"1 783\n\n\n\n\n              \n\n\n            Свернуть",
@@ -2942,11 +3053,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-10T19:05:48Z",
-      "dateModified": "2026-12-10T19:05:51Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/MZUGVG76",
       "itemID": 4202,
       "attachments": [],
@@ -2958,7 +3072,7 @@
     },
     {
       "key": "KA78J2RE",
-      "version": 8047,
+      "version": 11149,
       "itemType": "webpage",
       "title": "DeepLearning.AI: Start or Advance Your Career in AI",
       "abstractNote": "DeepLearning.AI | Andrew Ng | Join over 7 million people learning how to use and build AI through our online courses. Earn certifications, level up your skills, and stay ahead of the industry.",
@@ -2972,11 +3086,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-07-04T12:48:23Z",
-      "dateModified": "2026-07-04T12:48:23Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/KA78J2RE",
       "itemID": 3226,
       "attachments": [
@@ -3051,7 +3168,7 @@
     },
     {
       "key": "RUMJHCI5",
-      "version": 8534,
+      "version": 11159,
       "itemType": "webpage",
       "title": "Деньги 101. Что такое деньги и почему их должно быть больше - IT Finance",
       "abstractNote": "Не учите меня жить, лучше помогите материально. // Остап Бендер    Все с раннего детства понимают, что такое деньги, но как правило совершенно не умеют с ними обращаться. Финансовая грамотность не преподается в школах (или ее ведет трудовик); тема денег всё еще глубоко табуирована: она либо выпячивается напоказ в \"порнографической\" манере в Instagram, либо о деньгах шушукаются в личке мессенджеров и полутьме кальянных.    Не так давно разбираться в деньгах, накапливать их и (о ужас) хотеть их иметь больше - было вообще постыдно. В этом учебно-познавательном роадмапе мы с вами будем ломать эту парадигму и выскабливать со дна последние остатки стыда и недомолвок. Поехали!    КАК ЛЮДИ ОБЫЧНО ОБРАЩАЮТСЯ С ДЕНЬГАМИ  Около 70%+ активного населения работают в найме, думаю, что скорее всего вы тоже. Финансовая схема проста: вы продаете свои рабочие дни, получаете более-менее фиксированную сумму в месяц. Распространенный паттерн называется \"от зарплаты до зарплаты\":\n  Что мы здесь видим? Идет время, раз-два в месяц приходит СМС о зарплате, деньги уходят в ноль, ждем следующей СМС. Схема совершенно рабочая и сотни миллионов людей живут в ней. У схемы один, но глобальный недостаток: она очень хрупка.   Любое внешнее воздействие разбивает схему в осколки:  1. Что делать, если потерял работу?  2. Как быть, если пломба нужна в феврале, а премия только в мае?  3. Цены растут постоянно. Вы сможете постоянно и стабильно выращивать свой оклад?  4. Что делать, если требуется покупка автомобиля/квартиры или другого имущества ценой в 10-20-50 окладов?    Очевидно, что так жить нельзя. Хорошая новость в том, что так жить и необязательно: все в ваших руках. Как можно легко улучшить наш график? А вот так:  Некоторая сумма денег (подушка безопасности) лежит у нас где-то поблизости, в доступе. Она резко, на порядки снижает хрупкость схемы:  1. Потеря работы не страшна, есть время спокойно вернуться на рынок труда  2. Профилактика проблем стоит дешевле, чем их накопление и позднее устранение (герой на нашем графике сходил к стоматологу планово, что позволило предотвратить дорогостоящее лечение)  3. Рост цен не сразу приведет к падению вашего уровня жизни, есть время подергать начальника за усы на предмет повышения оклада, а то и пойти изучить HH.ru, если начальник несговорчив.   СПОЙЛЕР: финансово грамотный сотрудник для многих руководителей - кость в горле: его не вытащить на работу в субботу, он не хочет дежурить по ночам и его тяжело развести на паттерн \"МЫ ОДНА СЕМЬЯ, поэтому НАДО ПОДНАПРЯЧЬСЯ\"    Sad fact: cогласно данным недавнего опроса, 38% россиян не имеют никаких сбережений. Среди тех, кто все же смог сформировать «подушку безопасности», 13% смогут прожить без зарплаты меньше месяца    ПОДУШКА БЕЗОПАСНОСТИ И КАК ЕЕ ГОТОВИТЬ  Такая тема, как подушка безопасности, не тянет на полноценный гайд, поэтому закроем ее базово прямо здесь.  Основная цель, которую решает подушка: обеспечение вашей базовой устойчивости (снижение хрупкости) к жизненным невзгодам, таким как проблемы со здоровьем, работодателем, рынком труда, неожиданными неприятностями коммунального и прочего характера.   Из этого следуют ее основные свойства:    1. Подушка легкодоступна. Вы можете извлечь ее и потратить на устранение катастрофы в считанные часы. Либо сразу жить на неё, пока ищете работу.  Право собственности на квартиру в Воркуте - не подушка безопасности. Незакрываемый вклад на три года - не подушка безопасности.   Деньги на краткосрочном счете, пачка долларов в тумбочке - хорошие варианты    2. Объем подушки достаточно велик, чтобы поддерживать ваше потребление длительное время.   Десять тысяч рублей - не подушка безопасности.  Как рассчитать сумму, которую следует держать в качестве подушки? Конечно, любая сумма - лучше, чем ничего, но я предлагаю по своему опыту следующее правило:  а. Прикидываем свои ежемесячные расходы на НОРМАЛЬНОЕ потребление: еда, медицина, проживание, топливо, спорт, развлечения, одежда и т.п. - без излишеств и без экономии. Пусть у вас получилось 100 попугаев.  б. Если вы одинокий молодой парень или девушка в расцвете сил - умножаем на 3. Итого 300 попугаев.  в. Если вы отвечаете не только за себя, но и за партнера, либо, например, живете с мамой - умножаем на 6. Получается 600 попугаев.  г. Если вы глава семьи, у вас семеро по лавкам, маленькие дети, пожилые родители, неработающая супруга и т.п. - начинаем с коэффициента 12 и выше. 1200-2400 попугаев это теперь ваша цель.    3. Объем подушки не должен быть слишком велик. Если ваша подушка составляет 10.000 попугаев и больше, я рад за вас, но   Больше не всегда значит лучше. Вашим деньгам теперь есть лучшие применения, плюс вы берете много неявных рисков. Поработаем с ними в следующих гайдах.    Предвижу вопрос возмущенного читателя:   Спокойно, ребята. Для этого мы здесь и собрались. Всё будет в следующих гайдах.    Окей, с подушкой разобрались. Получается, всё? Накопили подушку, живем спокойно, можно расходиться? Увы, нет.  ЧТО ПОСЛЕ ПОДУШКИ?  Теперь мы можем двигаться дальше по задачам:  0. Разовая финансовая цель  Некая жизненная задача, которая встала перед вами, которая не покрывается подушкой, и ее никак не уложить в ежемесячный оклад, и даже с премией. Придется поднапрячься: это покупка автомобиля, жилья, дорогостоящее лечение и др.    1. Финансовая безопасность  Это супер-базовый уровень КАПИТАЛА. Что такое капитал - мы с вами еще будем много говорить, но КАПИТАЛ - это некий набор имущества, которое самостоятельно генерирует доход. Арендная однушка в Саратове, банковский вклад, половина успешного ларька с шаурмой - это уже составляющие капитала. Финансовая безопасность означает, что ваш капитал способен сгенерировать вам МИНИМАЛЬНЫЙ уровень жизни:   - аренда студии на окраине города  - три горячих приема пищи в день  - штаны и галстук чтобы ходить на собеседования.  Прелесть в том, что капитал генерирует вам эти блага НЕОГРАНИЧЕННОЕ время. Это не подушка безопасности на три месяца, вы буквально можете жить так пока не надоест или ситуация на рынке труда не выправится.    2. Финансовая независимость  Это реалистичный уровень капитала, который можно достичь в обозримые сроки. Вряд ли удастся достичь финансовой независимости быстро, но вы узнаете ее по следующим критериям:  - вы теперь можете вообще никогда не работать  - вы живете свою обычную жизнь: оплачиваете жилье, ездите в отпуск, обновляете сломанную технику, ходите в кино и в театр, занимаетесь спортом и делаете всё то, что делали, когда работали в найме за оклад    3. Финансовая свобода  Последний уровень капитала, которого я вам от всей души желаю достичь, но не расстраивайтесь, если не получится. Финансовая свобода - это:  - поддержание своего уровня потребления неограниченное время  - возможность неограниченно наращивать потребление, покупая предметы роскоши и имущество в произвольных объемах.    Итак, маршрут понятен. Поехали!!",
@@ -3064,11 +3181,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-08T10:45:34Z",
-      "dateModified": "2026-10-08T10:45:34Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/RUMJHCI5",
       "itemID": 3445,
       "attachments": [
@@ -3093,18 +3213,17 @@
     },
     {
       "key": "GN8F9MZR",
-      "version": 10667,
+      "version": 11209,
       "itemType": "document",
       "title": "Деньги - вопрос разрешения, а не усилия",
       "citationKey": "dengiVoprosRazresheniya",
       "creators": [],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
         },
         {
-          "tag": "💎"
+          "tag": "💬"
         },
         {
           "tag": "⚛"
@@ -3112,7 +3231,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-12-18T10:53:52Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T18:00:36Z",
       "uri": "http://zotero.org/users/16981227/items/GN8F9MZR",
       "itemID": 5097,
       "attachments": [],
@@ -3124,7 +3243,7 @@
     },
     {
       "key": "BSYVW63J",
-      "version": 10526,
+      "version": 11209,
       "itemType": "videoRecording",
       "title": "Все о блокировках в LinkedIn // Ошибка \"Мы не можем подтвердить личность в этой стране\"",
       "abstractNote": "мой тг - @denisnvm\nтг канал - @nvmdrafts\n\n0:00 — Вступление\n0:40— Ошибка \"Невозможно подтвердить личность в этой стране\"\n2:37 - Можно ли обойти блокировку\n4:45 - Почему происходит блокировка аккаунта\n6:23 - Массовое аномальное поведение пользователей на платформе\n7:26 - Нелогичность информации в профиле\n7:46 - Почта при регистрации\n8:49 - Блокировка за уже старый заблокированный аккаунт\n10:10 - IP при регистрации и последующих сессиях\n14:02 - Поведение на аккаунте\n15:40 - Итог\n\n\nо чем видео:\n● что делать если вылезает ошибка \"невозможно подтвердить личность в этой стране\"\n● как обойти блокировку в Linkedin\n● как зарегистрировать аккаунт в Linkedin так, чтобы его не заблокировали",
@@ -3142,16 +3261,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "🟩"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-16T13:28:03Z",
-      "dateModified": "2026-12-17T17:13:49Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/BSYVW63J",
       "itemID": 4254,
       "attachments": [],
@@ -3695,7 +3816,7 @@
     },
     {
       "key": "65Q5LGKD",
-      "version": 5751,
+      "version": 11079,
       "itemType": "book",
       "title": "Философия Java",
       "abstractNote": "Download Философия Java book for free from Libgen",
@@ -3718,11 +3839,14 @@
       "tags": [
         {
           "tag": "✖"
+        },
+        {
+          "tag": "🅱️"
         }
       ],
       "relations": {},
       "dateAdded": "2025-04-23T09:42:56Z",
-      "dateModified": "2026-06-01T14:52:47Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/65Q5LGKD",
       "itemID": 84,
       "attachments": [
@@ -3845,7 +3969,7 @@
     },
     {
       "key": "XUVMQ4D6",
-      "version": 9353,
+      "version": 11179,
       "itemType": "webpage",
       "title": "etechlead/token-map: TokenMap is a desktop app for treemap-based codebase analysis by tokens, size, complexity, hotspots, and refactor priority",
       "citationKey": "EtechleadTokenmapTokenMap",
@@ -3856,11 +3980,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-13T06:17:44Z",
-      "dateModified": "2026-11-13T06:17:44Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/XUVMQ4D6",
       "itemID": 3999,
       "attachments": [],
@@ -4343,7 +4470,7 @@
     },
     {
       "key": "I2GABKWN",
-      "version": 7719,
+      "version": 11129,
       "itemType": "webpage",
       "title": "a2-english-for-developers",
       "abstractNote": "Learn to Code — For Free",
@@ -4354,15 +4481,18 @@
       "creators": [],
       "tags": [
         {
-          "tag": "🟥"
+          "tag": "🟦"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-22T21:08:52Z",
-      "dateModified": "2026-06-23T06:18:35Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/I2GABKWN",
       "itemID": 3068,
       "attachments": [
@@ -4387,7 +4517,7 @@
     },
     {
       "key": "EBWF9ELE",
-      "version": 7719,
+      "version": 11129,
       "itemType": "webpage",
       "title": "python-v9 freeCodeCamp",
       "abstractNote": "Learn to Code — For Free",
@@ -4402,11 +4532,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-22T21:15:38Z",
-      "dateModified": "2026-06-23T06:18:35Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/EBWF9ELE",
       "itemID": 3070,
       "attachments": [
@@ -4480,7 +4613,7 @@
     },
     {
       "key": "5WL6P95A",
-      "version": 5773,
+      "version": 11079,
       "itemType": "blogPost",
       "title": "Заметки по книге «Философия разработки ПО»",
       "abstractNote": "Возможно, вы понимаете как писать хороший код, как придерживаться хорошего дизайна. Но структурировать эти знания не получается. Книга Джона Оустерхаута “A philosophy of software design” может помочь...",
@@ -4501,11 +4634,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-27T18:19:39Z",
-      "dateModified": "2026-06-01T14:57:28Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/5WL6P95A",
       "itemID": 1520,
       "attachments": [
@@ -4656,7 +4792,7 @@
     },
     {
       "key": "W2H39TE2",
-      "version": 5728,
+      "version": 11079,
       "itemType": "blogPost",
       "title": "Kafka за 20 минут. Ментальная модель и как с ней работать",
       "abstractNote": "Привет! Меня зовут Глеб Гончаров, и я руковожу подгруппой ИТ-инфраструктуры в СберМаркете. В работе мы широко используем Kafka как шину данных для микросервисов и не раз убедились на практике, что к...",
@@ -4680,11 +4816,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2025-09-26T10:49:39Z",
-      "dateModified": "2026-06-01T14:51:01Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/W2H39TE2",
       "itemID": 68,
       "attachments": [
@@ -4861,7 +5000,7 @@
     },
     {
       "key": "3LVJVJ78",
-      "version": 6467,
+      "version": 11129,
       "itemType": "videoRecording",
       "title": "Niklas Luhmann - Beobachter im Krähennest (eng sub)",
       "abstractNote": "Die Doku zeigt erst ein Interview mit Luhmann aus dem Jahr 1973, worin er seine Theorie in Grundzügen erläutert. Durch die gezielten Fragen von Ulrich Boehm erhält auch der Zuschauer, der sich noch nicht mit Luhmanns Theorie beschäftigt hat, einen Einblick in deren Leitgedanken. Der zweite Teil der Doku zeigt eine \"Philosophie heute\" Sendung aus dem Jahr 1989 über die Ökologie-Debatte.",
@@ -4881,11 +5020,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-17T11:50:24Z",
-      "dateModified": "2026-06-17T11:50:24Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/3LVJVJ78",
       "itemID": 2396,
       "attachments": [],
@@ -5088,7 +5230,7 @@
     },
     {
       "key": "IEIFHI6B",
-      "version": 5793,
+      "version": 11089,
       "itemType": "document",
       "title": "It отец трудоустройство",
       "citationKey": "it_otec_trudoustroystvo",
@@ -5105,11 +5247,14 @@
         },
         {
           "tag": "✖"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:00:55Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/IEIFHI6B",
       "itemID": 1865,
       "attachments": [],
@@ -5409,18 +5554,17 @@
     },
     {
       "key": "D5H9KZQE",
-      "version": 10667,
+      "version": 11219,
       "itemType": "document",
       "title": "как мы становимся заложниками результатов и теряем свой путь",
       "citationKey": "kakMyStanovimsyaZalozhnikami",
       "creators": [],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
         },
         {
-          "tag": "💎"
+          "tag": "💬"
         },
         {
           "tag": "⚛"
@@ -5428,7 +5572,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-12-18T10:53:52Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T18:00:36Z",
       "uri": "http://zotero.org/users/16981227/items/D5H9KZQE",
       "itemID": 5100,
       "attachments": [],
@@ -5440,7 +5584,7 @@
     },
     {
       "key": "PTF83PMW",
-      "version": 10667,
+      "version": 11219,
       "itemType": "blogPost",
       "title": "как наша психика ведёт к банкротству из заботы",
       "citationKey": "kakNashaPsihikaVedyotKBankrotstvu",
@@ -5453,11 +5597,10 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
         },
         {
-          "tag": "💎"
+          "tag": "💬"
         },
         {
           "tag": "⚛"
@@ -5465,7 +5608,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-12-18T10:53:52Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T18:00:36Z",
       "uri": "http://zotero.org/users/16981227/items/PTF83PMW",
       "itemID": 5101,
       "attachments": [],
@@ -5477,7 +5620,7 @@
     },
     {
       "key": "6M2TKGEP",
-      "version": 5674,
+      "version": 11079,
       "itemType": "webpage",
       "title": "Как отправлять сообщения больше 1МБ",
       "citationKey": "KakOtpravlyatSoobshcheniya",
@@ -5491,11 +5634,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2025-09-26T11:22:17Z",
-      "dateModified": "2026-06-01T14:50:45Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/6M2TKGEP",
       "itemID": 64,
       "attachments": [
@@ -5609,7 +5755,7 @@
     },
     {
       "key": "MHBPBUBL",
-      "version": 5664,
+      "version": 11079,
       "itemType": "webpage",
       "title": "Как реализована атомарная транзакция в топиках",
       "citationKey": "KakRealizovanaAtomarnaya",
@@ -5619,11 +5765,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2025-09-27T15:26:25Z",
-      "dateModified": "2026-06-01T14:50:44Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/MHBPBUBL",
       "itemID": 58,
       "attachments": [
@@ -5780,7 +5929,7 @@
     },
     {
       "key": "243HUU95",
-      "version": 8002,
+      "version": 11139,
       "itemType": "webpage",
       "title": "Sajjaad’s Substack | Substack",
       "abstractNote": "Bi-weekly tech news, advice, premium resources. Click to read Sajjaad’s Substack, by Sajjaad Khader, a Substack publication with thousands of subscribers.",
@@ -5800,11 +5949,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-30T14:37:06Z",
-      "dateModified": "2026-06-30T14:37:07Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/243HUU95",
       "itemID": 3209,
       "attachments": [
@@ -5948,7 +6100,7 @@
     },
     {
       "key": "UTPEM78C",
-      "version": 10667,
+      "version": 11219,
       "itemType": "document",
       "title": "консультация Корвин эмиграция",
       "citationKey": "konsultaciyaKorvinEmigraciya",
@@ -5958,16 +6110,15 @@
           "tag": "🟩"
         },
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
         },
         {
-          "tag": "💎"
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-18T10:53:52Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/UTPEM78C",
       "itemID": 5102,
       "attachments": [],
@@ -5979,7 +6130,7 @@
     },
     {
       "key": "HVWD7RN7",
-      "version": 10667,
+      "version": 11209,
       "itemType": "document",
       "title": "Консультация психолог Владимир",
       "citationKey": "konsultaciyaPsihologVladimir",
@@ -5989,16 +6140,15 @@
           "tag": "🟩"
         },
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
         },
         {
-          "tag": "💎"
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-18T10:53:52Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/HVWD7RN7",
       "itemID": 5098,
       "attachments": [],
@@ -6010,7 +6160,7 @@
     },
     {
       "key": "YN2RNSZQ",
-      "version": 8008,
+      "version": 11139,
       "itemType": "webpage",
       "title": "LangChain Academy",
       "citationKey": "LangChainAcademy",
@@ -6023,11 +6173,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-30T14:37:23Z",
-      "dateModified": "2026-06-30T14:37:23Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/YN2RNSZQ",
       "itemID": 3214,
       "attachments": [
@@ -6052,7 +6205,7 @@
     },
     {
       "key": "GE2K2IV4",
-      "version": 7745,
+      "version": 11129,
       "itemType": "webpage",
       "title": "Language Reactor - Chatbot",
       "citationKey": "LanguageReactorChatbot",
@@ -6063,11 +6216,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-23T16:02:38Z",
-      "dateModified": "2026-06-23T16:02:38Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/GE2K2IV4",
       "itemID": 3078,
       "attachments": [
@@ -6092,7 +6248,7 @@
     },
     {
       "key": "LCDJYSK7",
-      "version": 8007,
+      "version": 11139,
       "itemType": "webpage",
       "title": "Learn to Code Free Online - Python, JS & 15+ | Coddy.Tech",
       "abstractNote": "Learn to code for free with Coddy.Tech - interactive lessons in Python, JavaScript, SQL, and 15+ languages. Join 4M+ learners building real coding skills.",
@@ -6106,11 +6262,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-30T14:37:14Z",
-      "dateModified": "2026-06-30T14:37:14Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/LCDJYSK7",
       "itemID": 3210,
       "attachments": [
@@ -6185,7 +6344,7 @@
     },
     {
       "key": "BYBDGJCT",
-      "version": 8007,
+      "version": 11139,
       "itemType": "webpage",
       "title": "Learn R, Python & Data Science Online",
       "abstractNote": "Learn Data Science & AI from the comfort of your browser, at your own pace with DataCamp's video tutorials & coding challenges on R, Python, Statistics & more.",
@@ -6198,11 +6357,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-30T14:37:18Z",
-      "dateModified": "2026-06-30T14:37:18Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/BYBDGJCT",
       "itemID": 3212,
       "attachments": [
@@ -6227,7 +6389,7 @@
     },
     {
       "key": "BUKWM8WV",
-      "version": 9419,
+      "version": 11189,
       "itemType": "webpage",
       "title": "Лекции Станислава Дробышевского",
       "abstractNote": "Станислав Дробышевский - палеоантрополог и популяризатор науки. Автор научных и популяризаторских книг и видео. Автор научных и популяризаторских книг и виде...",
@@ -6241,11 +6403,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-01T20:39:05Z",
-      "dateModified": "2026-12-01T20:39:12Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/BUKWM8WV",
       "itemID": 4019,
       "attachments": [],
@@ -6257,7 +6422,7 @@
     },
     {
       "key": "I9G8SXYA",
-      "version": 5664,
+      "version": 11079,
       "itemType": "blogPost",
       "title": "Уровни изоляции транзакций в БД",
       "abstractNote": "В этой статье я собрал сводку базовых знаний об уровнях изолированности транзакций. Понятно, что для полного погружения нужно копать глубже, да и использование уровней отличается в зависимости от...",
@@ -6278,11 +6443,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2025-09-28T01:01:21Z",
-      "dateModified": "2026-06-01T14:50:35Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/I9G8SXYA",
       "itemID": 51,
       "attachments": [
@@ -6307,7 +6475,7 @@
     },
     {
       "key": "XTGLPB7C",
-      "version": 5644,
+      "version": 11079,
       "itemType": "blogPost",
       "title": "Описание работы контекста с бинами",
       "abstractNote": "Введение Ни для кого не секрет, что Spring Framework один из самых популярных фреймворков для приложений на языке Java. Он интегрировал в себя самые полезные и актуальные технологии, такие как i18n,...",
@@ -6329,11 +6497,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2025-10-01T19:16:17Z",
-      "dateModified": "2026-06-01T14:50:41Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/XTGLPB7C",
       "itemID": 33,
       "attachments": [
@@ -6358,7 +6529,7 @@
     },
     {
       "key": "PIM3XI3T",
-      "version": 11063,
+      "version": 11224,
       "itemType": "book",
       "title": "Почему мы существуем? Величайшая из когда-либо рассказанных историй",
       "citationKey": "lourensmaksvellkraussPochemuMySushchestvuem",
@@ -6372,11 +6543,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-27T19:05:15Z",
-      "dateModified": "2026-12-27T19:05:26Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/PIM3XI3T",
       "itemID": 5347,
       "attachments": [
@@ -6400,7 +6574,7 @@
     },
     {
       "key": "YRNG3HVR",
-      "version": 5674,
+      "version": 11079,
       "itemType": "webpage",
       "title": "Лучшие практики использования хэдеров",
       "abstractNote": "Learn how to use Kafka headers for use cases like metadata storage, routing, tracing, and more. Detail guide with code snippets included.",
@@ -6416,11 +6590,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2025-09-26T11:12:40Z",
-      "dateModified": "2026-06-01T14:50:43Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/YRNG3HVR",
       "itemID": 66,
       "attachments": [
@@ -6543,7 +6720,7 @@
     },
     {
       "key": "49P3LKSW",
-      "version": 9403,
+      "version": 11189,
       "itemType": "videoRecording",
       "title": "Делегирование для тимлида / Фёдор Борщёв (Федя и Самат)",
       "abstractNote": "2,3 тыс. просмотров  3 г. назад\n\n\n  \n  2 390 просмотров • 23 мая 2023 г.\n\n\n\n\n          \n          \n          \n          \n          \n          Приглашаем на самую крупную мультиформатную конференцию для тимлидов и руководителей не только из IT — TeamLead Conf 2025, которая пройдет 10 и 11 ноября 2025 в Москве.\n …ещё\nещё\n\n              \n\n\n\nЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    Management Channel\n    \n      28,8 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО каналеTeamLead Conf FacebookTeamLead Conf Twitter\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата23 мая 2023 г.Просмотры2 390Отметки \"Нравится\"82\n\n\n\n\n              \n\n\n            Свернуть",
@@ -6563,11 +6740,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-27T08:15:29Z",
-      "dateModified": "2026-11-27T08:15:30Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/49P3LKSW",
       "itemID": 4012,
       "attachments": [],
@@ -6627,7 +6807,7 @@
     },
     {
       "key": "Z8IGYS6X",
-      "version": 9174,
+      "version": 11169,
       "itemType": "videoRecording",
       "title": "4 РЕАЛИСТИЧНЫХ Подработки на Claude: 80 000 ₽ в Месяц по Вечерам",
       "abstractNote": "Бесплатный Тренинг «ПОЛНАЯ СХЕМА МОНЕТИЗАЦИИ НЕЙРОСЕТЕЙ»: https://t.me/+KJ2n47TlgMs2OWQy\n\n🔹 мой ТГ: https://t.me/+KJ2n47TlgMs2OWQy",
@@ -6646,16 +6826,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "🟦"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-06T08:24:28Z",
-      "dateModified": "2026-11-06T15:27:26Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/Z8IGYS6X",
       "itemID": 3864,
       "attachments": [],
@@ -6717,7 +6899,7 @@
     },
     {
       "key": "6VST45IA",
-      "version": 7743,
+      "version": 11129,
       "itemType": "computerProgram",
       "title": "michael-borck/study-buddy",
       "abstractNote": "Desktop AI tutoring app with local inference using Ollama for privacy-focused education.",
@@ -6740,6 +6922,9 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         },
         {
           "tag": "ai",
@@ -6824,7 +7009,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-06-23T16:01:58Z",
-      "dateModified": "2026-06-23T16:01:58Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/6VST45IA",
       "itemID": 3077,
       "attachments": [],
@@ -6980,7 +7165,7 @@
     },
     {
       "key": "RF77G5NW",
-      "version": 8218,
+      "version": 11149,
       "itemType": "webpage",
       "title": "muhammadiso-00 - Overview",
       "abstractNote": "Im very simple guy. muhammadiso-00 has 6 repositories available. Follow their code on GitHub.",
@@ -6994,11 +7179,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-06T10:28:32Z",
-      "dateModified": "2026-08-06T10:28:32Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/RF77G5NW",
       "itemID": 3327,
       "attachments": [
@@ -7023,7 +7211,7 @@
     },
     {
       "key": "TABMHQXT",
-      "version": 5788,
+      "version": 11089,
       "itemType": "document",
       "title": "Narcissu",
       "citationKey": "narcissu",
@@ -7040,11 +7228,14 @@
         },
         {
           "tag": "✖"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:59:46Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/TABMHQXT",
       "itemID": 1871,
       "attachments": [],
@@ -7113,7 +7304,7 @@
     },
     {
       "key": "Q6RZN4PE",
-      "version": 8984,
+      "version": 11169,
       "itemType": "webpage",
       "title": "Obsidian Vault - FAQ",
       "abstractNote": "Ответы на все вопросы по Obsidian Vault: структура системных заметок, механика Alt+P, метаданные, иерархии и советы по масштабированию.",
@@ -7127,11 +7318,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-29T14:34:31Z",
-      "dateModified": "2026-10-29T14:34:44Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/Q6RZN4PE",
       "itemID": 3766,
       "attachments": [
@@ -7297,7 +7491,7 @@
     },
     {
       "key": "SQNVP9M5",
-      "version": 0,
+      "version": 11069,
       "itemType": "videoRecording",
       "title": "ФИЗИК Семихатов: Квантовые парадоксы, Мультивселенные, Телепортация, Понять невидимое",
       "abstractNote": "😎 Подпишись на канал: https://t.ly/Ae5k\n\nПоддержите нас:\nНа Boosty (российская карта): https://boosty.to/osnovachannel\nНа Patreon (иностранная карта):   / osnovachannel  \n\nВ этом проекте мне особенно интересно говорить про вещи, которые мы не видим и не монимаем. И сегодня идеальный выпуск: говорим про микро мир, квантовую механику, мультивселенные, домик электрона, телепортацию и чему можно научиться у частиц.  Гость: физик Алексей Семихатов.\n\nОСНОВА в соцсетях:\nVK: https://vk.com/osnovachannel\nДзен: https://dzen.ru/osnovachannel\nTikTok:   / osnovachannel  \n\nКнига Алексея: https://alpinabook.ru/catalog/book-vs...\n\nСкидка 15% промокоду OSNOVA. Для применения промокода на данную книгу в статусе \"предзаказ\" напишите на shop@alpina.ru или позвоните по номеру +7 (800) 550-53-22. Мы отвечаем быстро по будням с 10 до 18.\n\n0:00 - Что такое чудо?\n1:02 - У нас в гостях физик Алексей Семихатов\n1:55 - Что такое микромир с точки зрения квантовой механики?\n4:40 - Про электрон и элементарные объекты\n6:30 -  Основные парадоксы квантового мира и чудо организации квантовой механики\n10:57 - \"Страшная штука - принцип неопределенности\"\n12:44 - \"Фундаментальные вещи нельзя объяснить через более фундаментальные\"\n14:48 - Неделимые частицы и как мы их нашли\n20:27 - \"Разобрать на атомы\" и как коллайдер работает с формулой e=mc²\n24:37 - Элементарные частицы - это массивы чисел?\n28:25 - Как масса влияет на энергию и наоборот?\n30:31 - \"Заткнись и вычисляй\". Опыт Юнга и мультивселенные электронов\n38:39 - О коте Шрёдингера и суперпозиции \n43:32 - Новая книга Алексея Михайловича \"Всё, что движется\". Почему в микромире нечеловеческие условия?\n45:11 - О границах знаний и текущем понимании физики\n50:18 - Работает ли логика в микромире?\n52:20 - Домик обитания электрона и парадокс его расположения\n57:50 - Почему некоторые частицы ненавистники себе подобных, а другие дикие коллективисты?\n1:01:12 - Галактики и другие гигантские космические объекты похожи на элементарные частицы?\n1:07:17 - Стеснительный электрон, \"заговор\" электронов и есть ли у него сознание?\n1:13:41 - \"Ученые всегда что-то не могут объяснить\"\n1:15:18 - Философы-физики и интерпретации квантовой механики\n1:18:34 - \"Все пусто, кроме вспышечного существования\". Безумные интерпретации квантовой механики\n1:21:47 - Спасибо за просмотр!\n\nПодпишись, дружище:   / vedensky   и   / vedensky",
@@ -7338,7 +7532,7 @@
     },
     {
       "key": "H556TMPW",
-      "version": 0,
+      "version": 11224,
       "itemType": "videoRecording",
       "title": "ФИЗИК Семихатов: Квантовые парадоксы, Мультивселенные, Телепортация, Понять невидимое",
       "abstractNote": "😎 Подпишись на канал: https://t.ly/Ae5k\n\nПоддержите нас:\nНа Boosty (российская карта): https://boosty.to/osnovachannel\nНа Patreon (иностранная карта):   / osnovachannel  \n\nВ этом проекте мне особенно интересно говорить про вещи, которые мы не видим и не монимаем. И сегодня идеальный выпуск: говорим про микро мир, квантовую механику, мультивселенные, домик электрона, телепортацию и чему можно научиться у частиц.  Гость: физик Алексей Семихатов.\n\nОСНОВА в соцсетях:\nVK: https://vk.com/osnovachannel\nДзен: https://dzen.ru/osnovachannel\nTikTok:   / osnovachannel  \n\nКнига Алексея: https://alpinabook.ru/catalog/book-vs...\n\nСкидка 15% промокоду OSNOVA. Для применения промокода на данную книгу в статусе \"предзаказ\" напишите на shop@alpina.ru или позвоните по номеру +7 (800) 550-53-22. Мы отвечаем быстро по будням с 10 до 18.\n\n0:00 - Что такое чудо?\n1:02 - У нас в гостях физик Алексей Семихатов\n1:55 - Что такое микромир с точки зрения квантовой механики?\n4:40 - Про электрон и элементарные объекты\n6:30 -  Основные парадоксы квантового мира и чудо организации квантовой механики\n10:57 - \"Страшная штука - принцип неопределенности\"\n12:44 - \"Фундаментальные вещи нельзя объяснить через более фундаментальные\"\n14:48 - Неделимые частицы и как мы их нашли\n20:27 - \"Разобрать на атомы\" и как коллайдер работает с формулой e=mc²\n24:37 - Элементарные частицы - это массивы чисел?\n28:25 - Как масса влияет на энергию и наоборот?\n30:31 - \"Заткнись и вычисляй\". Опыт Юнга и мультивселенные электронов\n38:39 - О коте Шрёдингера и суперпозиции \n43:32 - Новая книга Алексея Михайловича \"Всё, что движется\". Почему в микромире нечеловеческие условия?\n45:11 - О границах знаний и текущем понимании физики\n50:18 - Работает ли логика в микромире?\n52:20 - Домик обитания электрона и парадокс его расположения\n57:50 - Почему некоторые частицы ненавистники себе подобных, а другие дикие коллективисты?\n1:01:12 - Галактики и другие гигантские космические объекты похожи на элементарные частицы?\n1:07:17 - Стеснительный электрон, \"заговор\" электронов и есть ли у него сознание?\n1:13:41 - \"Ученые всегда что-то не могут объяснить\"\n1:15:18 - Философы-физики и интерпретации квантовой механики\n1:18:34 - \"Все пусто, кроме вспышечного существования\". Безумные интерпретации квантовой механики\n1:21:47 - Спасибо за просмотр!\n\nПодпишись, дружище:   / vedensky   и   / vedensky",
@@ -7358,11 +7552,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-28T19:18:13Z",
-      "dateModified": "2026-12-28T19:18:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/H556TMPW",
       "itemID": 5352,
       "attachments": [],
@@ -7374,7 +7571,7 @@
     },
     {
       "key": "CCMWE7SR",
-      "version": 0,
+      "version": 11224,
       "itemType": "videoRecording",
       "title": "СЕМИХАТОВ: Загадка времени и Микромира",
       "abstractNote": "😎 Подпишись на канал: https://t.ly/Ae5k\n\nПоддержите нас:\nНа Boosty (российская карта): https://boosty.to/osnovachannel\nНа Patreon (иностранная карта):   / osnovachannel  \n\nВ этом выпуске Алексей Семихатов: что такое красота и время с точки зрения физики, как отличить макромир от квантового и как мы познаем вселенную.\n\nОСНОВА в соцсетях:\nVK: https://vk.com/osnovachannel\nДзен: https://dzen.ru/osnovachannel\nTikTok:   / osnovachannel  \nInstagram*:   / osnovachannel  \n\n0:00 - О чём сегодняшний выпуск?\n0:58 - \"Наша оптика восприятия испорчена вселенной, в которой мы оказались\". Как мы смотрим в прошлое и что мы видим?\n8:33 - Какая она - наблюдаемая вселенная?\n13:05 - Из чего складывает знание о физике вселенной?\n15:27 - \"Мы классические и большие, а мир квантовый\". Проблемы понимания квантового мира\n19:55 - Что такое время? Время везде одинаково?\n28:13 - Как время течет на Луне? Как высчитывать на ней время?\n31:28 - Что такое \"стрела времени\"? Почему в микромире время обратимо?\n37:01 - Объясняем \"низкую энтропию\" через банку с пивом. Почему у нас есть память о прошлом, а не память о будущем\n45:21 - О расширении вселенной\n49:26 - Где проходит граница квантового и классического миров?\n1:00:15 - Про \"квантовый дарвинизм\" и состояние объектов в нашем мире\n1:06:37 - Как всё таки работает система классической физики? Что может в этой системе \"запутываться\"?\n1:09:36 - Физики и религия. \"Гамильтониан\" - и как он движет всё вперед?\n1:13:48 - \"Мы являемся и мы большие\". С какой вероятностью мы существуем?\n1:16:47 - Что для физика красота?\n1:20:28 - Природа склонна к симметрии? Физики смогут сделать красивое уравнение устройства мира?\n1:26:02 - Спасибо за просмотр!\n\nпризнан экстремистским и заблокирован на территории РФ как продукция Meta*\n**признана экстремистской организацией",
@@ -7393,11 +7590,14 @@
       "tags": [
         {
           "tag": "🟦"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-28T18:49:10Z",
-      "dateModified": "2026-12-28T19:19:13Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/CCMWE7SR",
       "itemID": 5350,
       "attachments": [],
@@ -7592,7 +7792,7 @@
     },
     {
       "key": "TEDV5STV",
-      "version": 8043,
+      "version": 11139,
       "itemType": "webpage",
       "title": "Practice Live Job Interviews - For Free",
       "abstractNote": "We match you the best practice peers and set your interviews together, including real-world interview questions, high-quality video chat, collaborative environment, and peer feedback.",
@@ -7605,11 +7805,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-07-04T12:48:12Z",
-      "dateModified": "2026-07-04T12:48:14Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/TEDV5STV",
       "itemID": 3224,
       "attachments": [
@@ -7634,7 +7837,7 @@
     },
     {
       "key": "RJ5VK4IG",
-      "version": 5654,
+      "version": 11079,
       "itemType": "webpage",
       "title": "Причины и меры избежания каскадных падений",
       "citationKey": "PrichinyMeryIzbezhaniya",
@@ -7645,11 +7848,14 @@
       "tags": [
         {
           "tag": "📥"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2025-09-28T01:54:22Z",
-      "dateModified": "2026-06-01T14:50:39Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/RJ5VK4IG",
       "itemID": 49,
       "attachments": [
@@ -7845,7 +8051,7 @@
     },
     {
       "key": "BT86IK3U",
-      "version": 7742,
+      "version": 11129,
       "itemType": "videoRecording",
       "title": "Python Full Course for Beginners",
       "abstractNote": "Master Python from scratch 🚀 No fluff—just clear, practical coding skills to kickstart your journey! \n\n🚀 Want to dive deeper?",
@@ -7865,11 +8071,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-23T14:57:32Z",
-      "dateModified": "2026-06-23T14:57:35Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/BT86IK3U",
       "itemID": 3076,
       "attachments": [],
@@ -7881,7 +8090,7 @@
     },
     {
       "key": "63WTRWZV",
-      "version": 8035,
+      "version": 11139,
       "itemType": "webpage",
       "title": "Prompt library",
       "abstractNote": "Copy-paste prompts for Claude Code, tagged by task and role.",
@@ -7895,11 +8104,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-07-04T11:14:37Z",
-      "dateModified": "2026-07-04T11:14:42Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/63WTRWZV",
       "itemID": 3220,
       "attachments": [
@@ -7975,7 +8187,7 @@
     },
     {
       "key": "52N2JYU3",
-      "version": 8028,
+      "version": 11139,
       "itemType": "webpage",
       "title": "Простое Сообщество",
       "abstractNote": "Система подборок для саморазвития. 300+ материалов о продуктивности, здоровье и обучении.",
@@ -7989,11 +8201,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-07-03T09:28:35Z",
-      "dateModified": "2026-07-03T09:28:35Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/52N2JYU3",
       "itemID": 3218,
       "attachments": [
@@ -8062,7 +8277,7 @@
     },
     {
       "key": "MVQXQDMB",
-      "version": 5790,
+      "version": 11089,
       "itemType": "document",
       "title": "@prostosocial_bot",
       "citationKey": "prostosocial_bot",
@@ -8079,11 +8294,14 @@
         },
         {
           "tag": "✖"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:00:23Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/MVQXQDMB",
       "itemID": 1851,
       "attachments": [],
@@ -8108,7 +8326,7 @@
     },
     {
       "key": "WLDC2XAT",
-      "version": 10667,
+      "version": 11209,
       "itemType": "document",
       "title": "Threads pure.writing",
       "citationKey": "purewritingThreads",
@@ -8119,10 +8337,6 @@
           "tag": "🟩"
         },
         {
-          "tag": "📥",
-          "type": 1
-        },
-        {
           "tag": "💎"
         },
         {
@@ -8131,7 +8345,7 @@
       ],
       "relations": {},
       "dateAdded": "2026-12-18T10:53:52Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/WLDC2XAT",
       "itemID": 5096,
       "attachments": [],
@@ -8239,7 +8453,7 @@
     },
     {
       "key": "QVERT3ML",
-      "version": 7969,
+      "version": 11139,
       "itemType": "webpage",
       "title": "Флибуста",
       "abstractNote": "Сайт для скачивания книг",
@@ -8251,11 +8465,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-29T20:52:05Z",
-      "dateModified": "2026-06-29T20:52:46Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/QVERT3ML",
       "itemID": 3189,
       "attachments": [
@@ -8330,7 +8547,7 @@
     },
     {
       "key": "IU3K3M3N",
-      "version": 8540,
+      "version": 11159,
       "itemType": "videoRecording",
       "title": "Абсолютно всё, что вам нужно знать о деньгах — рассказывает финансовый аналитик",
       "abstractNote": "Как понять, куда уходят ваши деньги? Как начать их откладывать? Чем акции отличаются от облигаций? Финансовый консультант Анастасия Веселко рассказывает всё о кредитах и ипотеке, инфляции и ключевой ставке, валюте, золоте и карманных деньгах для детей\n\nБольше о финансах Анастасия рассказывает в своем канале @devushkasdengami",
@@ -8352,11 +8569,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-06T08:05:01Z",
-      "dateModified": "2026-10-08T16:56:11Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/IU3K3M3N",
       "itemID": 3444,
       "attachments": [],
@@ -8565,7 +8785,7 @@
     },
     {
       "key": "C6RLG7H6",
-      "version": 9405,
+      "version": 11189,
       "itemType": "videoRecording",
       "title": "Заменил менеджеров на ИИ в переписке. Сеть суши-баров, 8 точек",
       "abstractNote": "1,2 тыс. просмотров  2 дн. назад\n\n\n  \n  1 299 просмотров • 25 нояб. 2026 г.\n\n\n\n\n          \n          \n          \n          \n          \n          Схема системы по слову СУШИ → https://t.me/septemberburned\n\n Как ИИ принимает заказы в сети суши-баров из 8 точек без менеджера: от скриншота рекламы в директе до кассы нуж …ещё\nещё\n\n              \n\n\n\nКак это было сделаноАвтодубляжЗвуковые дорожки на некоторых языках были созданы автоматически. ПодробнееЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n\n  \n  \n  \n    \n      Эпизоды\n      \n    \n  \n  \n  \n  \n  Показать все\n\n\n  \n  \n\n\n  \n    \n       \n    \n    \n  \n  \n    \n  \n    \n  \n  \n    Вступление\n    Вступление\n    0:00\n  \n\n\n  \n    Вступление\n  \n  0:00\n\n\n\n\n  \n    \n  \n  \n    Заказ по скриншоту\n    Заказ по скриншоту\n    0:52\n  \n\n\n  \n    Заказ по скриншоту\n  \n  0:52\n\n\n\n\n  \n    \n  \n  \n    ИИ знает меню\n    ИИ знает меню\n    3:53\n  \n\n\n  \n    ИИ знает меню\n  \n  3:53\n\n\n\n\n  \n    \n  \n  \n    Когда зовут человека\n    Когда зовут человека\n    4:56\n  \n\n\n  \n    Когда зовут человека\n  \n  4:56\n\n\n\n\n  \n    \n  \n  \n    Сломалась кухня\n    Сломалась кухня\n    6:10\n  \n\n\n  \n    Сломалась кухня\n  \n  6:10\n\n\n\n\n  \n    \n  \n  \n    Менеджеры и деньги\n    Менеджеры и деньги\n    6:53\n  \n\n\n  \n    Менеджеры и деньги\n  \n  6:53\n\n\n\n\n  \n    \n  \n  \n    Система целиком\n    Система целиком\n    9:23\n  \n\n\n  \n    Система целиком\n  \n  9:23\n\n\n\n\n  \n  \n    \n       \n    \n    \n  \n\n\n\n\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    s6ptember\n    \n      6,8 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО канале\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата25 нояб. 2026 г.Просмотры1 299Отметки \"Нравится\"50\n\n\n\n\n              \n\n\n            Свернуть",
@@ -8587,11 +8807,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-28T10:15:54Z",
-      "dateModified": "2026-11-29T04:41:02Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/C6RLG7H6",
       "itemID": 4013,
       "attachments": [],
@@ -8694,7 +8917,7 @@
     },
     {
       "key": "CK3NEJVH",
-      "version": 9410,
+      "version": 11189,
       "itemType": "webpage",
       "title": "Секция AI System Design | Кратко | Введение",
       "abstractNote": "Все самое необходимое для прохождения собеседования по AI System Design",
@@ -8708,11 +8931,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-30T12:02:16Z",
-      "dateModified": "2026-11-30T12:02:16Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/CK3NEJVH",
       "itemID": 4015,
       "attachments": [
@@ -8737,7 +8963,7 @@
     },
     {
       "key": "ENDDUTEQ",
-      "version": 9425,
+      "version": 11189,
       "itemType": "webpage",
       "title": "Секция AI System Design | Кратко | Введение",
       "abstractNote": "Все самое необходимое для прохождения собеседования по AI System Design",
@@ -8751,11 +8977,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-02T09:53:36Z",
-      "dateModified": "2026-12-02T09:53:38Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/ENDDUTEQ",
       "itemID": 4020,
       "attachments": [
@@ -8780,7 +9009,7 @@
     },
     {
       "key": "68CEXMNU",
-      "version": 8553,
+      "version": 11169,
       "itemType": "webpage",
       "title": "Секция System Design | Кратко | Введение",
       "abstractNote": "Все самое необходимое для прохождения собеседования по проектированию систем",
@@ -8794,11 +9023,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-10T11:17:36Z",
-      "dateModified": "2026-10-10T11:17:44Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/68CEXMNU",
       "itemID": 3452,
       "attachments": [
@@ -8911,7 +9143,7 @@
     },
     {
       "key": "WK462PFV",
-      "version": 9414,
+      "version": 11189,
       "itemType": "webpage",
       "title": "Lessons from building Claude Code: How we use skills / claude.dev Blog",
       "abstractNote": "What we learned building and scaling hundreds of skills internally at Anthropic.",
@@ -8934,11 +9166,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-01T20:20:06Z",
-      "dateModified": "2026-12-01T20:20:06Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/WK462PFV",
       "itemID": 4017,
       "attachments": [
@@ -9116,7 +9351,7 @@
     },
     {
       "key": "FPGUET7X",
-      "version": 9468,
+      "version": 11159,
       "itemType": "videoRecording",
       "title": "Dr. Stone — watch anime online free on YummyAnime",
       "abstractNote": "After five years of harboring unspoken feelings, high-schooler Taiju Ooki is finally ready to confess his love to Yuzuriha Ogawa. Just when Taiju begins his confession however, a blinding green light strikes the Earth and petrifies mankind around the world—turning every single human into stone.\n\nSeveral millennia later, Taiju awakens to find the modern world completely nonexistent, as nature has flourished in the years humanity stood still. Among a stone world of statues, Taiju encounters one other living human: his science-loving friend Senkuu, who has been active for a few months. Taiju learns that Senkuu has developed a grand scheme—to launch the complete revival of civilization with science. Taiju's brawn and Senkuu's brains combine to forge a formidable partnership, and they soon uncover a method to revive those petrified.\n\nHowever, Senkuu's master plan is threatened when his ideologies are challenged by those who awaken. All the while, the reason for mankind's petrification remains unknown.\n\n[Written by MAL Rewrite]",
@@ -9137,12 +9372,15 @@
           "tag": "🟩"
         },
         {
+          "tag": "💬"
+        },
+        {
           "tag": "🌔"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-11T06:44:36Z",
-      "dateModified": "2026-12-06T08:41:59Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/FPGUET7X",
       "itemID": 3374,
       "attachments": [
@@ -9263,7 +9501,7 @@
     },
     {
       "key": "G8TDKGYF",
-      "version": 6250,
+      "version": 11119,
       "itemType": "webpage",
       "title": "Сколько подходов в неделю тебе действительно надо?⁠⁠",
       "abstractNote": "Определяем, каким может быть достаточный тренировочный объем",
@@ -9276,11 +9514,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-16T07:28:35Z",
-      "dateModified": "2026-06-16T07:28:37Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/G8TDKGYF",
       "itemID": 2253,
       "attachments": [
@@ -9351,7 +9592,7 @@
     },
     {
       "key": "4I329KUH",
-      "version": 8567,
+      "version": 11169,
       "itemType": "webpage",
       "title": "Snowball - учет инвестиционного портфеля акций и облигаций",
       "abstractNote": "Snowball - учет инвестиций в акции, облигации и криптовалюту, учет дивидендов, календарь выплаты дивидендов, дивидендная доходность портфеля, аналитика и дивиденды компаний",
@@ -9365,11 +9606,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-16T08:50:00Z",
-      "dateModified": "2026-10-16T08:50:01Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/4I329KUH",
       "itemID": 3456,
       "attachments": [],
@@ -9381,7 +9625,7 @@
     },
     {
       "key": "CA5AWEGU",
-      "version": 8220,
+      "version": 11149,
       "itemType": "webpage",
       "title": "Muhammadiso Sobitxonov - Creative Developer Portfolio",
       "abstractNote": "Award-winning creative developer specializing in cutting-edge web development, interactive experiences, and modern UI/UX design.",
@@ -9400,11 +9644,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-06T10:28:47Z",
-      "dateModified": "2026-08-06T10:28:47Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/CA5AWEGU",
       "itemID": 3329,
       "attachments": [
@@ -9474,7 +9721,7 @@
     },
     {
       "key": "IXIJ2I3P",
-      "version": 5747,
+      "version": 11079,
       "itemType": "book",
       "title": "Spring быстро",
       "citationKey": "spilkeSpringBystro",
@@ -9491,11 +9738,14 @@
         },
         {
           "tag": "✖"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2025-09-29T17:48:03Z",
-      "dateModified": "2026-06-01T14:52:08Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/IXIJ2I3P",
       "itemID": 18,
       "attachments": [
@@ -9568,7 +9818,7 @@
     },
     {
       "key": "G84XSEFG",
-      "version": 5795,
+      "version": 11089,
       "itemType": "document",
       "title": "Spring и spring boot. Разработка облачных приложений на java федор урванов",
       "citationKey": "spring_i_spring_boot_razrabotka_oblachnyh_prilozheniy_na_java_fedor_urvanov",
@@ -9585,11 +9835,14 @@
         },
         {
           "tag": "✖"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T15:01:07Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/G84XSEFG",
       "itemID": 1887,
       "attachments": [],
@@ -9614,7 +9867,7 @@
     },
     {
       "key": "BJGGMQ6Z",
-      "version": 5780,
+      "version": 11089,
       "itemType": "document",
       "title": "Spring security в действии",
       "citationKey": "spring_security_в_действии",
@@ -9628,11 +9881,14 @@
       "tags": [
         {
           "tag": "✖"
+        },
+        {
+          "tag": "🅱️"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:59:02Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/BJGGMQ6Z",
       "itemID": 1883,
       "attachments": [],
@@ -9657,7 +9913,7 @@
     },
     {
       "key": "2BSXKSWR",
-      "version": 5779,
+      "version": 11089,
       "itemType": "document",
       "title": "Spring быстро",
       "citationKey": "spring_быстро",
@@ -9671,11 +9927,14 @@
       "tags": [
         {
           "tag": "✖"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-06-01T14:58:52Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/2BSXKSWR",
       "itemID": 1885,
       "attachments": [],
@@ -9700,7 +9959,7 @@
     },
     {
       "key": "99C55ZC2",
-      "version": 9350,
+      "version": 11179,
       "itemType": "blogPost",
       "title": "Статьи / Профиль etechlead",
       "citationKey": "StatiProfilEtechlead",
@@ -9714,11 +9973,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-13T06:17:15Z",
-      "dateModified": "2026-11-13T06:17:22Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/99C55ZC2",
       "itemID": 3997,
       "attachments": [
@@ -9793,7 +10055,7 @@
     },
     {
       "key": "J8I8HQ2Z",
-      "version": 8038,
+      "version": 11139,
       "itemType": "forumPost",
       "title": "Can someone suggest how can I get a Parkway Drive tone? As close as possible to Deep Blue (both guitar and pedal and strings) . Thanks!",
       "date": "2022-09-03T20:19:26.000Z",
@@ -9814,11 +10076,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-07-04T11:44:07Z",
-      "dateModified": "2026-07-04T11:44:07Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/J8I8HQ2Z",
       "itemID": 3222,
       "attachments": [
@@ -9949,7 +10214,7 @@
     },
     {
       "key": "LEQZA7HU",
-      "version": 8544,
+      "version": 11159,
       "itemType": "webpage",
       "title": "[SW.BAND] [Анатолий Власов] Финансовая грамотность по-американски (2020)",
       "abstractNote": "Скачивайте файлы из папки или сохраняйте к себе в Облако",
@@ -9964,11 +10229,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-08T16:56:00Z",
-      "dateModified": "2026-10-09T15:16:28Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/LEQZA7HU",
       "itemID": 3447,
       "attachments": [
@@ -9993,7 +10261,7 @@
     },
     {
       "key": "UUYTHL4M",
-      "version": 8048,
+      "version": 11149,
       "itemType": "webpage",
       "title": "System Design · Coding · Behavioral · Machine Learning Interviews",
       "abstractNote": "Ace Every Stage of Your Next Technical Interview",
@@ -10006,11 +10274,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-07-04T12:48:30Z",
-      "dateModified": "2026-07-04T12:48:30Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/UUYTHL4M",
       "itemID": 3227,
       "attachments": [
@@ -10225,7 +10496,7 @@
     },
     {
       "key": "3D38DVF3",
-      "version": 9534,
+      "version": 11199,
       "itemType": "videoRecording",
       "title": "AI Bubble: ‘We have never seen something like this’ | Ed Zitron",
       "abstractNote": "804 498 просмотров  4 дек. 2026 г.  The Tech Report\n\n\n\n          \n          \n          \n          \n          \n          “It’s two months of flat growth… I have not seen anything like that in AI.”\n\nWriter of Where’s Your Ed At and host of the Better Offline podcast Ed Zitron joins The Tech Report’s Isaac Pound to discuss OpenAI’s serious financial issues after the company reported flat growth for two straight months and has extend the timeframe on a recent funding round to attract investors meanwhile sellers of GPU compute are struggling to sell to customers.\n\n\n💰Discount link for Where's Your Ed At: https://edzitronswheresyouredatghosti... \n\n📩 Read Ed’s newsletter: https://wheresyoured.at \n🎧 Listen to Ed’s podcast: https://betteroffline.com\n\nFor more from Ed: \nBlueSky: @edzitron.com \nTwitter: @EdZitron\n\nInstagram:   / the_tech_reprt  \nFacebook: @TheTechReport“It’s two months of flat growth… I have not seen anything like that in AI.”\n\nWriter of Where’s Your Ed At and host of the Better Offline podcast Ed Zitron joins The Tech Report’s Isaac Pound to discuss OpenAI’s serious financial issues after the company reported flat growth for two straight months and has extend the timeframe on a recent funding round to a …ещё\nещё\n\n              \n\n\n\nКак это было сделаноАвтодубляжЗвуковые дорожки на некоторых языках были созданы автоматически. ПодробнееЗадавайте вопросыУзнавайте больше по теме видео и не толькоЗадать вопросы\n  Другие выпуски подкаста\n\n\n  \n  \n    \n    162 серии\n    \n162 серии\n\n  \n\n\n  \n    The Tech Report\n  \n  The Tech Report\n  \n\n\n\n\n\n  Расшифровка видео\n\n\n  Расшифровка позволяет быстро находить в видео нужную информацию.\n\n\n  Показать текст видео\n\n\n\n  \n\n\n  \n  \n    The Tech Report\n    \n      150 тыс. подписчиков\n    \n  \n\n\n  \n    \n       \n    \n  \n  \n    ВидеоО канале\n  \n  \n    \n       \n    \n  \n\n\n\n\n  \n  \n    \n      \n    \n    \n      \n    \n  \n\n\n\nСведения о видеоДата4 дек. 2026 г.Просмотры804 498Отметки \"Нравится\"10 628\n\n\n\n\n              \n\n\n            Свернуть",
@@ -10246,11 +10517,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-07T01:17:39Z",
-      "dateModified": "2026-12-07T01:17:39Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/3D38DVF3",
       "itemID": 4108,
       "attachments": [],
@@ -10308,7 +10582,7 @@
     },
     {
       "key": "S2K69IM7",
-      "version": 8308,
+      "version": 11159,
       "itemType": "videoRecording",
       "title": "The Tunnel to Summer, the Exit of Goodbyes — watch anime online free on YummyAnime",
       "abstractNote": "Kaoru Touno's family is falling apart. After the death of a sibling and his parents' divorce, he no longer feels any peace at home. Following a heated confrontation with his father, Kaoru runs out of his house and finds himself before a mysterious tunnel, which pulls him in. Bewildered by what he sees inside, he rushes to the exit, picking up a bird that looks identical to his deceased pet on his way out.\n\nUpon emerging outside, Kaoru realizes that, despite him spending just a few minutes inside the tunnel, an entire week has passed. The bizarre experience leads him to remember the rumors of \"Urashima Tunnel\"—a passage that grants wishes in exchange for one's lifespan. Given the resurrection of his pet bird, Kaoru cannot help but wonder if another visit can help fix his messed up life.\n\nHowever, when he returns to the entrance of the mysterious tunnel, Kaoru realizes that he has been followed by Anzu Hanashiro, a new transfer student in his class. She also knows about the rumors and asks him to help her with an experiment—it turns out that she, too, has a wish that only the tunnel can grant.\n\n[Written by MAL Rewrite]",
@@ -10328,11 +10602,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-11T06:43:47Z",
-      "dateModified": "2026-08-11T06:43:48Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/S2K69IM7",
       "itemID": 3372,
       "attachments": [
@@ -10357,7 +10634,7 @@
     },
     {
       "key": "VJPA6RZ8",
-      "version": 10658,
+      "version": 11169,
       "itemType": "videoRecording",
       "title": "10 главных AI трендов, которые нельзя упустить: чему учиться и на что не тратить время в эпоху ИИ",
       "abstractNote": "Чему учиться в эпоху ИИ, чтобы не потратить годы на навыки, которые скоро потеряют ценность? Разбираем 10 главных трендов искусственного интеллекта: что развивать человеку сегодня, чтобы использовать изменения ИИ себе в плюс, а не догонять их завтра. Какие AI-навыки будут нужны дальше и на что больше не стоит тратить время.",
@@ -10376,16 +10653,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "🟩"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-20T05:04:53Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/VJPA6RZ8",
       "itemID": 3621,
       "attachments": [],
@@ -10397,7 +10676,7 @@
     },
     {
       "key": "QRU3YDUN",
-      "version": 10667,
+      "version": 11209,
       "itemType": "document",
       "title": "Транскрибация видео",
       "citationKey": "transkribaciyaVideo",
@@ -10409,11 +10688,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-18T10:53:52Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/QRU3YDUN",
       "itemID": 5099,
       "attachments": [],
@@ -10561,7 +10843,7 @@
     },
     {
       "key": "UVLBXRSZ",
-      "version": 8060,
+      "version": 11149,
       "itemType": "videoRecording",
       "title": "Сделай это заранее, даже если не планируешь эмигрировать",
       "abstractNote": "Телеграм-канал про Уругвай: https://t.me/vadim_from_uru\n\nОсенью 2022 года я экстренно эмигрировал из России, хотя всего за пару дней до этого был в полной уверенности, что несмотря ни на что планирую и дальше оставаться на Родине. Увы, обстоятельства порой меняются самым непредсказуемым образом, и то, что",
@@ -10581,11 +10863,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-07-13T15:41:08Z",
-      "dateModified": "2026-07-13T15:41:13Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/UVLBXRSZ",
       "itemID": 3233,
       "attachments": [],
@@ -10597,7 +10882,7 @@
     },
     {
       "key": "LD6RPNWG",
-      "version": 7719,
+      "version": 11129,
       "itemType": "videoRecording",
       "title": "Полная Дорожная Карта AI-инженера за 10 минут (с нуля)",
       "abstractNote": "🧠 Напиши кодовое слово «УДАЛЕНКА» нашему менеджеру в течении 5-ти минут, и получи бесплатный разбор своего уровня и роудмап по трудоустройству в зарубежную компанию от реального эксперта-удаленщика: https://t.me/m/RLY1YX0HYjli\n\n🔑 Обучение программированию с нуля под ключ: https://offer.gernar.ru/?utm_source=y...",
@@ -10615,16 +10900,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "🟩"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-22T20:45:12Z",
-      "dateModified": "2026-06-23T06:18:35Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/LD6RPNWG",
       "itemID": 3067,
       "attachments": [],
@@ -10636,7 +10923,7 @@
     },
     {
       "key": "SLSLEFS4",
-      "version": 9358,
+      "version": 11179,
       "itemType": "webpage",
       "title": "Embeddings and Vector Databases",
       "abstractNote": "Convert text to vectors with Ollama embeddings. Store them in PostgreSQL (pgvector) with HNSW indexes for persistent, scalable similarity search.",
@@ -10657,11 +10944,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-25T10:26:01Z",
-      "dateModified": "2026-11-25T10:26:02Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/SLSLEFS4",
       "itemID": 4002,
       "attachments": [
@@ -10736,7 +11026,7 @@
     },
     {
       "key": "Y4W5U893",
-      "version": 9331,
+      "version": 11169,
       "itemType": "videoRecording",
       "title": "Я полностью автоматизировал монтаж в Claude: вся система пошагово",
       "abstractNote": "Монтаж в Claude с нуля: ни одной склейки руками — всё порезал Claude.\n\nВ этом видео с нуля ставим Claude на ваш компьютер и монтируем ваш первый ролик. Пять шагов: тариф, программа, папка для файлов, съёмка, первый монтаж. И три поломки, на которых новички обычно застревают, — с тем, как их обойти. Программировать не придётся.\n\nПромт, которым Claude смонтировал дубль из начала выпуска, таблица ошибок «что написать Claude», чек-лист установки и как подключить Claude к DaVinci — бот пришлёт бесплатно:\nhttps://t.me/AI_Creators_club_bot?sta...\nЕсли удобнее MAX — тот же бот там: https://max.ru/id692700697458_bot?sta...\nВлог из Китая, который собрал Claude: https://youtu.be/XCw8_xhoSNU\n\nГлавы:\n00:00 Сырой дубль и что сделал Claude\n00:28 План: пять шагов\n00:56 Как Claude вообще монтирует\n01:50 Влог из Китая: 115 сырых файлов\n02:21 Шаг 1. Тариф\n02:55 Шаг 2. Программа и вкладка Code\n03:24 Шаг 3. Папка для файлов\n03:55 Поломка №1: Claude не видит папку\n04:27 Первое сообщение\n05:10 Поломка №2: ошибка при установке\n05:32 Шаг 4. Как снимать, чтобы нейронка не сломала ролик\n06:46 Шаг 5. Первый монтаж\n07:51 Поломка №3: «готово» — не значит готово\n08:52 Длинное видео\n09:15 Можно ли с телефона\n09:39 Какой нужен компьютер\n09:52 Свой стиль монтажа + бот\n10:27 Коротко: весь путь\n10:47 Следующее видео\n\nЧто упоминается в выпуске:\n— Claude — программа для компьютера, вкладка Code (тариф Pro и выше)\n— Whisper и GigaAM — расшифровка речи по словам (бесплатно, на компьютере)\n— ffmpeg — резка видео (бесплатно)\n— DaVinci Resolve — монтажная программа\n\nМои соцсети:\nTelegram: https://t.me/neuro_ver\nInstagram*: https://www.instagram.com/neuro_ver\nTikTok: https://www.tiktok.com/@neuro_ver\nБез VPN:\nВК: https://vk.com/neuro_ver\nMAX: https://max.ru/channel_neuro_ver\n\nСотрудничество: https://t.me/AI_CLUB_SUPPORT\nNEUROVER — российский ИИ-агрегатор, оплата в рублях, без ограничений: https://neurover.io\n\n*Instagram принадлежит компании Meta, признанной экстремистской и запрещённой в РФ.",
@@ -10760,11 +11050,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-09T15:30:32Z",
-      "dateModified": "2026-11-11T10:48:43Z",
+      "dateModified": "2026-12-29T17:56:53Z",
       "uri": "http://zotero.org/users/16981227/items/Y4W5U893",
       "itemID": 3991,
       "attachments": [],
@@ -10953,7 +11246,7 @@
     },
     {
       "key": "5DBK8MJU",
-      "version": 8792,
+      "version": 11169,
       "itemType": "videoRecording",
       "title": "Как реально работает GPT. Разрушаем мифы блогеров. Часть 1.",
       "abstractNote": "Часть 1. Введение в концепцию GPT, как трансформер был задуман Google концептуально\nСледующая часть    • Часть 2. Превращаем слова в вектора для GPT  \nЕсли что непонятно, то вопросы можно задать тут https://t.me/turboproject",
@@ -10971,16 +11264,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "🟦"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-23T17:56:11Z",
-      "dateModified": "2026-10-26T11:45:08Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/5DBK8MJU",
       "itemID": 3622,
       "attachments": [],
@@ -11093,7 +11388,7 @@
     },
     {
       "key": "5NKLQKTD",
-      "version": 9400,
+      "version": 11179,
       "itemType": "webpage",
       "title": "When to use what model · Introduction to evals · Claude Academy",
       "abstractNote": "When to use what model — Introduction to evals on Claude Academy",
@@ -11107,11 +11402,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-26T08:14:00Z",
-      "dateModified": "2026-11-26T08:14:00Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/5NKLQKTD",
       "itemID": 4010,
       "attachments": [
@@ -11182,7 +11480,7 @@
     },
     {
       "key": "KCDW56VW",
-      "version": 6111,
+      "version": 11119,
       "itemType": "computerProgram",
       "title": "DeepTutor: Towards Agentic Personalized Tutoring",
       "abstractNote": "DeepTutor: Agent-native, Open-sourced Personalized Tutoring. https://deeptutor.info/.",
@@ -11236,11 +11534,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-10T18:13:51Z",
-      "dateModified": "2026-06-10T18:13:51Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/KCDW56VW",
       "itemID": 2191,
       "attachments": [],
@@ -11303,7 +11604,7 @@
     },
     {
       "key": "LLE6BI7V",
-      "version": 6255,
+      "version": 11119,
       "itemType": "book",
       "title": "Происхождение и развитие сознания",
       "citationKey": "zotero-item-2255",
@@ -11317,11 +11618,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "🅱️"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-16T08:55:03Z",
-      "dateModified": "2026-06-16T08:55:25Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/LLE6BI7V",
       "itemID": 2255,
       "attachments": [
@@ -11345,7 +11649,7 @@
     },
     {
       "key": "QME2VA9X",
-      "version": 10816,
+      "version": 11129,
       "itemType": "book",
       "title": "Как делать полезные заметки",
       "citationKey": "zotero-item-2307",
@@ -11362,11 +11666,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-17T10:29:53Z",
-      "dateModified": "2026-12-22T15:37:29Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/QME2VA9X",
       "itemID": 2307,
       "attachments": [
@@ -11442,7 +11749,7 @@
     },
     {
       "key": "3GFMDUV9",
-      "version": 10658,
+      "version": 11139,
       "itemType": "book",
       "title": "Пять элементов эффективного мышления",
       "citationKey": "zotero-item-3187",
@@ -11464,11 +11771,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-06-29T20:37:17Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/3GFMDUV9",
       "itemID": 3187,
       "attachments": [
@@ -11492,7 +11802,7 @@
     },
     {
       "key": "JDJJ9XK6",
-      "version": 8068,
+      "version": 11149,
       "itemType": "book",
       "title": "Теория Решения Изобретательских Задач",
       "citationKey": "zotero-item-3235",
@@ -11506,11 +11816,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-07-18T06:42:06Z",
-      "dateModified": "2026-07-18T06:42:36Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/JDJJ9XK6",
       "itemID": 3235,
       "attachments": [],
@@ -11522,7 +11835,7 @@
     },
     {
       "key": "Y4TNT6UC",
-      "version": 10658,
+      "version": 11149,
       "itemType": "book",
       "title": "Deep work",
       "citationKey": "zotero-item-3236",
@@ -11534,15 +11847,18 @@
       ],
       "tags": [
         {
-          "tag": "🟦"
+          "tag": "🟩"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-02T09:34:18Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/Y4TNT6UC",
       "itemID": 3236,
       "attachments": [
@@ -11566,7 +11882,7 @@
     },
     {
       "key": "NW8N3FQW",
-      "version": 8202,
+      "version": 11149,
       "itemType": "book",
       "title": "Код Таланта",
       "citationKey": "zotero-item-3316",
@@ -11580,11 +11896,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-05T15:07:37Z",
-      "dateModified": "2026-08-05T15:07:49Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/NW8N3FQW",
       "itemID": 3316,
       "attachments": [],
@@ -11596,7 +11915,7 @@
     },
     {
       "key": "4JBYS6BC",
-      "version": 10658,
+      "version": 11159,
       "itemType": "book",
       "title": "Как привести дела в порядок",
       "citationKey": "zotero-item-3386",
@@ -11608,16 +11927,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "🟦"
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-08-29T06:52:12Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/4JBYS6BC",
       "itemID": 3386,
       "attachments": [
@@ -11641,7 +11962,7 @@
     },
     {
       "key": "FV7BTCIB",
-      "version": 10658,
+      "version": 11169,
       "itemType": "book",
       "title": "Стратегия без иллюзий: Как управлять своей жизнью, чтобы обрести устойчивость и достигать большего в условиях перемен",
       "citationKey": "zotero-item-3454",
@@ -11655,16 +11976,18 @@
       ],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
         },
         {
-          "tag": "💎"
+          "tag": "📢"
+        },
+        {
+          "tag": "⚛"
         }
       ],
       "relations": {},
       "dateAdded": "2026-10-16T08:39:23Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/FV7BTCIB",
       "itemID": 3454,
       "attachments": [
@@ -11699,7 +12022,7 @@
     },
     {
       "key": "NWXGC9GH",
-      "version": 10667,
+      "version": 11169,
       "itemType": "videoRecording",
       "title": "AI dev конференция",
       "citationKey": "zotero-item-3992",
@@ -11707,16 +12030,18 @@
       "creators": [],
       "tags": [
         {
-          "tag": "📥",
-          "type": 1
+          "tag": "💎"
         },
         {
-          "tag": "💎"
+          "tag": "👓"
+        },
+        {
+          "tag": "⚛"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-11T10:49:07Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/NWXGC9GH",
       "itemID": 3992,
       "attachments": [],
@@ -11728,7 +12053,7 @@
     },
     {
       "key": "LLJPR2JZ",
-      "version": 9413,
+      "version": 11189,
       "itemType": "blogPost",
       "citationKey": "zotero-item-4014",
       "url": "https://t.me/sd_interview/54",
@@ -11737,11 +12062,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-11-30T12:01:34Z",
-      "dateModified": "2026-11-30T12:01:41Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/LLJPR2JZ",
       "itemID": 4014,
       "attachments": [],
@@ -11753,7 +12081,7 @@
     },
     {
       "key": "H7UL79IB",
-      "version": 9463,
+      "version": 11189,
       "itemType": "book",
       "title": "SPQR: История Древнего Рима",
       "citationKey": "zotero-item-4045",
@@ -11767,11 +12095,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-06T08:35:28Z",
-      "dateModified": "2026-12-06T08:40:12Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/H7UL79IB",
       "itemID": 4045,
       "attachments": [],
@@ -11783,7 +12114,7 @@
     },
     {
       "key": "JWFC8ELH",
-      "version": 9469,
+      "version": 11199,
       "itemType": "book",
       "title": "Sapiens: Краткая история человечества",
       "citationKey": "zotero-item-4046",
@@ -11796,11 +12127,14 @@
       "tags": [
         {
           "tag": "🟦"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-06T08:40:13Z",
-      "dateModified": "2026-12-06T08:42:14Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/JWFC8ELH",
       "itemID": 4046,
       "attachments": [],
@@ -11812,7 +12146,7 @@
     },
     {
       "key": "L5P8Y2TF",
-      "version": 9466,
+      "version": 11199,
       "itemType": "book",
       "title": "21 урок для XXI века",
       "citationKey": "zotero-item-4047",
@@ -11826,11 +12160,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-06T08:41:26Z",
-      "dateModified": "2026-12-06T08:41:32Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/L5P8Y2TF",
       "itemID": 4047,
       "attachments": [],
@@ -11842,7 +12179,7 @@
     },
     {
       "key": "2NC4VRQA",
-      "version": 9470,
+      "version": 11199,
       "itemType": "book",
       "title": "Homo Deus: Краткая история завтрашнего дня",
       "citationKey": "zotero-item-4048",
@@ -11856,11 +12193,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-06T08:43:15Z",
-      "dateModified": "2026-12-06T08:43:21Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/2NC4VRQA",
       "itemID": 4048,
       "attachments": [],
@@ -11872,7 +12212,7 @@
     },
     {
       "key": "9FV4ZQTY",
-      "version": 9637,
+      "version": 11199,
       "itemType": "book",
       "title": "Долг. Гребер",
       "citationKey": "zotero-item-4203",
@@ -11881,11 +12221,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-13T21:09:38Z",
-      "dateModified": "2026-12-13T21:13:33Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/9FV4ZQTY",
       "itemID": 4203,
       "attachments": [],
@@ -11897,7 +12240,7 @@
     },
     {
       "key": "VEZKDSZZ",
-      "version": 9636,
+      "version": 11199,
       "itemType": "book",
       "title": "Экономикс. Г Менкью",
       "citationKey": "zotero-item-4204",
@@ -11906,11 +12249,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "🅱️"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-13T21:12:34Z",
-      "dateModified": "2026-12-13T21:13:22Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/VEZKDSZZ",
       "itemID": 4204,
       "attachments": [],
@@ -11922,7 +12268,7 @@
     },
     {
       "key": "DN3NKRJL",
-      "version": 9641,
+      "version": 11199,
       "itemType": "book",
       "title": "Гибель империи. Уроки для современной России. Гайдар",
       "citationKey": "zotero-item-4205",
@@ -11931,11 +12277,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "🅱️"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-13T21:13:45Z",
-      "dateModified": "2026-12-13T21:13:49Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/DN3NKRJL",
       "itemID": 4205,
       "attachments": [],
@@ -11947,7 +12296,7 @@
     },
     {
       "key": "8H6P5BGQ",
-      "version": 9640,
+      "version": 11199,
       "itemType": "book",
       "title": "Большие долговые кризисы. Принципы преодоления. Далио",
       "citationKey": "zotero-item-4206",
@@ -11956,11 +12305,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-13T21:14:05Z",
-      "dateModified": "2026-12-13T21:14:08Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/8H6P5BGQ",
       "itemID": 4206,
       "attachments": [],
@@ -11972,7 +12324,7 @@
     },
     {
       "key": "8XYB9QF4",
-      "version": 9643,
+      "version": 11199,
       "itemType": "book",
       "title": "Восхождение денег. Фергюсон",
       "citationKey": "zotero-item-4207",
@@ -11981,11 +12333,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-13T21:14:39Z",
-      "dateModified": "2026-12-13T21:14:41Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/8XYB9QF4",
       "itemID": 4207,
       "attachments": [],
@@ -11997,7 +12352,7 @@
     },
     {
       "key": "ZLXUXADQ",
-      "version": 9680,
+      "version": 11209,
       "itemType": "book",
       "title": "Гид HBR. Управление проектами",
       "citationKey": "zotero-item-4243",
@@ -12006,11 +12361,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-14T07:25:00Z",
-      "dateModified": "2026-12-14T07:25:04Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/ZLXUXADQ",
       "itemID": 4243,
       "attachments": [],
@@ -12022,7 +12380,7 @@
     },
     {
       "key": "VTAZLLRE",
-      "version": 9691,
+      "version": 11209,
       "itemType": "book",
       "title": "Суперобучение. 9 принципов самоообразования",
       "citationKey": "zotero-item-4252",
@@ -12036,11 +12394,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-15T20:35:25Z",
-      "dateModified": "2026-12-15T20:36:08Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/VTAZLLRE",
       "itemID": 4252,
       "attachments": [],
@@ -12052,7 +12413,7 @@
     },
     {
       "key": "GU4JSISJ",
-      "version": 10487,
+      "version": 11209,
       "itemType": "book",
       "title": "Джедайские техники",
       "citationKey": "zotero-item-5024",
@@ -12066,11 +12427,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-16T18:38:23Z",
-      "dateModified": "2026-12-16T18:38:36Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/GU4JSISJ",
       "itemID": 5024,
       "attachments": [],
@@ -12082,7 +12446,7 @@
     },
     {
       "key": "QIYUPMRK",
-      "version": 10567,
+      "version": 11209,
       "itemType": "book",
       "title": "Книга решений. 50 моделей стратегического мышления",
       "citationKey": "zotero-item-5084",
@@ -12100,11 +12464,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-17T18:42:14Z",
-      "dateModified": "2026-12-17T18:43:03Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/QIYUPMRK",
       "itemID": 5084,
       "attachments": [],
@@ -12116,7 +12483,7 @@
     },
     {
       "key": "ABD9DZVZ",
-      "version": 11045,
+      "version": 11219,
       "itemType": "book",
       "title": "Опыты",
       "citationKey": "zotero-item-5339",
@@ -12130,11 +12497,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-25T12:28:49Z",
-      "dateModified": "2026-12-25T12:28:54Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/ABD9DZVZ",
       "itemID": 5339,
       "attachments": [
@@ -12158,7 +12528,7 @@
     },
     {
       "key": "5F538YH8",
-      "version": 11049,
+      "version": 11219,
       "itemType": "film",
       "title": "Гонки „Пушечное ядро“",
       "citationKey": "zotero-item-5341",
@@ -12167,11 +12537,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-25T12:35:34Z",
-      "dateModified": "2026-12-25T12:35:37Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/5F538YH8",
       "itemID": 5341,
       "attachments": [],
@@ -12183,7 +12556,7 @@
     },
     {
       "key": "CNJQ9M2Q",
-      "version": 11054,
+      "version": 11219,
       "itemType": "film",
       "title": "Mr Robot",
       "citationKey": "zotero-item-5343",
@@ -12192,11 +12565,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-27T18:24:12Z",
-      "dateModified": "2026-12-27T18:24:18Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/CNJQ9M2Q",
       "itemID": 5343,
       "attachments": [],
@@ -12208,7 +12584,7 @@
     },
     {
       "key": "UHU8KHKB",
-      "version": 11056,
+      "version": 11219,
       "itemType": "film",
       "title": "Hidden Figures",
       "citationKey": "zotero-item-5344",
@@ -12217,11 +12593,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-27T18:26:54Z",
-      "dateModified": "2026-12-27T18:27:00Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/UHU8KHKB",
       "itemID": 5344,
       "attachments": [],
@@ -12233,7 +12612,7 @@
     },
     {
       "key": "AN2MXC3J",
-      "version": 11059,
+      "version": 11224,
       "itemType": "book",
       "title": "Всё из ничего: Как возникла Вселенная",
       "citationKey": "zotero-item-5345",
@@ -12247,11 +12626,14 @@
         {
           "tag": "📥",
           "type": 1
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-12-27T19:04:05Z",
-      "dateModified": "2026-12-27T19:04:15Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/AN2MXC3J",
       "itemID": 5345,
       "attachments": [
@@ -12428,7 +12810,7 @@
     },
     {
       "key": "F9X3DK7J",
-      "version": 10598,
+      "version": 11089,
       "itemType": "document",
       "title": "Во что превращаются различные LockModeType в разных бд eng",
       "citationKey": "во_что_превращаются_различные_lockmodetype_в_разных_бд_eng",
@@ -12445,11 +12827,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/F9X3DK7J",
       "itemID": 1921,
       "attachments": [],
@@ -12474,7 +12859,7 @@
     },
     {
       "key": "FNZC3AYQ",
-      "version": 10658,
+      "version": 11119,
       "itemType": "journalArticle",
       "title": "Вопросы и ответы к интервью Java разработчика",
       "citationKey": "вопросы_и_ответы_к_интервью_java_разработчика",
@@ -12492,11 +12877,14 @@
         },
         {
           "tag": "✖"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T13:10:51Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/FNZC3AYQ",
       "itemID": 2043,
       "attachments": [],
@@ -12671,7 +13059,7 @@
     },
     {
       "key": "7RNWA9GZ",
-      "version": 10598,
+      "version": 11089,
       "itemType": "document",
       "title": "Все способы разрешения N + 1",
       "citationKey": "все_способы_разрешения_n_1",
@@ -12688,11 +13076,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/7RNWA9GZ",
       "itemID": 1929,
       "attachments": [],
@@ -12816,7 +13207,7 @@
     },
     {
       "key": "NC73TC6E",
-      "version": 10608,
+      "version": 11089,
       "itemType": "document",
       "title": "Демонстрация блокировок во время создания индекса",
       "citationKey": "демонстрация_блокировок_во_время_создания_индекса",
@@ -12833,11 +13224,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/NC73TC6E",
       "itemID": 1935,
       "attachments": [],
@@ -12862,7 +13256,7 @@
     },
     {
       "key": "9G5M7V3Y",
-      "version": 10608,
+      "version": 11089,
       "itemType": "document",
       "title": "Демонстрация работы LATERAL",
       "citationKey": "демонстрация_работы_lateral",
@@ -12879,11 +13273,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/9G5M7V3Y",
       "itemID": 1937,
       "attachments": [],
@@ -12908,7 +13305,7 @@
     },
     {
       "key": "37KY9QB5",
-      "version": 10608,
+      "version": 11099,
       "itemType": "document",
       "title": "Демонстрация работы разных propagation",
       "citationKey": "демонстрация_работы_разных_propagation",
@@ -12925,11 +13322,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/37KY9QB5",
       "itemID": 1939,
       "attachments": [],
@@ -12954,7 +13354,7 @@
     },
     {
       "key": "5BBLLVT3",
-      "version": 10608,
+      "version": 11099,
       "itemType": "document",
       "title": "Доклад евгения борисова про spring boot",
       "citationKey": "доклад_евгения_борисова_про_spring_boot",
@@ -12971,11 +13371,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/5BBLLVT3",
       "itemID": 1941,
       "attachments": [],
@@ -13494,7 +13897,7 @@
     },
     {
       "key": "SUKVSLYH",
-      "version": 10618,
+      "version": 11099,
       "itemType": "document",
       "title": "Как и какие классы обрабатывают код внутри Transactional",
       "citationKey": "как_и_какие_классы_обрабатывают_код_внутри_transactional",
@@ -13511,11 +13914,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/SUKVSLYH",
       "itemID": 1963,
       "attachments": [],
@@ -13540,7 +13946,7 @@
     },
     {
       "key": "K66KPFNM",
-      "version": 10618,
+      "version": 11099,
       "itemType": "document",
       "title": "Как посмотреть блокировки",
       "citationKey": "как_посмотреть_блокировки",
@@ -13557,11 +13963,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/K66KPFNM",
       "itemID": 1965,
       "attachments": [],
@@ -13586,7 +13995,7 @@
     },
     {
       "key": "CRN5SUVP",
-      "version": 10618,
+      "version": 11099,
       "itemType": "document",
       "title": "Как происходит индексирование и выборка по индексу",
       "citationKey": "как_происходит_индексирование_и_выборка_по_индексу",
@@ -13603,11 +14012,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/CRN5SUVP",
       "itemID": 1967,
       "attachments": [],
@@ -13632,7 +14044,7 @@
     },
     {
       "key": "9MTZV7NX",
-      "version": 10618,
+      "version": 11099,
       "itemType": "document",
       "title": "Как сделать распределенные транзакции через Transactional (eng)",
       "citationKey": "как_сделать_распределенные_транзакции_через_transactional_eng",
@@ -13649,11 +14061,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/9MTZV7NX",
       "itemID": 1969,
       "attachments": [],
@@ -13678,7 +14093,7 @@
     },
     {
       "key": "CRQHK4ZY",
-      "version": 10618,
+      "version": 11099,
       "itemType": "document",
       "title": "Как создать свой стартер",
       "citationKey": "как_создать_свой_стартер",
@@ -13695,11 +14110,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/CRQHK4ZY",
       "itemID": 1971,
       "attachments": [],
@@ -13923,7 +14341,7 @@
     },
     {
       "key": "E2W4KFWY",
-      "version": 10628,
+      "version": 11099,
       "itemType": "document",
       "title": "Лучший гайд по kafka для начинающих за 1 час",
       "citationKey": "лучший_гайд_по_kafka_для_начинающих_за_1_час",
@@ -13941,11 +14359,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/E2W4KFWY",
       "itemID": 1981,
       "attachments": [],
@@ -14020,7 +14441,7 @@
     },
     {
       "key": "VXGEGIPM",
-      "version": 10628,
+      "version": 11099,
       "itemType": "document",
       "title": "Много материалов про блокировки eng",
       "citationKey": "много_материалов_про_блокировки_eng",
@@ -14037,11 +14458,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/VXGEGIPM",
       "itemID": 1985,
       "attachments": [],
@@ -14066,7 +14490,7 @@
     },
     {
       "key": "JLHV54MM",
-      "version": 10628,
+      "version": 11099,
       "itemType": "document",
       "title": "Мозг освобожденный",
       "citationKey": "мозг_освобожденный",
@@ -14080,15 +14504,18 @@
       ],
       "tags": [
         {
+          "tag": "🟥"
+        },
+        {
           "tag": "💎"
         },
         {
-          "tag": "✖"
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T18:00:37Z",
       "uri": "http://zotero.org/users/16981227/items/JLHV54MM",
       "itemID": 1987,
       "attachments": [],
@@ -14113,7 +14540,7 @@
     },
     {
       "key": "FNBE8TSW",
-      "version": 10628,
+      "version": 11109,
       "itemType": "document",
       "title": "Наглядно про CompletableFuture",
       "citationKey": "наглядно_про_completablefuture",
@@ -14130,11 +14557,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/FNBE8TSW",
       "itemID": 1989,
       "attachments": [],
@@ -14159,7 +14589,7 @@
     },
     {
       "key": "ZUNPAAX7",
-      "version": 10628,
+      "version": 11109,
       "itemType": "document",
       "title": "Наглядно про операции stream API",
       "citationKey": "наглядно_про_операции_stream_api",
@@ -14176,11 +14606,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "💬"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/ZUNPAAX7",
       "itemID": 1991,
       "attachments": [],
@@ -14305,7 +14738,7 @@
     },
     {
       "key": "WV8S624M",
-      "version": 10638,
+      "version": 11109,
       "itemType": "document",
       "title": "Нюансы работы и выбора экзекьюторов",
       "citationKey": "нюансы_работы_и_выбора_экзекьюторов",
@@ -14322,11 +14755,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:11Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/WV8S624M",
       "itemID": 1995,
       "attachments": [],
@@ -14401,7 +14837,7 @@
     },
     {
       "key": "V6MRBYNE",
-      "version": 10638,
+      "version": 11109,
       "itemType": "document",
       "title": "Пересказ английской документации по Transactional с примерами",
       "citationKey": "пересказ_английской_документации_по_transactional_с_примерами",
@@ -14418,11 +14854,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/V6MRBYNE",
       "itemID": 1999,
       "attachments": [],
@@ -14447,7 +14886,7 @@
     },
     {
       "key": "9M9XIKHK",
-      "version": 10638,
+      "version": 11109,
       "itemType": "document",
       "title": "Подробно про блокировки часть 1",
       "citationKey": "подробно_про_блокировки_часть_1",
@@ -14464,11 +14903,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/9M9XIKHK",
       "itemID": 2001,
       "attachments": [],
@@ -14493,7 +14935,7 @@
     },
     {
       "key": "H9AJWY85",
-      "version": 10638,
+      "version": 11109,
       "itemType": "document",
       "title": "Подробно про блокировки часть 2",
       "citationKey": "подробно_про_блокировки_часть_2",
@@ -14510,11 +14952,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/H9AJWY85",
       "itemID": 2003,
       "attachments": [],
@@ -14539,7 +14984,7 @@
     },
     {
       "key": "HNKGSCXE",
-      "version": 10638,
+      "version": 11109,
       "itemType": "document",
       "title": "Подробное объяснение механизма работы Transactional (eng)",
       "citationKey": "подробное_объяснение_механизма_работы_transactional_eng",
@@ -14556,11 +15001,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/HNKGSCXE",
       "itemID": 2005,
       "attachments": [],
@@ -14585,7 +15033,7 @@
     },
     {
       "key": "ZIYM5FA8",
-      "version": 10638,
+      "version": 11109,
       "itemType": "document",
       "title": "Полезный паттерн использования volatile и Atomic с неизменяемыми объектами",
       "citationKey": "полезный_паттерн_использования_volatile_и_atomic_с_неизменяемыми_объектами",
@@ -14602,11 +15050,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/ZIYM5FA8",
       "itemID": 2007,
       "attachments": [],
@@ -14727,7 +15178,7 @@
     },
     {
       "key": "YEBIGZD3",
-      "version": 10638,
+      "version": 11109,
       "itemType": "document",
       "title": "Пример настройки нескольких DataSource и распределенных транзакций (eng)",
       "citationKey": "пример_настройки_нескольких_datasource_и_распределенных_транзакций_eng",
@@ -14744,11 +15195,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/YEBIGZD3",
       "itemID": 2013,
       "attachments": [],
@@ -14773,7 +15227,7 @@
     },
     {
       "key": "ECRLXPR5",
-      "version": 10638,
+      "version": 11109,
       "itemType": "document",
       "title": "Пример работы с неизменяемыми объектами в многопоточной среде",
       "citationKey": "пример_работы_с_неизменяемыми_объектами_в_многопоточной_среде",
@@ -14790,11 +15244,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/ECRLXPR5",
       "itemID": 2015,
       "attachments": [],
@@ -14968,7 +15425,7 @@
     },
     {
       "key": "7GSLIRQW",
-      "version": 10648,
+      "version": 11119,
       "itemType": "document",
       "title": "Сложности при работе с временными таблицами",
       "citationKey": "сложности_при_работе_с_временными_таблицами",
@@ -14985,11 +15442,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/7GSLIRQW",
       "itemID": 2023,
       "attachments": [],
@@ -15064,7 +15524,7 @@
     },
     {
       "key": "XCYBHE7N",
-      "version": 10648,
+      "version": 11119,
       "itemType": "document",
       "title": "Создание билдера для работы с неизменяемыми объектами",
       "citationKey": "создание_билдера_для_работы_с_неизменяемыми_объектами",
@@ -15081,11 +15541,14 @@
         },
         {
           "tag": "💎"
+        },
+        {
+          "tag": "👓"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:19Z",
+      "dateModified": "2026-12-29T17:56:51Z",
       "uri": "http://zotero.org/users/16981227/items/XCYBHE7N",
       "itemID": 2027,
       "attachments": [],
@@ -15308,7 +15771,7 @@
     },
     {
       "key": "UWRP4Q9Q",
-      "version": 10658,
+      "version": 11119,
       "itemType": "document",
       "title": "я перестал ошибаться после этого разбора задания 11 родя",
       "citationKey": "я_перестал_ошибаться_после_этого_разбора_задания_11_родя",
@@ -15326,11 +15789,14 @@
         },
         {
           "tag": "✖"
+        },
+        {
+          "tag": "📢"
         }
       ],
       "relations": {},
       "dateAdded": "2026-05-30T09:04:12Z",
-      "dateModified": "2026-12-18T10:55:18Z",
+      "dateModified": "2026-12-29T17:56:52Z",
       "uri": "http://zotero.org/users/16981227/items/UWRP4Q9Q",
       "itemID": 2039,
       "attachments": [],

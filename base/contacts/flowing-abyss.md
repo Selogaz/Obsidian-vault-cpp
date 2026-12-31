@@ -5,7 +5,6 @@ tags:
 aliases: []
 description:
 addition:
-  - "[[flowing-abbyss - conversations|👅]]"
   - "[[flowing-abyss - conversations|👅]]"
 category:
   - "[[obsidian]]"

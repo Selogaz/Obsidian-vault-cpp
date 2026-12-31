@@ -8,33 +8,7 @@
         "type": "tabs",
         "children": [
           {
-            "id": "4319edc3f2f5a62f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "base/contacts/flowing-abyss.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null,
-                "backlinkOpts": {
-                  "collapseAll": true,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": false
-                }
-              },
-              "icon": "lucide-file",
-              "title": "flowing-abyss"
-            }
-          },
-          {
-            "id": "85262709dbbdf0b5",
+            "id": "bda9ef25e60d256c",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -60,33 +34,7 @@
             }
           },
           {
-            "id": "de9909e7971077f7",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "base/additions/conspectuses/конспект дебаты Краусса и Тзортзиса.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null,
-                "backlinkOpts": {
-                  "collapseAll": true,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": false
-                }
-              },
-              "icon": "lucide-file",
-              "title": "конспект дебаты Краусса и Тзортзиса"
-            }
-          },
-          {
-            "id": "8847654a6633b721",
+            "id": "e479d13edfb2e22f",
             "type": "leaf",
             "state": {
               "type": "task-calendar-panel",
@@ -96,12 +44,12 @@
             }
           },
           {
-            "id": "346f301d328449d8",
+            "id": "3a9860e78e09d6d0",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "periodic/daily/2026-12-30.md",
+                "file": "periodic/daily/2026-12-31.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -118,11 +66,37 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-12-30"
+              "title": "2026-12-31"
+            }
+          },
+          {
+            "id": "47f53b1ab2d9254e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "home/fleetings.md",
+                "mode": "preview",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
+                "backlinkOpts": {
+                  "collapseAll": true,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": false
+                }
+              },
+              "icon": "lucide-file",
+              "title": "fleetings"
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -132,26 +106,8 @@
     "type": "split",
     "children": [
       {
-        "id": "2c71bf99c2f76a39",
-        "type": "tabs",
-        "dimension": 30.700888450148078,
-        "children": [
-          {
-            "id": "f61d2cd9e7c9880c",
-            "type": "leaf",
-            "state": {
-              "type": "calendar",
-              "state": {},
-              "icon": "calendar-with-checkmark",
-              "title": "Calendar"
-            }
-          }
-        ]
-      },
-      {
         "id": "c493d6f232ce3228",
         "type": "tabs",
-        "dimension": 69.29911154985193,
         "children": [
           {
             "id": "c1b5286a6d2052b2",
@@ -231,6 +187,16 @@
               "icon": "lucide-ghost",
               "title": "review-queue-list-view"
             }
+          },
+          {
+            "id": "6c288e8b3dc39e3f",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
           }
         ]
       }
@@ -266,34 +232,36 @@
       "graph:Open graph view": false
     }
   },
-  "active": "346f301d328449d8",
+  "active": "e479d13edfb2e22f",
   "lastOpenFiles": [
+    "periodic/daily/2026-12-31.md",
     "base/additions/conversations/30.12 беседа.md",
+    "base/additions/aggregators/flowing-abyss - conversations.md",
+    "base/contacts/flowing-abyss.md",
+    "base/additions/aggregators/flowing-abbyss - conversations.md",
+    "base/additions/conspectuses/конспект семихатов загадка времени и микромира.md",
+    "base/additions/aggregators/СЕМИХАТОВ_ Загадка времени и Микромира - conspectuses.md",
+    "sources/СЕМИХАТОВ_ Загадка времени и Микромира.md",
+    "periodic/daily/2026-12-30.md",
     "base/additions/conspectuses/конспект дебаты Краусса и Тзортзиса.md",
+    "files/30.12 беседа 20261230205602004.png",
+    "home/fleetings.md",
+    "home/prefixes.md",
+    "home/databases/sources.base",
+    "base/categories/computer science.md",
+    "sources/Как привести дела в порядок.md",
+    "base/categories/obsidian.md",
+    "base/categories/productivity.md",
+    "base/categories/webdev.md",
+    "home/index.md",
     "base/notes/эссенциализм.md",
     "base/additions/aggregators/Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм_ в чем больше смысла_» - conspectuses.md",
-    "base/contacts/flowing-abyss.md",
-    "periodic/daily/2026-12-30.md",
     "base/notes/когда можно останавливать поиск работы?.md",
     "base/notes/что важнее самих откликов при поиске работы?.md",
     "base/notes/что на самом деле стоит за строкой \"опыт от 2 лет\"?.md",
     "base/notes/главный признак вакансии, что будет приглашение на собес.md",
     "base/notes/на какие отклики не стоит тратить время.md",
     "base/notes/на какие вакансии откликаться в первую очередь.md",
-    "base/notes/почему лишние индексы вредны, они ведь ускоряют поиск.md",
-    "base/notes/единственная причина для создания индекса.md",
-    "base/notes/математическое ожидание числа попыток до успеха.md",
-    "base/notes/java индексы в базах данных.md",
-    "base/notes/как работает индекс b-tree.md",
-    "base/notes/опорные точки 1.md",
-    "base/notes/опорные точки.md",
-    "base/notes/среднее отрицательного биномиального распределения.md",
-    "base/notes/правило формирования индексов b-tree.md",
-    "base/notes/особенность прохождения регулярок через индекс в Postgres.md",
-    "base/additions/practice/Экспресс-вопросы для черновика стратегии.md",
-    "base/notes/в каких случаях помогает b-tree.md",
-    "base/notes/как работает база без индекса.md",
-    "sources/СЕМИХАТОВ_ Загадка времени и Микромира.md",
     "files/способность накапливать силы прямо пропорциональна способности расслабляться 20261229224755079.png",
     "sources/Крипта для абсолютных новичков. Пошаговая инструкция.md.tmp",
     "sources/ИСПОВЕДЬ СВИТЧЕРА В АЙТИ_ Как перестать работать и начать зарабатывать.md.tmp",
@@ -304,7 +272,6 @@
     "sources/Подробно про блокировки часть 2.md.tmp",
     "sources/4 РЕАЛИСТИЧНЫХ Подработки на Claude_ 80 000 ₽ в Месяц по Вечерам.md.tmp",
     "base/notes/Unverified ",
-    "base/notes/Expert ",
     "files/Логирование в DnD-backend (2026-12-29).canvas",
     "files/Защита от множественных запросов через Redis (2026-12-29).canvas",
     "files/Отзыв сессий после смены пароля (2026-12-29).canvas",
@@ -322,7 +289,6 @@
     "periodic/2027.canvas",
     "files/Pasted image 20261224215237.png",
     "files/Pasted image 20261224215230.png",
-    "files/Pasted image 20261224215222.png",
-    "files/Pasted image 20261224215214.png"
+    "files/Pasted image 20261224215222.png"
   ]
 }

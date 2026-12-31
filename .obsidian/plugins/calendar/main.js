@@ -209,6 +209,13 @@ function join(...partSegments) {
     return newParts.join("/");
 }
 
+function basename(fullPath) {
+    let base = fullPath.substring(fullPath.lastIndexOf("/") + 1);
+    if (base.lastIndexOf(".") != -1)
+        base = base.substring(0, base.lastIndexOf("."));
+    return base;
+}
+
 async function ensureFolderExists(path) {
     const dirs = path.replace(/\\/g, "/").split("/");
     dirs.pop(); // remove basename
@@ -280,6 +287,10 @@ function isFormatAmbiguous(format, granularity) {
 
 function getDateFromFile(file, granularity) {
     return getDateFromFilename(file.basename, granularity);
+}
+
+function getDateFromPath(path, granularity) {
+    return getDateFromFilename(basename(path), granularity);
 }
 
 function getDateFromFilename(filename, granularity) {
@@ -792,6 +803,7 @@ var getAllYearlyNotes_1 = getAllYearlyNotes;
 var getDailyNote_1 = getDailyNote;
 var getDailyNoteSettings_1 = getDailyNoteSettings;
 var getDateFromFile_1 = getDateFromFile;
+var getDateFromPath_1 = getDateFromPath;
 var getDateUID_1$1 = getDateUID$1;
 var getMonthlyNote_1 = getMonthlyNote;
 var getMonthlyNoteSettings_1 = getMonthlyNoteSettings;
@@ -802,31 +814,37 @@ var getWeeklyNoteSettings_1 = getWeeklyNoteSettings;
 var getYearlyNote_1 = getYearlyNote;
 var getYearlyNoteSettings_1 = getYearlyNoteSettings;
 
-function noop$1() { }
-function run$1(fn) {
+function noop() { }
+function assign(tar, src) {
+    // @ts-ignore
+    for (const k in src)
+        tar[k] = src[k];
+    return tar;
+}
+function run(fn) {
     return fn();
 }
-function blank_object$1() {
+function blank_object() {
     return Object.create(null);
 }
-function run_all$1(fns) {
-    fns.forEach(run$1);
+function run_all(fns) {
+    fns.forEach(run);
 }
-function is_function$1(thing) {
+function is_function(thing) {
     return typeof thing === 'function';
 }
-function safe_not_equal$1(a, b) {
+function safe_not_equal(a, b) {
     return a != a ? b == b : a !== b || ((a && typeof a === 'object') || typeof a === 'function');
 }
-function not_equal$1(a, b) {
+function not_equal(a, b) {
     return a != a ? b == b : a !== b;
 }
-function is_empty$1(obj) {
+function is_empty(obj) {
     return Object.keys(obj).length === 0;
 }
 function subscribe(store, ...callbacks) {
     if (store == null) {
-        return noop$1;
+        return noop;
     }
     const unsub = store.subscribe(...callbacks);
     return unsub.unsubscribe ? () => unsub.unsubscribe() : unsub;
@@ -839,107 +857,226 @@ function get_store_value(store) {
 function component_subscribe(component, store, callback) {
     component.$$.on_destroy.push(subscribe(store, callback));
 }
-function detach$1(node) {
-    node.parentNode.removeChild(node);
-}
-function children$1(element) {
-    return Array.from(element.childNodes);
-}
-
-let current_component$1;
-function set_current_component$1(component) {
-    current_component$1 = component;
-}
-function get_current_component$1() {
-    if (!current_component$1)
-        throw new Error('Function called outside component initialization');
-    return current_component$1;
-}
-function onDestroy(fn) {
-    get_current_component$1().$$.on_destroy.push(fn);
-}
-
-const dirty_components$1 = [];
-const binding_callbacks$1 = [];
-const render_callbacks$1 = [];
-const flush_callbacks$1 = [];
-const resolved_promise$1 = Promise.resolve();
-let update_scheduled$1 = false;
-function schedule_update$1() {
-    if (!update_scheduled$1) {
-        update_scheduled$1 = true;
-        resolved_promise$1.then(flush$1);
+function create_slot(definition, ctx, $$scope, fn) {
+    if (definition) {
+        const slot_ctx = get_slot_context(definition, ctx, $$scope, fn);
+        return definition[0](slot_ctx);
     }
 }
-function add_render_callback$1(fn) {
-    render_callbacks$1.push(fn);
+function get_slot_context(definition, ctx, $$scope, fn) {
+    return definition[1] && fn
+        ? assign($$scope.ctx.slice(), definition[1](fn(ctx)))
+        : $$scope.ctx;
+}
+function get_slot_changes(definition, $$scope, dirty, fn) {
+    if (definition[2] && fn) {
+        const lets = definition[2](fn(dirty));
+        if ($$scope.dirty === undefined) {
+            return lets;
+        }
+        if (typeof lets === 'object') {
+            const merged = [];
+            const len = Math.max($$scope.dirty.length, lets.length);
+            for (let i = 0; i < len; i += 1) {
+                merged[i] = $$scope.dirty[i] | lets[i];
+            }
+            return merged;
+        }
+        return $$scope.dirty | lets;
+    }
+    return $$scope.dirty;
+}
+function update_slot(slot, slot_definition, ctx, $$scope, dirty, get_slot_changes_fn, get_slot_context_fn) {
+    const slot_changes = get_slot_changes(slot_definition, $$scope, dirty, get_slot_changes_fn);
+    if (slot_changes) {
+        const slot_context = get_slot_context(slot_definition, ctx, $$scope, get_slot_context_fn);
+        slot.p(slot_context, slot_changes);
+    }
+}
+function null_to_empty(value) {
+    return value == null ? '' : value;
+}
+
+function append(target, node) {
+    target.appendChild(node);
+}
+function insert(target, node, anchor) {
+    target.insertBefore(node, anchor || null);
+}
+function detach(node) {
+    node.parentNode.removeChild(node);
+}
+function destroy_each(iterations, detaching) {
+    for (let i = 0; i < iterations.length; i += 1) {
+        if (iterations[i])
+            iterations[i].d(detaching);
+    }
+}
+function element(name) {
+    return document.createElement(name);
+}
+function svg_element(name) {
+    return document.createElementNS('http://www.w3.org/2000/svg', name);
+}
+function text(data) {
+    return document.createTextNode(data);
+}
+function space() {
+    return text(' ');
+}
+function empty() {
+    return text('');
+}
+function listen(node, event, handler, options) {
+    node.addEventListener(event, handler, options);
+    return () => node.removeEventListener(event, handler, options);
+}
+function attr(node, attribute, value) {
+    if (value == null)
+        node.removeAttribute(attribute);
+    else if (node.getAttribute(attribute) !== value)
+        node.setAttribute(attribute, value);
+}
+function set_attributes(node, attributes) {
+    // @ts-ignore
+    const descriptors = Object.getOwnPropertyDescriptors(node.__proto__);
+    for (const key in attributes) {
+        if (attributes[key] == null) {
+            node.removeAttribute(key);
+        }
+        else if (key === 'style') {
+            node.style.cssText = attributes[key];
+        }
+        else if (key === '__value') {
+            node.value = node[key] = attributes[key];
+        }
+        else if (descriptors[key] && descriptors[key].set) {
+            node[key] = attributes[key];
+        }
+        else {
+            attr(node, key, attributes[key]);
+        }
+    }
+}
+function children(element) {
+    return Array.from(element.childNodes);
+}
+function set_data(text, data) {
+    data = '' + data;
+    if (text.wholeText !== data)
+        text.data = data;
+}
+function toggle_class(element, name, toggle) {
+    element.classList[toggle ? 'add' : 'remove'](name);
+}
+
+let current_component;
+function set_current_component(component) {
+    current_component = component;
+}
+function get_current_component() {
+    if (!current_component)
+        throw new Error('Function called outside component initialization');
+    return current_component;
+}
+function onDestroy(fn) {
+    get_current_component().$$.on_destroy.push(fn);
+}
+
+const dirty_components = [];
+const binding_callbacks = [];
+const render_callbacks = [];
+const flush_callbacks = [];
+const resolved_promise = Promise.resolve();
+let update_scheduled = false;
+function schedule_update() {
+    if (!update_scheduled) {
+        update_scheduled = true;
+        resolved_promise.then(flush);
+    }
+}
+function add_render_callback(fn) {
+    render_callbacks.push(fn);
 }
 function add_flush_callback(fn) {
-    flush_callbacks$1.push(fn);
+    flush_callbacks.push(fn);
 }
-let flushing$1 = false;
-const seen_callbacks$1 = new Set();
-function flush$1() {
-    if (flushing$1)
+let flushing = false;
+const seen_callbacks = new Set();
+function flush() {
+    if (flushing)
         return;
-    flushing$1 = true;
+    flushing = true;
     do {
         // first, call beforeUpdate functions
         // and update components
-        for (let i = 0; i < dirty_components$1.length; i += 1) {
-            const component = dirty_components$1[i];
-            set_current_component$1(component);
-            update$1(component.$$);
+        for (let i = 0; i < dirty_components.length; i += 1) {
+            const component = dirty_components[i];
+            set_current_component(component);
+            update(component.$$);
         }
-        set_current_component$1(null);
-        dirty_components$1.length = 0;
-        while (binding_callbacks$1.length)
-            binding_callbacks$1.pop()();
+        set_current_component(null);
+        dirty_components.length = 0;
+        while (binding_callbacks.length)
+            binding_callbacks.pop()();
         // then, once components are updated, call
         // afterUpdate functions. This may cause
         // subsequent updates...
-        for (let i = 0; i < render_callbacks$1.length; i += 1) {
-            const callback = render_callbacks$1[i];
-            if (!seen_callbacks$1.has(callback)) {
+        for (let i = 0; i < render_callbacks.length; i += 1) {
+            const callback = render_callbacks[i];
+            if (!seen_callbacks.has(callback)) {
                 // ...so guard against infinite loops
-                seen_callbacks$1.add(callback);
+                seen_callbacks.add(callback);
                 callback();
             }
         }
-        render_callbacks$1.length = 0;
-    } while (dirty_components$1.length);
-    while (flush_callbacks$1.length) {
-        flush_callbacks$1.pop()();
+        render_callbacks.length = 0;
+    } while (dirty_components.length);
+    while (flush_callbacks.length) {
+        flush_callbacks.pop()();
     }
-    update_scheduled$1 = false;
-    flushing$1 = false;
-    seen_callbacks$1.clear();
+    update_scheduled = false;
+    flushing = false;
+    seen_callbacks.clear();
 }
-function update$1($$) {
+function update($$) {
     if ($$.fragment !== null) {
         $$.update();
-        run_all$1($$.before_update);
+        run_all($$.before_update);
         const dirty = $$.dirty;
         $$.dirty = [-1];
         $$.fragment && $$.fragment.p($$.ctx, dirty);
-        $$.after_update.forEach(add_render_callback$1);
+        $$.after_update.forEach(add_render_callback);
     }
 }
-const outroing$1 = new Set();
-let outros$1;
-function transition_in$1(block, local) {
+const outroing = new Set();
+let outros;
+function group_outros() {
+    outros = {
+        r: 0,
+        c: [],
+        p: outros // parent group
+    };
+}
+function check_outros() {
+    if (!outros.r) {
+        run_all(outros.c);
+    }
+    outros = outros.p;
+}
+function transition_in(block, local) {
     if (block && block.i) {
-        outroing$1.delete(block);
+        outroing.delete(block);
         block.i(local);
     }
 }
-function transition_out$1(block, local, detach, callback) {
+function transition_out(block, local, detach, callback) {
     if (block && block.o) {
-        if (outroing$1.has(block))
+        if (outroing.has(block))
             return;
-        outroing$1.add(block);
-        outros$1.c.push(() => {
-            outroing$1.delete(block);
+        outroing.add(block);
+        outros.c.push(() => {
+            outroing.delete(block);
             if (callback) {
                 if (detach)
                     block.d(1);
@@ -949,6 +1086,123 @@ function transition_out$1(block, local, detach, callback) {
         block.o(local);
     }
 }
+function outro_and_destroy_block(block, lookup) {
+    transition_out(block, 1, 1, () => {
+        lookup.delete(block.key);
+    });
+}
+function update_keyed_each(old_blocks, dirty, get_key, dynamic, ctx, list, lookup, node, destroy, create_each_block, next, get_context) {
+    let o = old_blocks.length;
+    let n = list.length;
+    let i = o;
+    const old_indexes = {};
+    while (i--)
+        old_indexes[old_blocks[i].key] = i;
+    const new_blocks = [];
+    const new_lookup = new Map();
+    const deltas = new Map();
+    i = n;
+    while (i--) {
+        const child_ctx = get_context(ctx, list, i);
+        const key = get_key(child_ctx);
+        let block = lookup.get(key);
+        if (!block) {
+            block = create_each_block(key, child_ctx);
+            block.c();
+        }
+        else if (dynamic) {
+            block.p(child_ctx, dirty);
+        }
+        new_lookup.set(key, new_blocks[i] = block);
+        if (key in old_indexes)
+            deltas.set(key, Math.abs(i - old_indexes[key]));
+    }
+    const will_move = new Set();
+    const did_move = new Set();
+    function insert(block) {
+        transition_in(block, 1);
+        block.m(node, next);
+        lookup.set(block.key, block);
+        next = block.first;
+        n--;
+    }
+    while (o && n) {
+        const new_block = new_blocks[n - 1];
+        const old_block = old_blocks[o - 1];
+        const new_key = new_block.key;
+        const old_key = old_block.key;
+        if (new_block === old_block) {
+            // do nothing
+            next = new_block.first;
+            o--;
+            n--;
+        }
+        else if (!new_lookup.has(old_key)) {
+            // remove old block
+            destroy(old_block, lookup);
+            o--;
+        }
+        else if (!lookup.has(new_key) || will_move.has(new_key)) {
+            insert(new_block);
+        }
+        else if (did_move.has(old_key)) {
+            o--;
+        }
+        else if (deltas.get(new_key) > deltas.get(old_key)) {
+            did_move.add(new_key);
+            insert(new_block);
+        }
+        else {
+            will_move.add(old_key);
+            o--;
+        }
+    }
+    while (o--) {
+        const old_block = old_blocks[o];
+        if (!new_lookup.has(old_block.key))
+            destroy(old_block, lookup);
+    }
+    while (n)
+        insert(new_blocks[n - 1]);
+    return new_blocks;
+}
+
+function get_spread_update(levels, updates) {
+    const update = {};
+    const to_null_out = {};
+    const accounted_for = { $$scope: 1 };
+    let i = levels.length;
+    while (i--) {
+        const o = levels[i];
+        const n = updates[i];
+        if (n) {
+            for (const key in o) {
+                if (!(key in n))
+                    to_null_out[key] = 1;
+            }
+            for (const key in n) {
+                if (!accounted_for[key]) {
+                    update[key] = n[key];
+                    accounted_for[key] = 1;
+                }
+            }
+            levels[i] = n;
+        }
+        else {
+            for (const key in o) {
+                accounted_for[key] = 1;
+            }
+        }
+    }
+    for (const key in to_null_out) {
+        if (!(key in update))
+            update[key] = undefined;
+    }
+    return update;
+}
+function get_spread_object(spread_props) {
+    return typeof spread_props === 'object' && spread_props !== null ? spread_props : {};
+}
 
 function bind(component, name, callback) {
     const index = component.$$.props[name];
@@ -957,33 +1211,33 @@ function bind(component, name, callback) {
         callback(component.$$.ctx[index]);
     }
 }
-function create_component$1(block) {
+function create_component(block) {
     block && block.c();
 }
-function mount_component$1(component, target, anchor, customElement) {
+function mount_component(component, target, anchor, customElement) {
     const { fragment, on_mount, on_destroy, after_update } = component.$$;
     fragment && fragment.m(target, anchor);
     if (!customElement) {
         // onMount happens before the initial afterUpdate
-        add_render_callback$1(() => {
-            const new_on_destroy = on_mount.map(run$1).filter(is_function$1);
+        add_render_callback(() => {
+            const new_on_destroy = on_mount.map(run).filter(is_function);
             if (on_destroy) {
                 on_destroy.push(...new_on_destroy);
             }
             else {
                 // Edge case - component was destroyed immediately,
                 // most likely as a result of a binding initialising
-                run_all$1(new_on_destroy);
+                run_all(new_on_destroy);
             }
             component.$$.on_mount = [];
         });
     }
-    after_update.forEach(add_render_callback$1);
+    after_update.forEach(add_render_callback);
 }
-function destroy_component$1(component, detaching) {
+function destroy_component(component, detaching) {
     const $$ = component.$$;
     if ($$.fragment !== null) {
-        run_all$1($$.on_destroy);
+        run_all($$.on_destroy);
         $$.fragment && $$.fragment.d(detaching);
         // TODO null out other refs, including component.$$ (but need to
         // preserve final state?)
@@ -991,25 +1245,25 @@ function destroy_component$1(component, detaching) {
         $$.ctx = [];
     }
 }
-function make_dirty$1(component, i) {
+function make_dirty(component, i) {
     if (component.$$.dirty[0] === -1) {
-        dirty_components$1.push(component);
-        schedule_update$1();
+        dirty_components.push(component);
+        schedule_update();
         component.$$.dirty.fill(0);
     }
     component.$$.dirty[(i / 31) | 0] |= (1 << (i % 31));
 }
-function init$1(component, options, instance, create_fragment, not_equal, props, dirty = [-1]) {
-    const parent_component = current_component$1;
-    set_current_component$1(component);
+function init(component, options, instance, create_fragment, not_equal, props, dirty = [-1]) {
+    const parent_component = current_component;
+    set_current_component(component);
     const $$ = component.$$ = {
         fragment: null,
         ctx: null,
         // state
         props,
-        update: noop$1,
+        update: noop,
         not_equal,
-        bound: blank_object$1(),
+        bound: blank_object(),
         // lifecycle
         on_mount: [],
         on_destroy: [],
@@ -1018,7 +1272,7 @@ function init$1(component, options, instance, create_fragment, not_equal, props,
         after_update: [],
         context: new Map(parent_component ? parent_component.$$.context : []),
         // everything else
-        callbacks: blank_object$1(),
+        callbacks: blank_object(),
         dirty,
         skip_bound: false
     };
@@ -1030,41 +1284,41 @@ function init$1(component, options, instance, create_fragment, not_equal, props,
                 if (!$$.skip_bound && $$.bound[i])
                     $$.bound[i](value);
                 if (ready)
-                    make_dirty$1(component, i);
+                    make_dirty(component, i);
             }
             return ret;
         })
         : [];
     $$.update();
     ready = true;
-    run_all$1($$.before_update);
+    run_all($$.before_update);
     // `false` as a special case of no DOM component
     $$.fragment = create_fragment ? create_fragment($$.ctx) : false;
     if (options.target) {
         if (options.hydrate) {
-            const nodes = children$1(options.target);
+            const nodes = children(options.target);
             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             $$.fragment && $$.fragment.l(nodes);
-            nodes.forEach(detach$1);
+            nodes.forEach(detach);
         }
         else {
             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             $$.fragment && $$.fragment.c();
         }
         if (options.intro)
-            transition_in$1(component.$$.fragment);
-        mount_component$1(component, options.target, options.anchor, options.customElement);
-        flush$1();
+            transition_in(component.$$.fragment);
+        mount_component(component, options.target, options.anchor, options.customElement);
+        flush();
     }
-    set_current_component$1(parent_component);
+    set_current_component(parent_component);
 }
 /**
  * Base class for Svelte components. Used when dev=false.
  */
-class SvelteComponent$1 {
+class SvelteComponent {
     $destroy() {
-        destroy_component$1(this, 1);
-        this.$destroy = noop$1;
+        destroy_component(this, 1);
+        this.$destroy = noop;
     }
     $on(type, callback) {
         const callbacks = (this.$$.callbacks[type] || (this.$$.callbacks[type] = []));
@@ -1076,7 +1330,7 @@ class SvelteComponent$1 {
         };
     }
     $set($$props) {
-        if (this.$$set && !is_empty$1($$props)) {
+        if (this.$$set && !is_empty($$props)) {
             this.$$.skip_bound = true;
             this.$$set($$props);
             this.$$.skip_bound = false;
@@ -1090,11 +1344,11 @@ const subscriber_queue = [];
  * @param {*=}value initial value
  * @param {StartStopNotifier=}start start and stop notifications for subscriptions
  */
-function writable(value, start = noop$1) {
+function writable(value, start = noop) {
     let stop;
     const subscribers = [];
     function set(new_value) {
-        if (safe_not_equal$1(value, new_value)) {
+        if (safe_not_equal(value, new_value)) {
             value = new_value;
             if (stop) { // store is ready
                 const run_queue = !subscriber_queue.length;
@@ -1115,11 +1369,11 @@ function writable(value, start = noop$1) {
     function update(fn) {
         set(fn(value));
     }
-    function subscribe(run, invalidate = noop$1) {
+    function subscribe(run, invalidate = noop) {
         const subscriber = [run, invalidate];
         subscribers.push(subscriber);
         if (subscribers.length === 1) {
-            stop = start(set) || noop$1;
+            stop = start(set) || noop;
         }
         run(value);
         return () => {
@@ -1186,7 +1440,7 @@ class CalendarSettingsTab extends obsidian.PluginSettingTab {
     display() {
         this.containerEl.empty();
         if (!appHasDailyNotesPluginLoaded_1()) {
-            this.containerEl.createDiv("settings-banner", (banner) => {
+            this.containerEl.createDiv("calendar-settings-banner", (banner) => {
                 banner.createEl("h3", {
                     text: "⚠️ Daily Notes plugin not enabled",
                 });
@@ -1735,575 +1989,6 @@ async function tryToCreateYearlyNote(date, inNewSplit, settings, cb) {
     }
 }
 
-function noop() { }
-function assign(tar, src) {
-    // @ts-ignore
-    for (const k in src)
-        tar[k] = src[k];
-    return tar;
-}
-function is_promise(value) {
-    return value && typeof value === 'object' && typeof value.then === 'function';
-}
-function run(fn) {
-    return fn();
-}
-function blank_object() {
-    return Object.create(null);
-}
-function run_all(fns) {
-    fns.forEach(run);
-}
-function is_function(thing) {
-    return typeof thing === 'function';
-}
-function safe_not_equal(a, b) {
-    return a != a ? b == b : a !== b || ((a && typeof a === 'object') || typeof a === 'function');
-}
-function not_equal(a, b) {
-    return a != a ? b == b : a !== b;
-}
-function is_empty(obj) {
-    return Object.keys(obj).length === 0;
-}
-function create_slot(definition, ctx, $$scope, fn) {
-    if (definition) {
-        const slot_ctx = get_slot_context(definition, ctx, $$scope, fn);
-        return definition[0](slot_ctx);
-    }
-}
-function get_slot_context(definition, ctx, $$scope, fn) {
-    return definition[1] && fn
-        ? assign($$scope.ctx.slice(), definition[1](fn(ctx)))
-        : $$scope.ctx;
-}
-function get_slot_changes(definition, $$scope, dirty, fn) {
-    if (definition[2] && fn) {
-        const lets = definition[2](fn(dirty));
-        if ($$scope.dirty === undefined) {
-            return lets;
-        }
-        if (typeof lets === 'object') {
-            const merged = [];
-            const len = Math.max($$scope.dirty.length, lets.length);
-            for (let i = 0; i < len; i += 1) {
-                merged[i] = $$scope.dirty[i] | lets[i];
-            }
-            return merged;
-        }
-        return $$scope.dirty | lets;
-    }
-    return $$scope.dirty;
-}
-function update_slot(slot, slot_definition, ctx, $$scope, dirty, get_slot_changes_fn, get_slot_context_fn) {
-    const slot_changes = get_slot_changes(slot_definition, $$scope, dirty, get_slot_changes_fn);
-    if (slot_changes) {
-        const slot_context = get_slot_context(slot_definition, ctx, $$scope, get_slot_context_fn);
-        slot.p(slot_context, slot_changes);
-    }
-}
-function null_to_empty(value) {
-    return value == null ? '' : value;
-}
-
-function append(target, node) {
-    target.appendChild(node);
-}
-function insert(target, node, anchor) {
-    target.insertBefore(node, anchor || null);
-}
-function detach(node) {
-    node.parentNode.removeChild(node);
-}
-function destroy_each(iterations, detaching) {
-    for (let i = 0; i < iterations.length; i += 1) {
-        if (iterations[i])
-            iterations[i].d(detaching);
-    }
-}
-function element(name) {
-    return document.createElement(name);
-}
-function svg_element(name) {
-    return document.createElementNS('http://www.w3.org/2000/svg', name);
-}
-function text(data) {
-    return document.createTextNode(data);
-}
-function space() {
-    return text(' ');
-}
-function empty() {
-    return text('');
-}
-function listen(node, event, handler, options) {
-    node.addEventListener(event, handler, options);
-    return () => node.removeEventListener(event, handler, options);
-}
-function attr(node, attribute, value) {
-    if (value == null)
-        node.removeAttribute(attribute);
-    else if (node.getAttribute(attribute) !== value)
-        node.setAttribute(attribute, value);
-}
-function set_attributes(node, attributes) {
-    // @ts-ignore
-    const descriptors = Object.getOwnPropertyDescriptors(node.__proto__);
-    for (const key in attributes) {
-        if (attributes[key] == null) {
-            node.removeAttribute(key);
-        }
-        else if (key === 'style') {
-            node.style.cssText = attributes[key];
-        }
-        else if (key === '__value') {
-            node.value = node[key] = attributes[key];
-        }
-        else if (descriptors[key] && descriptors[key].set) {
-            node[key] = attributes[key];
-        }
-        else {
-            attr(node, key, attributes[key]);
-        }
-    }
-}
-function children(element) {
-    return Array.from(element.childNodes);
-}
-function set_data(text, data) {
-    data = '' + data;
-    if (text.wholeText !== data)
-        text.data = data;
-}
-function toggle_class(element, name, toggle) {
-    element.classList[toggle ? 'add' : 'remove'](name);
-}
-
-let current_component;
-function set_current_component(component) {
-    current_component = component;
-}
-function get_current_component() {
-    if (!current_component)
-        throw new Error('Function called outside component initialization');
-    return current_component;
-}
-
-const dirty_components = [];
-const binding_callbacks = [];
-const render_callbacks = [];
-const flush_callbacks = [];
-const resolved_promise = Promise.resolve();
-let update_scheduled = false;
-function schedule_update() {
-    if (!update_scheduled) {
-        update_scheduled = true;
-        resolved_promise.then(flush);
-    }
-}
-function add_render_callback(fn) {
-    render_callbacks.push(fn);
-}
-let flushing = false;
-const seen_callbacks = new Set();
-function flush() {
-    if (flushing)
-        return;
-    flushing = true;
-    do {
-        // first, call beforeUpdate functions
-        // and update components
-        for (let i = 0; i < dirty_components.length; i += 1) {
-            const component = dirty_components[i];
-            set_current_component(component);
-            update(component.$$);
-        }
-        set_current_component(null);
-        dirty_components.length = 0;
-        while (binding_callbacks.length)
-            binding_callbacks.pop()();
-        // then, once components are updated, call
-        // afterUpdate functions. This may cause
-        // subsequent updates...
-        for (let i = 0; i < render_callbacks.length; i += 1) {
-            const callback = render_callbacks[i];
-            if (!seen_callbacks.has(callback)) {
-                // ...so guard against infinite loops
-                seen_callbacks.add(callback);
-                callback();
-            }
-        }
-        render_callbacks.length = 0;
-    } while (dirty_components.length);
-    while (flush_callbacks.length) {
-        flush_callbacks.pop()();
-    }
-    update_scheduled = false;
-    flushing = false;
-    seen_callbacks.clear();
-}
-function update($$) {
-    if ($$.fragment !== null) {
-        $$.update();
-        run_all($$.before_update);
-        const dirty = $$.dirty;
-        $$.dirty = [-1];
-        $$.fragment && $$.fragment.p($$.ctx, dirty);
-        $$.after_update.forEach(add_render_callback);
-    }
-}
-const outroing = new Set();
-let outros;
-function group_outros() {
-    outros = {
-        r: 0,
-        c: [],
-        p: outros // parent group
-    };
-}
-function check_outros() {
-    if (!outros.r) {
-        run_all(outros.c);
-    }
-    outros = outros.p;
-}
-function transition_in(block, local) {
-    if (block && block.i) {
-        outroing.delete(block);
-        block.i(local);
-    }
-}
-function transition_out(block, local, detach, callback) {
-    if (block && block.o) {
-        if (outroing.has(block))
-            return;
-        outroing.add(block);
-        outros.c.push(() => {
-            outroing.delete(block);
-            if (callback) {
-                if (detach)
-                    block.d(1);
-                callback();
-            }
-        });
-        block.o(local);
-    }
-}
-
-function handle_promise(promise, info) {
-    const token = info.token = {};
-    function update(type, index, key, value) {
-        if (info.token !== token)
-            return;
-        info.resolved = value;
-        let child_ctx = info.ctx;
-        if (key !== undefined) {
-            child_ctx = child_ctx.slice();
-            child_ctx[key] = value;
-        }
-        const block = type && (info.current = type)(child_ctx);
-        let needs_flush = false;
-        if (info.block) {
-            if (info.blocks) {
-                info.blocks.forEach((block, i) => {
-                    if (i !== index && block) {
-                        group_outros();
-                        transition_out(block, 1, 1, () => {
-                            if (info.blocks[i] === block) {
-                                info.blocks[i] = null;
-                            }
-                        });
-                        check_outros();
-                    }
-                });
-            }
-            else {
-                info.block.d(1);
-            }
-            block.c();
-            transition_in(block, 1);
-            block.m(info.mount(), info.anchor);
-            needs_flush = true;
-        }
-        info.block = block;
-        if (info.blocks)
-            info.blocks[index] = block;
-        if (needs_flush) {
-            flush();
-        }
-    }
-    if (is_promise(promise)) {
-        const current_component = get_current_component();
-        promise.then(value => {
-            set_current_component(current_component);
-            update(info.then, 1, info.value, value);
-            set_current_component(null);
-        }, error => {
-            set_current_component(current_component);
-            update(info.catch, 2, info.error, error);
-            set_current_component(null);
-            if (!info.hasCatch) {
-                throw error;
-            }
-        });
-        // if we previously had a then/catch block, destroy it
-        if (info.current !== info.pending) {
-            update(info.pending, 0);
-            return true;
-        }
-    }
-    else {
-        if (info.current !== info.then) {
-            update(info.then, 1, info.value, promise);
-            return true;
-        }
-        info.resolved = promise;
-    }
-}
-function outro_and_destroy_block(block, lookup) {
-    transition_out(block, 1, 1, () => {
-        lookup.delete(block.key);
-    });
-}
-function update_keyed_each(old_blocks, dirty, get_key, dynamic, ctx, list, lookup, node, destroy, create_each_block, next, get_context) {
-    let o = old_blocks.length;
-    let n = list.length;
-    let i = o;
-    const old_indexes = {};
-    while (i--)
-        old_indexes[old_blocks[i].key] = i;
-    const new_blocks = [];
-    const new_lookup = new Map();
-    const deltas = new Map();
-    i = n;
-    while (i--) {
-        const child_ctx = get_context(ctx, list, i);
-        const key = get_key(child_ctx);
-        let block = lookup.get(key);
-        if (!block) {
-            block = create_each_block(key, child_ctx);
-            block.c();
-        }
-        else if (dynamic) {
-            block.p(child_ctx, dirty);
-        }
-        new_lookup.set(key, new_blocks[i] = block);
-        if (key in old_indexes)
-            deltas.set(key, Math.abs(i - old_indexes[key]));
-    }
-    const will_move = new Set();
-    const did_move = new Set();
-    function insert(block) {
-        transition_in(block, 1);
-        block.m(node, next);
-        lookup.set(block.key, block);
-        next = block.first;
-        n--;
-    }
-    while (o && n) {
-        const new_block = new_blocks[n - 1];
-        const old_block = old_blocks[o - 1];
-        const new_key = new_block.key;
-        const old_key = old_block.key;
-        if (new_block === old_block) {
-            // do nothing
-            next = new_block.first;
-            o--;
-            n--;
-        }
-        else if (!new_lookup.has(old_key)) {
-            // remove old block
-            destroy(old_block, lookup);
-            o--;
-        }
-        else if (!lookup.has(new_key) || will_move.has(new_key)) {
-            insert(new_block);
-        }
-        else if (did_move.has(old_key)) {
-            o--;
-        }
-        else if (deltas.get(new_key) > deltas.get(old_key)) {
-            did_move.add(new_key);
-            insert(new_block);
-        }
-        else {
-            will_move.add(old_key);
-            o--;
-        }
-    }
-    while (o--) {
-        const old_block = old_blocks[o];
-        if (!new_lookup.has(old_block.key))
-            destroy(old_block, lookup);
-    }
-    while (n)
-        insert(new_blocks[n - 1]);
-    return new_blocks;
-}
-
-function get_spread_update(levels, updates) {
-    const update = {};
-    const to_null_out = {};
-    const accounted_for = { $$scope: 1 };
-    let i = levels.length;
-    while (i--) {
-        const o = levels[i];
-        const n = updates[i];
-        if (n) {
-            for (const key in o) {
-                if (!(key in n))
-                    to_null_out[key] = 1;
-            }
-            for (const key in n) {
-                if (!accounted_for[key]) {
-                    update[key] = n[key];
-                    accounted_for[key] = 1;
-                }
-            }
-            levels[i] = n;
-        }
-        else {
-            for (const key in o) {
-                accounted_for[key] = 1;
-            }
-        }
-    }
-    for (const key in to_null_out) {
-        if (!(key in update))
-            update[key] = undefined;
-    }
-    return update;
-}
-function get_spread_object(spread_props) {
-    return typeof spread_props === 'object' && spread_props !== null ? spread_props : {};
-}
-function create_component(block) {
-    block && block.c();
-}
-function mount_component(component, target, anchor, customElement) {
-    const { fragment, on_mount, on_destroy, after_update } = component.$$;
-    fragment && fragment.m(target, anchor);
-    if (!customElement) {
-        // onMount happens before the initial afterUpdate
-        add_render_callback(() => {
-            const new_on_destroy = on_mount.map(run).filter(is_function);
-            if (on_destroy) {
-                on_destroy.push(...new_on_destroy);
-            }
-            else {
-                // Edge case - component was destroyed immediately,
-                // most likely as a result of a binding initialising
-                run_all(new_on_destroy);
-            }
-            component.$$.on_mount = [];
-        });
-    }
-    after_update.forEach(add_render_callback);
-}
-function destroy_component(component, detaching) {
-    const $$ = component.$$;
-    if ($$.fragment !== null) {
-        run_all($$.on_destroy);
-        $$.fragment && $$.fragment.d(detaching);
-        // TODO null out other refs, including component.$$ (but need to
-        // preserve final state?)
-        $$.on_destroy = $$.fragment = null;
-        $$.ctx = [];
-    }
-}
-function make_dirty(component, i) {
-    if (component.$$.dirty[0] === -1) {
-        dirty_components.push(component);
-        schedule_update();
-        component.$$.dirty.fill(0);
-    }
-    component.$$.dirty[(i / 31) | 0] |= (1 << (i % 31));
-}
-function init(component, options, instance, create_fragment, not_equal, props, dirty = [-1]) {
-    const parent_component = current_component;
-    set_current_component(component);
-    const $$ = component.$$ = {
-        fragment: null,
-        ctx: null,
-        // state
-        props,
-        update: noop,
-        not_equal,
-        bound: blank_object(),
-        // lifecycle
-        on_mount: [],
-        on_destroy: [],
-        on_disconnect: [],
-        before_update: [],
-        after_update: [],
-        context: new Map(parent_component ? parent_component.$$.context : []),
-        // everything else
-        callbacks: blank_object(),
-        dirty,
-        skip_bound: false
-    };
-    let ready = false;
-    $$.ctx = instance
-        ? instance(component, options.props || {}, (i, ret, ...rest) => {
-            const value = rest.length ? rest[0] : ret;
-            if ($$.ctx && not_equal($$.ctx[i], $$.ctx[i] = value)) {
-                if (!$$.skip_bound && $$.bound[i])
-                    $$.bound[i](value);
-                if (ready)
-                    make_dirty(component, i);
-            }
-            return ret;
-        })
-        : [];
-    $$.update();
-    ready = true;
-    run_all($$.before_update);
-    // `false` as a special case of no DOM component
-    $$.fragment = create_fragment ? create_fragment($$.ctx) : false;
-    if (options.target) {
-        if (options.hydrate) {
-            const nodes = children(options.target);
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-            $$.fragment && $$.fragment.l(nodes);
-            nodes.forEach(detach);
-        }
-        else {
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-            $$.fragment && $$.fragment.c();
-        }
-        if (options.intro)
-            transition_in(component.$$.fragment);
-        mount_component(component, options.target, options.anchor, options.customElement);
-        flush();
-    }
-    set_current_component(parent_component);
-}
-/**
- * Base class for Svelte components. Used when dev=false.
- */
-class SvelteComponent {
-    $destroy() {
-        destroy_component(this, 1);
-        this.$destroy = noop;
-    }
-    $on(type, callback) {
-        const callbacks = (this.$$.callbacks[type] || (this.$$.callbacks[type] = []));
-        callbacks.push(callback);
-        return () => {
-            const index = callbacks.indexOf(callback);
-            if (index !== -1)
-                callbacks.splice(index, 1);
-        };
-    }
-    $set($$props) {
-        if (this.$$set && !is_empty($$props)) {
-            this.$$.skip_bound = true;
-            this.$$set($$props);
-            this.$$.skip_bound = false;
-        }
-    }
-}
-
 /**
  * dateUID is a way of weekly identifying daily/weekly/monthly notes.
  * They are prefixed with the granularity to avoid ambiguity.
@@ -2314,7 +1999,7 @@ function getDateUID(date, granularity = "day") {
 }
 var getDateUID_1 = getDateUID;
 
-/* src\components\Dot.svelte generated by Svelte v3.35.0 */
+/* node_modules/obsidian-calendar-ui/src/components/Dot.svelte generated by Svelte v3.35.0 */
 
 function add_css$5() {
 	var style = element("style");
@@ -2324,7 +2009,7 @@ function add_css$5() {
 }
 
 // (14:0) {:else}
-function create_else_block$1(ctx) {
+function create_else_block(ctx) {
 	let svg;
 	let circle;
 	let svg_class_value;
@@ -2361,7 +2046,7 @@ function create_else_block$1(ctx) {
 }
 
 // (6:0) {#if isFilled}
-function create_if_block$3(ctx) {
+function create_if_block$2(ctx) {
 	let svg;
 	let circle;
 	let svg_class_value;
@@ -2397,12 +2082,12 @@ function create_if_block$3(ctx) {
 	};
 }
 
-function create_fragment$6(ctx) {
+function create_fragment$7(ctx) {
 	let if_block_anchor;
 
 	function select_block_type(ctx, dirty) {
-		if (/*isFilled*/ ctx[1]) return create_if_block$3;
-		return create_else_block$1;
+		if (/*isFilled*/ ctx[1]) return create_if_block$2;
+		return create_else_block;
 	}
 
 	let current_block_type = select_block_type(ctx);
@@ -2439,7 +2124,7 @@ function create_fragment$6(ctx) {
 	};
 }
 
-function instance$6($$self, $$props, $$invalidate) {
+function instance$7($$self, $$props, $$invalidate) {
 	let { className = "" } = $$props;
 	let { isFilled } = $$props;
 	let { isActive } = $$props;
@@ -2457,22 +2142,19 @@ class Dot extends SvelteComponent {
 	constructor(options) {
 		super();
 		if (!document.getElementById("svelte-1widvzq-style")) add_css$5();
-		init(this, options, instance$6, create_fragment$6, safe_not_equal, { className: 0, isFilled: 1, isActive: 2 });
+		init(this, options, instance$7, create_fragment$7, safe_not_equal, { className: 0, isFilled: 1, isActive: 2 });
 	}
 }
 
-/* src\components\MetadataResolver.svelte generated by Svelte v3.35.0 */
+/* node_modules/obsidian-calendar-ui/src/components/MetadataResolver.svelte generated by Svelte v3.35.0 */
 
-const get_default_slot_changes_1 = dirty => ({});
-const get_default_slot_context_1 = ctx => ({ metadata: null });
-const get_default_slot_changes = dirty => ({ metadata: dirty & /*metadata*/ 1 });
-const get_default_slot_context = ctx => ({ metadata: /*resolvedMeta*/ ctx[3] });
+const get_default_slot_changes = dirty => ({ metadata: dirty & /*current*/ 1 });
+const get_default_slot_context = ctx => ({ metadata: /*current*/ ctx[0] });
 
-// (11:0) {:else}
-function create_else_block(ctx) {
+function create_fragment$6(ctx) {
 	let current;
-	const default_slot_template = /*#slots*/ ctx[2].default;
-	const default_slot = create_slot(default_slot_template, ctx, /*$$scope*/ ctx[1], get_default_slot_context_1);
+	const default_slot_template = /*#slots*/ ctx[3].default;
+	const default_slot = create_slot(default_slot_template, ctx, /*$$scope*/ ctx[2], get_default_slot_context);
 
 	return {
 		c() {
@@ -2483,243 +2165,106 @@ function create_else_block(ctx) {
 				default_slot.m(target, anchor);
 			}
 
-			current = true;
-		},
-		p(ctx, dirty) {
-			if (default_slot) {
-				if (default_slot.p && dirty & /*$$scope*/ 2) {
-					update_slot(default_slot, default_slot_template, ctx, /*$$scope*/ ctx[1], dirty, get_default_slot_changes_1, get_default_slot_context_1);
-				}
-			}
-		},
-		i(local) {
-			if (current) return;
-			transition_in(default_slot, local);
-			current = true;
-		},
-		o(local) {
-			transition_out(default_slot, local);
-			current = false;
-		},
-		d(detaching) {
-			if (default_slot) default_slot.d(detaching);
-		}
-	};
-}
-
-// (7:0) {#if metadata}
-function create_if_block$2(ctx) {
-	let await_block_anchor;
-	let promise;
-	let current;
-
-	let info = {
-		ctx,
-		current: null,
-		token: null,
-		hasCatch: false,
-		pending: create_pending_block,
-		then: create_then_block,
-		catch: create_catch_block,
-		value: 3,
-		blocks: [,,,]
-	};
-
-	handle_promise(promise = /*metadata*/ ctx[0], info);
-
-	return {
-		c() {
-			await_block_anchor = empty();
-			info.block.c();
-		},
-		m(target, anchor) {
-			insert(target, await_block_anchor, anchor);
-			info.block.m(target, info.anchor = anchor);
-			info.mount = () => await_block_anchor.parentNode;
-			info.anchor = await_block_anchor;
-			current = true;
-		},
-		p(new_ctx, dirty) {
-			ctx = new_ctx;
-			info.ctx = ctx;
-
-			if (dirty & /*metadata*/ 1 && promise !== (promise = /*metadata*/ ctx[0]) && handle_promise(promise, info)) ; else {
-				const child_ctx = ctx.slice();
-				child_ctx[3] = info.resolved;
-				info.block.p(child_ctx, dirty);
-			}
-		},
-		i(local) {
-			if (current) return;
-			transition_in(info.block);
-			current = true;
-		},
-		o(local) {
-			for (let i = 0; i < 3; i += 1) {
-				const block = info.blocks[i];
-				transition_out(block);
-			}
-
-			current = false;
-		},
-		d(detaching) {
-			if (detaching) detach(await_block_anchor);
-			info.block.d(detaching);
-			info.token = null;
-			info = null;
-		}
-	};
-}
-
-// (1:0) <svelte:options immutable />  <script lang="ts">;  export let metadata;  </script>  {#if metadata}
-function create_catch_block(ctx) {
-	return {
-		c: noop,
-		m: noop,
-		p: noop,
-		i: noop,
-		o: noop,
-		d: noop
-	};
-}
-
-// (8:37)      <slot metadata="{resolvedMeta}
-function create_then_block(ctx) {
-	let current;
-	const default_slot_template = /*#slots*/ ctx[2].default;
-	const default_slot = create_slot(default_slot_template, ctx, /*$$scope*/ ctx[1], get_default_slot_context);
-
-	return {
-		c() {
-			if (default_slot) default_slot.c();
-		},
-		m(target, anchor) {
-			if (default_slot) {
-				default_slot.m(target, anchor);
-			}
-
-			current = true;
-		},
-		p(ctx, dirty) {
-			if (default_slot) {
-				if (default_slot.p && dirty & /*$$scope, metadata*/ 3) {
-					update_slot(default_slot, default_slot_template, ctx, /*$$scope*/ ctx[1], dirty, get_default_slot_changes, get_default_slot_context);
-				}
-			}
-		},
-		i(local) {
-			if (current) return;
-			transition_in(default_slot, local);
-			current = true;
-		},
-		o(local) {
-			transition_out(default_slot, local);
-			current = false;
-		},
-		d(detaching) {
-			if (default_slot) default_slot.d(detaching);
-		}
-	};
-}
-
-// (1:0) <svelte:options immutable />  <script lang="ts">;  export let metadata;  </script>  {#if metadata}
-function create_pending_block(ctx) {
-	return {
-		c: noop,
-		m: noop,
-		p: noop,
-		i: noop,
-		o: noop,
-		d: noop
-	};
-}
-
-function create_fragment$5(ctx) {
-	let current_block_type_index;
-	let if_block;
-	let if_block_anchor;
-	let current;
-	const if_block_creators = [create_if_block$2, create_else_block];
-	const if_blocks = [];
-
-	function select_block_type(ctx, dirty) {
-		if (/*metadata*/ ctx[0]) return 0;
-		return 1;
-	}
-
-	current_block_type_index = select_block_type(ctx);
-	if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
-
-	return {
-		c() {
-			if_block.c();
-			if_block_anchor = empty();
-		},
-		m(target, anchor) {
-			if_blocks[current_block_type_index].m(target, anchor);
-			insert(target, if_block_anchor, anchor);
 			current = true;
 		},
 		p(ctx, [dirty]) {
-			let previous_block_index = current_block_type_index;
-			current_block_type_index = select_block_type(ctx);
-
-			if (current_block_type_index === previous_block_index) {
-				if_blocks[current_block_type_index].p(ctx, dirty);
-			} else {
-				group_outros();
-
-				transition_out(if_blocks[previous_block_index], 1, 1, () => {
-					if_blocks[previous_block_index] = null;
-				});
-
-				check_outros();
-				if_block = if_blocks[current_block_type_index];
-
-				if (!if_block) {
-					if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
-					if_block.c();
-				} else {
-					if_block.p(ctx, dirty);
+			if (default_slot) {
+				if (default_slot.p && dirty & /*$$scope, current*/ 5) {
+					update_slot(default_slot, default_slot_template, ctx, /*$$scope*/ ctx[2], dirty, get_default_slot_changes, get_default_slot_context);
 				}
-
-				transition_in(if_block, 1);
-				if_block.m(if_block_anchor.parentNode, if_block_anchor);
 			}
 		},
 		i(local) {
 			if (current) return;
-			transition_in(if_block);
+			transition_in(default_slot, local);
 			current = true;
 		},
 		o(local) {
-			transition_out(if_block);
+			transition_out(default_slot, local);
 			current = false;
 		},
 		d(detaching) {
-			if_blocks[current_block_type_index].d(detaching);
-			if (detaching) detach(if_block_anchor);
+			if (default_slot) default_slot.d(detaching);
 		}
 	};
 }
 
-function instance$5($$self, $$props, $$invalidate) {
+function instance$6($$self, $$props, $$invalidate) {
 	let { $$slots: slots = {}, $$scope } = $$props;
+
+	var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+		function adopt(value) {
+			return value instanceof P
+			? value
+			: new P(function (resolve) {
+						resolve(value);
+					});
+		}
+
+		return new (P || (P = Promise))(function (resolve, reject) {
+				function fulfilled(value) {
+					try {
+						step(generator.next(value));
+					} catch(e) {
+						reject(e);
+					}
+				}
+
+				function rejected(value) {
+					try {
+						step(generator["throw"](value));
+					} catch(e) {
+						reject(e);
+					}
+				}
+
+				function step(result) {
+					result.done
+					? resolve(result.value)
+					: adopt(result.value).then(fulfilled, rejected);
+				}
+
+				step((generator = generator.apply(thisArg, _arguments || [])).next());
+			});
+	};
+
 	
 	let { metadata } = $$props;
 
+	// Keep the date mounted during refresh, and ignore superseded reads.
+	let current = { dots: [], classes: [] };
+
+	function resolve(request) {
+		return __awaiter(this, void 0, void 0, function* () {
+			if (!request) return;
+
+			try {
+				const result = yield request;
+				if (request === metadata) $$invalidate(0, current = result);
+			} catch(error) {
+				if (request === metadata) console.error("[Calendar] Metadata failed", error);
+			}
+		});
+	}
+
 	$$self.$$set = $$props => {
-		if ("metadata" in $$props) $$invalidate(0, metadata = $$props.metadata);
-		if ("$$scope" in $$props) $$invalidate(1, $$scope = $$props.$$scope);
+		if ("metadata" in $$props) $$invalidate(1, metadata = $$props.metadata);
+		if ("$$scope" in $$props) $$invalidate(2, $$scope = $$props.$$scope);
 	};
 
-	return [metadata, $$scope, slots];
+	$$self.$$.update = () => {
+		if ($$self.$$.dirty & /*metadata*/ 2) {
+			resolve(metadata);
+		}
+	};
+
+	return [current, metadata, $$scope, slots];
 }
 
 class MetadataResolver extends SvelteComponent {
 	constructor(options) {
 		super();
-		init(this, options, instance$5, create_fragment$5, not_equal, { metadata: 0 });
+		init(this, options, instance$6, create_fragment$6, not_equal, { metadata: 1 });
 	}
 }
 
@@ -2763,7 +2308,7 @@ function getMonth(displayedMonth, ..._args) {
     return month;
 }
 
-/* src\components\Day.svelte generated by Svelte v3.35.0 */
+/* node_modules/obsidian-calendar-ui/src/components/Day.svelte generated by Svelte v3.35.0 */
 
 function add_css$4() {
 	var style = element("style");
@@ -2774,15 +2319,15 @@ function add_css$4() {
 
 function get_each_context$3(ctx, list, i) {
 	const child_ctx = ctx.slice();
-	child_ctx[11] = list[i];
+	child_ctx[12] = list[i];
 	return child_ctx;
 }
 
-// (36:8) {#each metadata.dots as dot}
+// (37:8) {#each metadata.dots as dot}
 function create_each_block$3(ctx) {
 	let dot;
 	let current;
-	const dot_spread_levels = [/*dot*/ ctx[11]];
+	const dot_spread_levels = [/*dot*/ ctx[12]];
 	let dot_props = {};
 
 	for (let i = 0; i < dot_spread_levels.length; i += 1) {
@@ -2800,8 +2345,8 @@ function create_each_block$3(ctx) {
 			current = true;
 		},
 		p(ctx, dirty) {
-			const dot_changes = (dirty & /*metadata*/ 128)
-			? get_spread_update(dot_spread_levels, [get_spread_object(/*dot*/ ctx[11])])
+			const dot_changes = (dirty & /*metadata*/ 256)
+			? get_spread_update(dot_spread_levels, [get_spread_object(/*dot*/ ctx[12])])
 			: {};
 
 			dot.$set(dot_changes);
@@ -2821,7 +2366,7 @@ function create_each_block$3(ctx) {
 	};
 }
 
-// (22:2) <MetadataResolver metadata="{metadata}" let:metadata>
+// (23:2) <MetadataResolver metadata="{metadata}" let:metadata>
 function create_default_slot$1(ctx) {
 	let div1;
 	let t0_value = /*date*/ ctx[0].format("D") + "";
@@ -2832,7 +2377,7 @@ function create_default_slot$1(ctx) {
 	let current;
 	let mounted;
 	let dispose;
-	let each_value = /*metadata*/ ctx[7].dots;
+	let each_value = /*metadata*/ ctx[8].dots;
 	let each_blocks = [];
 
 	for (let i = 0; i < each_value.length; i += 1) {
@@ -2845,9 +2390,9 @@ function create_default_slot$1(ctx) {
 
 	let div1_levels = [
 		{
-			class: div1_class_value = `day ${/*metadata*/ ctx[7].classes.join(" ")}`
+			class: div1_class_value = `day ${/*metadata*/ ctx[8].classes.join(" ")}`
 		},
-		/*metadata*/ ctx[7].dataAttributes || {}
+		/*metadata*/ ctx[8].dataAttributes || {}
 	];
 
 	let div1_data = {};
@@ -2869,9 +2414,9 @@ function create_default_slot$1(ctx) {
 
 			attr(div0, "class", "dot-container svelte-q3wqg9");
 			set_attributes(div1, div1_data);
-			toggle_class(div1, "active", /*selectedId*/ ctx[6] === getDateUID_1(/*date*/ ctx[0], "day"));
-			toggle_class(div1, "adjacent-month", !/*date*/ ctx[0].isSame(/*displayedMonth*/ ctx[5], "month"));
-			toggle_class(div1, "today", /*date*/ ctx[0].isSame(/*today*/ ctx[4], "day"));
+			toggle_class(div1, "active", /*selectedId*/ ctx[7] === getDateUID_1(/*date*/ ctx[0], "day"));
+			toggle_class(div1, "adjacent-month", !/*date*/ ctx[0].isSame(/*displayedMonth*/ ctx[6], "month"));
+			toggle_class(div1, "today", /*date*/ ctx[0].isSame(/*today*/ ctx[5], "day"));
 			toggle_class(div1, "svelte-q3wqg9", true);
 		},
 		m(target, anchor) {
@@ -2889,13 +2434,13 @@ function create_default_slot$1(ctx) {
 			if (!mounted) {
 				dispose = [
 					listen(div1, "click", function () {
-						if (is_function(/*onClick*/ ctx[2] && /*click_handler*/ ctx[8])) (/*onClick*/ ctx[2] && /*click_handler*/ ctx[8]).apply(this, arguments);
+						if (is_function(/*onClick*/ ctx[3] && /*click_handler*/ ctx[9])) (/*onClick*/ ctx[3] && /*click_handler*/ ctx[9]).apply(this, arguments);
 					}),
 					listen(div1, "contextmenu", function () {
-						if (is_function(/*onContextMenu*/ ctx[3] && /*contextmenu_handler*/ ctx[9])) (/*onContextMenu*/ ctx[3] && /*contextmenu_handler*/ ctx[9]).apply(this, arguments);
+						if (is_function(/*onContextMenu*/ ctx[4] && /*contextmenu_handler*/ ctx[10])) (/*onContextMenu*/ ctx[4] && /*contextmenu_handler*/ ctx[10]).apply(this, arguments);
 					}),
 					listen(div1, "pointerover", function () {
-						if (is_function(/*onHover*/ ctx[1] && /*pointerover_handler*/ ctx[10])) (/*onHover*/ ctx[1] && /*pointerover_handler*/ ctx[10]).apply(this, arguments);
+						if (is_function(/*onHover*/ ctx[2] && /*pointerover_handler*/ ctx[11])) (/*onHover*/ ctx[2] && /*pointerover_handler*/ ctx[11]).apply(this, arguments);
 					})
 				];
 
@@ -2906,8 +2451,8 @@ function create_default_slot$1(ctx) {
 			ctx = new_ctx;
 			if ((!current || dirty & /*date*/ 1) && t0_value !== (t0_value = /*date*/ ctx[0].format("D") + "")) set_data(t0, t0_value);
 
-			if (dirty & /*metadata*/ 128) {
-				each_value = /*metadata*/ ctx[7].dots;
+			if (dirty & /*metadata*/ 256) {
+				each_value = /*metadata*/ ctx[8].dots;
 				let i;
 
 				for (i = 0; i < each_value.length; i += 1) {
@@ -2934,13 +2479,13 @@ function create_default_slot$1(ctx) {
 			}
 
 			set_attributes(div1, div1_data = get_spread_update(div1_levels, [
-				(!current || dirty & /*metadata*/ 128 && div1_class_value !== (div1_class_value = `day ${/*metadata*/ ctx[7].classes.join(" ")}`)) && { class: div1_class_value },
-				dirty & /*metadata*/ 128 && (/*metadata*/ ctx[7].dataAttributes || {})
+				(!current || dirty & /*metadata*/ 256 && div1_class_value !== (div1_class_value = `day ${/*metadata*/ ctx[8].classes.join(" ")}`)) && { class: div1_class_value },
+				dirty & /*metadata*/ 256 && (/*metadata*/ ctx[8].dataAttributes || {})
 			]));
 
-			toggle_class(div1, "active", /*selectedId*/ ctx[6] === getDateUID_1(/*date*/ ctx[0], "day"));
-			toggle_class(div1, "adjacent-month", !/*date*/ ctx[0].isSame(/*displayedMonth*/ ctx[5], "month"));
-			toggle_class(div1, "today", /*date*/ ctx[0].isSame(/*today*/ ctx[4], "day"));
+			toggle_class(div1, "active", /*selectedId*/ ctx[7] === getDateUID_1(/*date*/ ctx[0], "day"));
+			toggle_class(div1, "adjacent-month", !/*date*/ ctx[0].isSame(/*displayedMonth*/ ctx[6], "month"));
+			toggle_class(div1, "today", /*date*/ ctx[0].isSame(/*today*/ ctx[5], "day"));
 			toggle_class(div1, "svelte-q3wqg9", true);
 		},
 		i(local) {
@@ -2970,19 +2515,20 @@ function create_default_slot$1(ctx) {
 	};
 }
 
-function create_fragment$4(ctx) {
+function create_fragment$5(ctx) {
 	let td;
 	let metadataresolver;
+	let td_class_value;
 	let current;
 
 	metadataresolver = new MetadataResolver({
 			props: {
-				metadata: /*metadata*/ ctx[7],
+				metadata: /*metadata*/ ctx[8],
 				$$slots: {
 					default: [
 						create_default_slot$1,
-						({ metadata }) => ({ 7: metadata }),
-						({ metadata }) => metadata ? 128 : 0
+						({ metadata }) => ({ 8: metadata }),
+						({ metadata }) => metadata ? 256 : 0
 					]
 				},
 				$$scope: { ctx }
@@ -2993,6 +2539,7 @@ function create_fragment$4(ctx) {
 		c() {
 			td = element("td");
 			create_component(metadataresolver.$$.fragment);
+			attr(td, "class", td_class_value = "" + (null_to_empty(/*columnClass*/ ctx[1]) + " svelte-q3wqg9"));
 		},
 		m(target, anchor) {
 			insert(target, td, anchor);
@@ -3001,13 +2548,17 @@ function create_fragment$4(ctx) {
 		},
 		p(ctx, [dirty]) {
 			const metadataresolver_changes = {};
-			if (dirty & /*metadata*/ 128) metadataresolver_changes.metadata = /*metadata*/ ctx[7];
+			if (dirty & /*metadata*/ 256) metadataresolver_changes.metadata = /*metadata*/ ctx[8];
 
-			if (dirty & /*$$scope, metadata, selectedId, date, displayedMonth, today, onClick, onContextMenu, onHover*/ 16639) {
+			if (dirty & /*$$scope, metadata, selectedId, date, displayedMonth, today, onClick, onContextMenu, onHover*/ 33277) {
 				metadataresolver_changes.$$scope = { dirty, ctx };
 			}
 
 			metadataresolver.$set(metadataresolver_changes);
+
+			if (!current || dirty & /*columnClass*/ 2 && td_class_value !== (td_class_value = "" + (null_to_empty(/*columnClass*/ ctx[1]) + " svelte-q3wqg9"))) {
+				attr(td, "class", td_class_value);
+			}
 		},
 		i(local) {
 			if (current) return;
@@ -3025,10 +2576,11 @@ function create_fragment$4(ctx) {
 	};
 }
 
-function instance$4($$self, $$props, $$invalidate) {
+function instance$5($$self, $$props, $$invalidate) {
 	
 	
 	let { date } = $$props;
+	let { columnClass } = $$props;
 	let { metadata } = $$props;
 	let { onHover } = $$props;
 	let { onClick } = $$props;
@@ -3042,17 +2594,19 @@ function instance$4($$self, $$props, $$invalidate) {
 
 	$$self.$$set = $$props => {
 		if ("date" in $$props) $$invalidate(0, date = $$props.date);
-		if ("metadata" in $$props) $$invalidate(7, metadata = $$props.metadata);
-		if ("onHover" in $$props) $$invalidate(1, onHover = $$props.onHover);
-		if ("onClick" in $$props) $$invalidate(2, onClick = $$props.onClick);
-		if ("onContextMenu" in $$props) $$invalidate(3, onContextMenu = $$props.onContextMenu);
-		if ("today" in $$props) $$invalidate(4, today = $$props.today);
-		if ("displayedMonth" in $$props) $$invalidate(5, displayedMonth = $$props.displayedMonth);
-		if ("selectedId" in $$props) $$invalidate(6, selectedId = $$props.selectedId);
+		if ("columnClass" in $$props) $$invalidate(1, columnClass = $$props.columnClass);
+		if ("metadata" in $$props) $$invalidate(8, metadata = $$props.metadata);
+		if ("onHover" in $$props) $$invalidate(2, onHover = $$props.onHover);
+		if ("onClick" in $$props) $$invalidate(3, onClick = $$props.onClick);
+		if ("onContextMenu" in $$props) $$invalidate(4, onContextMenu = $$props.onContextMenu);
+		if ("today" in $$props) $$invalidate(5, today = $$props.today);
+		if ("displayedMonth" in $$props) $$invalidate(6, displayedMonth = $$props.displayedMonth);
+		if ("selectedId" in $$props) $$invalidate(7, selectedId = $$props.selectedId);
 	};
 
 	return [
 		date,
+		columnClass,
 		onHover,
 		onClick,
 		onContextMenu,
@@ -3071,20 +2625,21 @@ class Day extends SvelteComponent {
 		super();
 		if (!document.getElementById("svelte-q3wqg9-style")) add_css$4();
 
-		init(this, options, instance$4, create_fragment$4, not_equal, {
+		init(this, options, instance$5, create_fragment$5, not_equal, {
 			date: 0,
-			metadata: 7,
-			onHover: 1,
-			onClick: 2,
-			onContextMenu: 3,
-			today: 4,
-			displayedMonth: 5,
-			selectedId: 6
+			columnClass: 1,
+			metadata: 8,
+			onHover: 2,
+			onClick: 3,
+			onContextMenu: 4,
+			today: 5,
+			displayedMonth: 6,
+			selectedId: 7
 		});
 	}
 }
 
-/* src\components\Arrow.svelte generated by Svelte v3.35.0 */
+/* node_modules/obsidian-calendar-ui/src/components/Arrow.svelte generated by Svelte v3.35.0 */
 
 function add_css$3() {
 	var style = element("style");
@@ -3093,7 +2648,7 @@ function add_css$3() {
 	append(document.head, style);
 }
 
-function create_fragment$3(ctx) {
+function create_fragment$4(ctx) {
 	let div;
 	let svg;
 	let path;
@@ -3151,7 +2706,7 @@ function create_fragment$3(ctx) {
 	};
 }
 
-function instance$3($$self, $$props, $$invalidate) {
+function instance$4($$self, $$props, $$invalidate) {
 	let { onClick } = $$props;
 	let { tooltip } = $$props;
 	let { direction } = $$props;
@@ -3172,27 +2727,27 @@ class Arrow extends SvelteComponent {
 	constructor(options) {
 		super();
 		if (!document.getElementById("svelte-156w7na-style")) add_css$3();
-		init(this, options, instance$3, create_fragment$3, safe_not_equal, { onClick: 0, tooltip: 1, direction: 2 });
+		init(this, options, instance$4, create_fragment$4, safe_not_equal, { onClick: 0, tooltip: 1, direction: 2 });
 	}
 }
 
-/* src\components\Nav.svelte generated by Svelte v3.35.0 */
+/* node_modules/obsidian-calendar-ui/src/components/Nav.svelte generated by Svelte v3.35.0 */
 
 function add_css$2() {
 	var style = element("style");
-	style.id = "svelte-r96tv9-style";
-	style.textContent = ".nav.svelte-r96tv9.svelte-r96tv9{align-items:center;display:flex;margin:0.6em 0 0.6em;padding:0 8px;width:100%}.nav.is-mobile.svelte-r96tv9.svelte-r96tv9{padding:0}.title-container.svelte-r96tv9.svelte-r96tv9{display:flex;flex-direction:column;align-items:center}.title.svelte-r96tv9.svelte-r96tv9{color:var(--color-text-title);font-size:1.5em;margin:0}.is-mobile.svelte-r96tv9 .title.svelte-r96tv9{font-size:1.3em}.month.svelte-r96tv9.svelte-r96tv9{font-weight:500;text-transform:capitalize;cursor:pointer}.year.svelte-r96tv9.svelte-r96tv9{color:var(--interactive-accent);cursor:pointer}.quarters.svelte-r96tv9.svelte-r96tv9{display:flex;justify-content:center;align-items:center;margin-top:4px;padding:0 2px}.quarter.svelte-r96tv9.svelte-r96tv9{font-size:0.6em;color:var(--text-muted);margin:0 4px;cursor:pointer}.quarter.active.svelte-r96tv9.svelte-r96tv9{color:var(--interactive-accent);font-weight:bold}.divider.svelte-r96tv9.svelte-r96tv9{font-size:0.4em;color:var(--text-muted);margin:0 2px}.right-nav.svelte-r96tv9.svelte-r96tv9{display:flex;justify-content:center;margin-left:auto}.reset-button.svelte-r96tv9.svelte-r96tv9{cursor:pointer;border-radius:4px;color:var(--text-muted);font-size:0.7em;font-weight:600;letter-spacing:1px;margin:0 4px;padding:0 4px;text-transform:uppercase}.is-mobile.svelte-r96tv9 .reset-button.svelte-r96tv9{display:none}";
+	style.id = "svelte-hj3qr0-style";
+	style.textContent = ".nav.svelte-hj3qr0.svelte-hj3qr0{align-items:center;display:flex;margin:0.6em 0 1em;padding:0 8px;width:100%}.nav.is-mobile.svelte-hj3qr0.svelte-hj3qr0{padding:0}.title.svelte-hj3qr0.svelte-hj3qr0{color:var(--color-text-title);font-size:1.5em;margin:0}.is-mobile.svelte-hj3qr0 .title.svelte-hj3qr0{font-size:1.3em}.month.svelte-hj3qr0.svelte-hj3qr0{font-weight:500;text-transform:capitalize;cursor:pointer}.year.svelte-hj3qr0.svelte-hj3qr0{color:var(--interactive-accent);cursor:pointer}.quarters.svelte-hj3qr0.svelte-hj3qr0{display:flex;justify-content:center;align-items:center;margin-top:4px;padding:0 2px}.quarter.svelte-hj3qr0.svelte-hj3qr0{font-size:0.6em;color:var(--text-muted);margin:0 4px;cursor:pointer}.quarter.active.svelte-hj3qr0.svelte-hj3qr0{color:var(--interactive-accent);font-weight:bold}.right-nav.svelte-hj3qr0.svelte-hj3qr0{display:flex;justify-content:center;align-items:center}.reset-button.svelte-hj3qr0.svelte-hj3qr0{cursor:pointer;border-radius:4px;color:var(--text-muted);font-size:0.7em;font-weight:600;letter-spacing:1px;margin:0 4px;padding:0px 4px;text-transform:uppercase}.is-mobile.svelte-hj3qr0 .reset-button.svelte-hj3qr0{display:none}";
 	append(document.head, style);
 }
 
 function get_each_context$2(ctx, list, i) {
 	const child_ctx = ctx.slice();
-	child_ctx[18] = list[i];
-	child_ctx[20] = i;
+	child_ctx[15] = list[i];
+	child_ctx[17] = i;
 	return child_ctx;
 }
 
-// (46:4) {#if quarterVisible}
+// (36:2) {#if quarterVisible}
 function create_if_block$1(ctx) {
 	let div;
 	let each_value = [1, 2, 3, 4];
@@ -3210,7 +2765,7 @@ function create_if_block$1(ctx) {
 				each_blocks[i].c();
 			}
 
-			attr(div, "class", "quarters svelte-r96tv9");
+			attr(div, "class", "quarters svelte-hj3qr0");
 		},
 		m(target, anchor) {
 			insert(target, div, anchor);
@@ -3220,7 +2775,7 @@ function create_if_block$1(ctx) {
 			}
 		},
 		p(ctx, dirty) {
-			if (dirty & /*currentQuarter, onClickQuarter, getStartOfQuarter, displayedMonth*/ 2433) {
+			if (dirty & /*periodNotes, displayedMonth, onClickQuarter*/ 289) {
 				each_value = [1, 2, 3, 4];
 				let i;
 
@@ -3248,59 +2803,31 @@ function create_if_block$1(ctx) {
 	};
 }
 
-// (58:10) {#if index < 3}
-function create_if_block_1$1(ctx) {
-	let span;
-
-	return {
-		c() {
-			span = element("span");
-			span.textContent = "•";
-			attr(span, "class", "divider svelte-r96tv9");
-		},
-		m(target, anchor) {
-			insert(target, span, anchor);
-		},
-		d(detaching) {
-			if (detaching) detach(span);
-		}
-	};
-}
-
-// (48:8) {#each [1, 2, 3, 4] as quarter, index}
+// (38:6) {#each [1, 2, 3, 4] as quarter, index}
 function create_each_block$2(ctx) {
 	let span;
 	let t0;
 	let t1;
-	let t2;
-	let if_block_anchor;
 	let mounted;
 	let dispose;
 
 	function click_handler_2(...args) {
-		return /*click_handler_2*/ ctx[17](/*quarter*/ ctx[18], ...args);
+		return /*click_handler_2*/ ctx[14](/*quarter*/ ctx[15], ...args);
 	}
-
-	let if_block = /*index*/ ctx[20] < 3 && create_if_block_1$1();
 
 	return {
 		c() {
 			span = element("span");
 			t0 = text("Q");
-			t1 = text(/*quarter*/ ctx[18]);
-			t2 = space();
-			if (if_block) if_block.c();
-			if_block_anchor = empty();
-			attr(span, "class", "quarter svelte-r96tv9");
-			toggle_class(span, "active", /*quarter*/ ctx[18] === /*currentQuarter*/ ctx[8]);
+			t1 = text(/*quarter*/ ctx[15]);
+			attr(span, "class", "quarter svelte-hj3qr0");
+			toggle_class(span, "has-note", /*periodNotes*/ ctx[5].quarters[/*index*/ ctx[17]]);
+			toggle_class(span, "active", /*quarter*/ ctx[15] === /*displayedMonth*/ ctx[0].quarter());
 		},
 		m(target, anchor) {
 			insert(target, span, anchor);
 			append(span, t0);
 			append(span, t1);
-			insert(target, t2, anchor);
-			if (if_block) if_block.m(target, anchor);
-			insert(target, if_block_anchor, anchor);
 
 			if (!mounted) {
 				dispose = listen(span, "click", click_handler_2);
@@ -3310,24 +2837,24 @@ function create_each_block$2(ctx) {
 		p(new_ctx, dirty) {
 			ctx = new_ctx;
 
-			if (dirty & /*currentQuarter*/ 256) {
-				toggle_class(span, "active", /*quarter*/ ctx[18] === /*currentQuarter*/ ctx[8]);
+			if (dirty & /*periodNotes*/ 32) {
+				toggle_class(span, "has-note", /*periodNotes*/ ctx[5].quarters[/*index*/ ctx[17]]);
+			}
+
+			if (dirty & /*displayedMonth*/ 1) {
+				toggle_class(span, "active", /*quarter*/ ctx[15] === /*displayedMonth*/ ctx[0].quarter());
 			}
 		},
 		d(detaching) {
 			if (detaching) detach(span);
-			if (detaching) detach(t2);
-			if (if_block) if_block.d(detaching);
-			if (detaching) detach(if_block_anchor);
 			mounted = false;
 			dispose();
 		}
 	};
 }
 
-function create_fragment$2(ctx) {
-	let div3;
-	let div0;
+function create_fragment$3(ctx) {
+	let div2;
 	let h3;
 	let span0;
 	let t0_value = /*displayedMonth*/ ctx[0].format("MMM") + "";
@@ -3338,10 +2865,11 @@ function create_fragment$2(ctx) {
 	let t2;
 	let t3;
 	let t4;
-	let div2;
+	let div1;
 	let arrow0;
 	let t5;
-	let div1;
+	let div0;
+	let t6;
 	let t7;
 	let arrow1;
 	let current;
@@ -3367,8 +2895,7 @@ function create_fragment$2(ctx) {
 
 	return {
 		c() {
-			div3 = element("div");
-			div0 = element("div");
+			div2 = element("div");
 			h3 = element("h3");
 			span0 = element("span");
 			t0 = text(t0_value);
@@ -3378,47 +2905,48 @@ function create_fragment$2(ctx) {
 			t3 = space();
 			if (if_block) if_block.c();
 			t4 = space();
-			div2 = element("div");
+			div1 = element("div");
 			create_component(arrow0.$$.fragment);
 			t5 = space();
-			div1 = element("div");
-			div1.textContent = `${/*todayDisplayStr*/ ctx[9]}`;
+			div0 = element("div");
+			t6 = text(/*todayDisplayStr*/ ctx[9]);
 			t7 = space();
 			create_component(arrow1.$$.fragment);
-			attr(span0, "class", "month svelte-r96tv9");
-			attr(span1, "class", "year svelte-r96tv9");
-			attr(h3, "class", "title svelte-r96tv9");
-			attr(div0, "class", "title-container svelte-r96tv9");
-			attr(div1, "class", "reset-button svelte-r96tv9");
-			attr(div2, "class", "right-nav svelte-r96tv9");
-			attr(div3, "class", "nav svelte-r96tv9");
-			toggle_class(div3, "is-mobile", /*isMobile*/ ctx[10]);
+			attr(span0, "class", "month svelte-hj3qr0");
+			toggle_class(span0, "has-note", /*periodNotes*/ ctx[5].month);
+			attr(span1, "class", "year svelte-hj3qr0");
+			toggle_class(span1, "has-note", /*periodNotes*/ ctx[5].year);
+			attr(h3, "class", "title svelte-hj3qr0");
+			attr(div0, "class", "reset-button svelte-hj3qr0");
+			attr(div1, "class", "right-nav svelte-hj3qr0");
+			attr(div2, "class", "nav svelte-hj3qr0");
+			toggle_class(div2, "is-mobile", /*isMobile*/ ctx[10]);
 		},
 		m(target, anchor) {
-			insert(target, div3, anchor);
-			append(div3, div0);
-			append(div0, h3);
+			insert(target, div2, anchor);
+			append(div2, h3);
 			append(h3, span0);
 			append(span0, t0);
 			append(h3, t1);
 			append(h3, span1);
 			append(span1, t2);
-			append(div0, t3);
-			if (if_block) if_block.m(div0, null);
-			append(div3, t4);
-			append(div3, div2);
-			mount_component(arrow0, div2, null);
-			append(div2, t5);
+			append(div2, t3);
+			if (if_block) if_block.m(div2, null);
+			append(div2, t4);
 			append(div2, div1);
-			append(div2, t7);
-			mount_component(arrow1, div2, null);
+			mount_component(arrow0, div1, null);
+			append(div1, t5);
+			append(div1, div0);
+			append(div0, t6);
+			append(div1, t7);
+			mount_component(arrow1, div1, null);
 			current = true;
 
 			if (!mounted) {
 				dispose = [
-					listen(span0, "click", /*click_handler*/ ctx[15]),
-					listen(span1, "click", /*click_handler_1*/ ctx[16]),
-					listen(div1, "click", function () {
+					listen(span0, "click", /*click_handler*/ ctx[12]),
+					listen(span1, "click", /*click_handler_1*/ ctx[13]),
+					listen(div0, "click", function () {
 						if (is_function(/*resetDisplayedMonth*/ ctx[1])) /*resetDisplayedMonth*/ ctx[1].apply(this, arguments);
 					})
 				];
@@ -3429,7 +2957,16 @@ function create_fragment$2(ctx) {
 		p(new_ctx, [dirty]) {
 			ctx = new_ctx;
 			if ((!current || dirty & /*displayedMonth*/ 1) && t0_value !== (t0_value = /*displayedMonth*/ ctx[0].format("MMM") + "")) set_data(t0, t0_value);
+
+			if (dirty & /*periodNotes*/ 32) {
+				toggle_class(span0, "has-note", /*periodNotes*/ ctx[5].month);
+			}
+
 			if ((!current || dirty & /*displayedMonth*/ 1) && t2_value !== (t2_value = /*displayedMonth*/ ctx[0].format("YYYY") + "")) set_data(t2, t2_value);
+
+			if (dirty & /*periodNotes*/ 32) {
+				toggle_class(span1, "has-note", /*periodNotes*/ ctx[5].year);
+			}
 
 			if (/*quarterVisible*/ ctx[4]) {
 				if (if_block) {
@@ -3437,7 +2974,7 @@ function create_fragment$2(ctx) {
 				} else {
 					if_block = create_if_block$1(ctx);
 					if_block.c();
-					if_block.m(div0, null);
+					if_block.m(div2, t4);
 				}
 			} else if (if_block) {
 				if_block.d(1);
@@ -3447,6 +2984,7 @@ function create_fragment$2(ctx) {
 			const arrow0_changes = {};
 			if (dirty & /*decrementDisplayedMonth*/ 8) arrow0_changes.onClick = /*decrementDisplayedMonth*/ ctx[3];
 			arrow0.$set(arrow0_changes);
+			if (!current || dirty & /*todayDisplayStr*/ 512) set_data(t6, /*todayDisplayStr*/ ctx[9]);
 			const arrow1_changes = {};
 			if (dirty & /*incrementDisplayedMonth*/ 4) arrow1_changes.onClick = /*incrementDisplayedMonth*/ ctx[2];
 			arrow1.$set(arrow1_changes);
@@ -3463,7 +3001,7 @@ function create_fragment$2(ctx) {
 			current = false;
 		},
 		d(detaching) {
-			if (detaching) detach(div3);
+			if (detaching) detach(div2);
 			if (if_block) if_block.d();
 			destroy_component(arrow0);
 			destroy_component(arrow1);
@@ -3473,12 +3011,8 @@ function create_fragment$2(ctx) {
 	};
 }
 
-function getCurrentQuarter(month) {
-	return Math.floor(month / 3) + 1;
-}
-
-function instance$2($$self, $$props, $$invalidate) {
-	let currentQuarter;
+function instance$3($$self, $$props, $$invalidate) {
+	let todayDisplayStr;
 	
 	let { displayedMonth } = $$props;
 	let { today } = $$props;
@@ -3486,23 +3020,13 @@ function instance$2($$self, $$props, $$invalidate) {
 	let { incrementDisplayedMonth } = $$props;
 	let { decrementDisplayedMonth } = $$props;
 	let { quarterVisible } = $$props;
-	let { onClickDay } = $$props;
-	let { onClickWeek } = $$props;
+	let { periodNotes } = $$props;
 	let { onClickMonth } = $$props;
 	let { onClickYear } = $$props;
 	let { onClickQuarter } = $$props;
 
-	// Get the word 'Today' but localized to the current language
-	const todayDisplayStr = today.calendar().split(/\d|\s/)[0];
-
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	let isMobile = window.app.isMobile;
-
-	// Function to get the start of a quarter
-	function getStartOfQuarter(year, quarter) {
-		const startMonth = (quarter - 1) * 3; // Calculate the starting month of the quarter
-		return displayedMonth.clone().year(year).month(startMonth).startOf("month");
-	}
 
 	const click_handler = event => {
 		onClickMonth(displayedMonth, event.metaKey);
@@ -3512,25 +3036,25 @@ function instance$2($$self, $$props, $$invalidate) {
 		onClickYear(displayedMonth, event.metaKey);
 	};
 
-	const click_handler_2 = (quarter, event) => onClickQuarter(getStartOfQuarter(displayedMonth.year(), quarter), event.metaKey);
+	const click_handler_2 = (quarter, event) => onClickQuarter(displayedMonth.clone().quarter(quarter).startOf("quarter"), event.metaKey);
 
 	$$self.$$set = $$props => {
 		if ("displayedMonth" in $$props) $$invalidate(0, displayedMonth = $$props.displayedMonth);
-		if ("today" in $$props) $$invalidate(12, today = $$props.today);
+		if ("today" in $$props) $$invalidate(11, today = $$props.today);
 		if ("resetDisplayedMonth" in $$props) $$invalidate(1, resetDisplayedMonth = $$props.resetDisplayedMonth);
 		if ("incrementDisplayedMonth" in $$props) $$invalidate(2, incrementDisplayedMonth = $$props.incrementDisplayedMonth);
 		if ("decrementDisplayedMonth" in $$props) $$invalidate(3, decrementDisplayedMonth = $$props.decrementDisplayedMonth);
 		if ("quarterVisible" in $$props) $$invalidate(4, quarterVisible = $$props.quarterVisible);
-		if ("onClickDay" in $$props) $$invalidate(13, onClickDay = $$props.onClickDay);
-		if ("onClickWeek" in $$props) $$invalidate(14, onClickWeek = $$props.onClickWeek);
-		if ("onClickMonth" in $$props) $$invalidate(5, onClickMonth = $$props.onClickMonth);
-		if ("onClickYear" in $$props) $$invalidate(6, onClickYear = $$props.onClickYear);
-		if ("onClickQuarter" in $$props) $$invalidate(7, onClickQuarter = $$props.onClickQuarter);
+		if ("periodNotes" in $$props) $$invalidate(5, periodNotes = $$props.periodNotes);
+		if ("onClickMonth" in $$props) $$invalidate(6, onClickMonth = $$props.onClickMonth);
+		if ("onClickYear" in $$props) $$invalidate(7, onClickYear = $$props.onClickYear);
+		if ("onClickQuarter" in $$props) $$invalidate(8, onClickQuarter = $$props.onClickQuarter);
 	};
 
 	$$self.$$.update = () => {
-		if ($$self.$$.dirty & /*displayedMonth*/ 1) {
-			$$invalidate(8, currentQuarter = getCurrentQuarter(displayedMonth.month()));
+		if ($$self.$$.dirty & /*today*/ 2048) {
+			// Get the word 'Today' but localized to the current language
+			$$invalidate(9, todayDisplayStr = today.calendar().split(/\d|\s/)[0]);
 		}
 	};
 
@@ -3540,16 +3064,13 @@ function instance$2($$self, $$props, $$invalidate) {
 		incrementDisplayedMonth,
 		decrementDisplayedMonth,
 		quarterVisible,
+		periodNotes,
 		onClickMonth,
 		onClickYear,
 		onClickQuarter,
-		currentQuarter,
 		todayDisplayStr,
 		isMobile,
-		getStartOfQuarter,
 		today,
-		onClickDay,
-		onClickWeek,
 		click_handler,
 		click_handler_1,
 		click_handler_2
@@ -3559,25 +3080,24 @@ function instance$2($$self, $$props, $$invalidate) {
 class Nav extends SvelteComponent {
 	constructor(options) {
 		super();
-		if (!document.getElementById("svelte-r96tv9-style")) add_css$2();
+		if (!document.getElementById("svelte-hj3qr0-style")) add_css$2();
 
-		init(this, options, instance$2, create_fragment$2, safe_not_equal, {
+		init(this, options, instance$3, create_fragment$3, safe_not_equal, {
 			displayedMonth: 0,
-			today: 12,
+			today: 11,
 			resetDisplayedMonth: 1,
 			incrementDisplayedMonth: 2,
 			decrementDisplayedMonth: 3,
 			quarterVisible: 4,
-			onClickDay: 13,
-			onClickWeek: 14,
-			onClickMonth: 5,
-			onClickYear: 6,
-			onClickQuarter: 7
+			periodNotes: 5,
+			onClickMonth: 6,
+			onClickYear: 7,
+			onClickQuarter: 8
 		});
 	}
 }
 
-/* src\components\WeekNum.svelte generated by Svelte v3.35.0 */
+/* node_modules/obsidian-calendar-ui/src/components/WeekNum.svelte generated by Svelte v3.35.0 */
 
 function add_css$1() {
 	var style = element("style");
@@ -3592,7 +3112,7 @@ function get_each_context$1(ctx, list, i) {
 	return child_ctx;
 }
 
-// (36:8) {#each metadata.dots as dot}
+// (37:8) {#each metadata.dots as dot}
 function create_each_block$1(ctx) {
 	let dot;
 	let current;
@@ -3642,6 +3162,7 @@ function create_default_slot(ctx) {
 	let t1;
 	let div0;
 	let div1_class_value;
+	let div1_data_reviewed_value;
 	let current;
 	let mounted;
 	let dispose;
@@ -3669,6 +3190,7 @@ function create_default_slot(ctx) {
 
 			attr(div0, "class", "dot-container");
 			attr(div1, "class", div1_class_value = "" + (null_to_empty(`week-num ${/*metadata*/ ctx[7].classes.join(" ")}`) + " svelte-1cyczq7"));
+			attr(div1, "data-reviewed", div1_data_reviewed_value = /*metadata*/ ctx[7].dataAttributes?.["data-reviewed"]);
 			toggle_class(div1, "active", /*selectedId*/ ctx[6] === getDateUID_1(/*days*/ ctx[1][0], "week"));
 		},
 		m(target, anchor) {
@@ -3734,6 +3256,10 @@ function create_default_slot(ctx) {
 				attr(div1, "class", div1_class_value);
 			}
 
+			if (!current || dirty & /*metadata*/ 128 && div1_data_reviewed_value !== (div1_data_reviewed_value = /*metadata*/ ctx[7].dataAttributes?.["data-reviewed"])) {
+				attr(div1, "data-reviewed", div1_data_reviewed_value);
+			}
+
 			if (dirty & /*metadata, selectedId, getDateUID, days*/ 194) {
 				toggle_class(div1, "active", /*selectedId*/ ctx[6] === getDateUID_1(/*days*/ ctx[1][0], "week"));
 			}
@@ -3765,7 +3291,7 @@ function create_default_slot(ctx) {
 	};
 }
 
-function create_fragment$1(ctx) {
+function create_fragment$2(ctx) {
 	let td;
 	let metadataresolver;
 	let td_class_value;
@@ -3826,7 +3352,7 @@ function create_fragment$1(ctx) {
 	};
 }
 
-function instance$1($$self, $$props, $$invalidate) {
+function instance$2($$self, $$props, $$invalidate) {
 	
 	
 	let { weekNum } = $$props;
@@ -3880,7 +3406,7 @@ class WeekNum extends SvelteComponent {
 		super();
 		if (!document.getElementById("svelte-1cyczq7-style")) add_css$1();
 
-		init(this, options, instance$1, create_fragment$1, not_equal, {
+		init(this, options, instance$2, create_fragment$2, not_equal, {
 			weekNum: 0,
 			days: 1,
 			metadata: 7,
@@ -3913,7 +3439,7 @@ function getWeeklyMetadata(sources, date, ..._args) {
     return metadataReducer(sources.map((source) => source.getWeeklyMetadata(date)));
 }
 
-/* src\components\Calendar.svelte generated by Svelte v3.35.0 */
+/* node_modules/obsidian-calendar-ui/src/components/Calendar.svelte generated by Svelte v3.35.0 */
 
 function add_css() {
 	var style = element("style");
@@ -3924,35 +3450,38 @@ function add_css() {
 
 function get_each_context(ctx, list, i) {
 	const child_ctx = ctx.slice();
-	child_ctx[23] = list[i];
+	child_ctx[26] = list[i];
 	return child_ctx;
 }
 
 function get_each_context_1(ctx, list, i) {
 	const child_ctx = ctx.slice();
-	child_ctx[26] = list[i];
+	child_ctx[29] = list[i];
+	child_ctx[31] = i;
 	return child_ctx;
 }
 
 function get_each_context_2(ctx, list, i) {
 	const child_ctx = ctx.slice();
-	child_ctx[29] = list[i];
+	child_ctx[32] = list[i];
+	child_ctx[31] = i;
 	return child_ctx;
 }
 
 function get_each_context_3(ctx, list, i) {
 	const child_ctx = ctx.slice();
-	child_ctx[32] = list[i];
+	child_ctx[34] = list[i];
 	return child_ctx;
 }
 
-// (64:6) {#if showWeekNums && !showWeekNumsRight}
-function create_if_block_4(ctx) {
+// (76:6) {#if showWeekNums && !showWeekNumsRight}
+function create_if_block_5(ctx) {
 	let col;
 
 	return {
 		c() {
 			col = element("col");
+			attr(col, "class", "week-column");
 		},
 		m(target, anchor) {
 			insert(target, col, anchor);
@@ -3963,7 +3492,7 @@ function create_if_block_4(ctx) {
 	};
 }
 
-// (67:6) {#each month[1].days as date}
+// (79:6) {#each weekends as weekend}
 function create_each_block_3(ctx) {
 	let col;
 
@@ -3971,14 +3500,14 @@ function create_each_block_3(ctx) {
 		c() {
 			col = element("col");
 			attr(col, "class", "svelte-pcimu8");
-			toggle_class(col, "weekend", isWeekend(/*date*/ ctx[32]));
+			toggle_class(col, "weekend", /*weekend*/ ctx[34]);
 		},
 		m(target, anchor) {
 			insert(target, col, anchor);
 		},
 		p(ctx, dirty) {
-			if (dirty[0] & /*month*/ 524288) {
-				toggle_class(col, "weekend", isWeekend(/*date*/ ctx[32]));
+			if (dirty[0] & /*weekends*/ 2097152) {
+				toggle_class(col, "weekend", /*weekend*/ ctx[34]);
 			}
 		},
 		d(detaching) {
@@ -3987,7 +3516,25 @@ function create_each_block_3(ctx) {
 	};
 }
 
-// (73:8) {#if showWeekNums && !showWeekNumsRight}
+// (82:6) {#if showWeekNums && showWeekNumsRight}
+function create_if_block_4(ctx) {
+	let col;
+
+	return {
+		c() {
+			col = element("col");
+			attr(col, "class", "week-column");
+		},
+		m(target, anchor) {
+			insert(target, col, anchor);
+		},
+		d(detaching) {
+			if (detaching) detach(col);
+		}
+	};
+}
+
+// (88:8) {#if showWeekNums && !showWeekNumsRight}
 function create_if_block_3(ctx) {
 	let th;
 
@@ -3995,7 +3542,7 @@ function create_if_block_3(ctx) {
 		c() {
 			th = element("th");
 			th.textContent = "W";
-			attr(th, "class", "svelte-pcimu8");
+			attr(th, "class", "week-column svelte-pcimu8");
 		},
 		m(target, anchor) {
 			insert(target, th, anchor);
@@ -4006,24 +3553,29 @@ function create_if_block_3(ctx) {
 	};
 }
 
-// (76:8) {#each daysOfWeek as dayOfWeek}
+// (91:8) {#each daysOfWeek as dayOfWeek, i}
 function create_each_block_2(ctx) {
 	let th;
-	let t_value = /*dayOfWeek*/ ctx[29] + "";
+	let t_value = /*dayOfWeek*/ ctx[32] + "";
 	let t;
+	let th_class_value;
 
 	return {
 		c() {
 			th = element("th");
 			t = text(t_value);
-			attr(th, "class", "svelte-pcimu8");
+			attr(th, "class", th_class_value = "" + (null_to_empty(/*columns*/ ctx[23][/*i*/ ctx[31]]) + " svelte-pcimu8"));
 		},
 		m(target, anchor) {
 			insert(target, th, anchor);
 			append(th, t);
 		},
 		p(ctx, dirty) {
-			if (dirty[0] & /*daysOfWeek*/ 1048576 && t_value !== (t_value = /*dayOfWeek*/ ctx[29] + "")) set_data(t, t_value);
+			if (dirty[0] & /*daysOfWeek*/ 4194304 && t_value !== (t_value = /*dayOfWeek*/ ctx[32] + "")) set_data(t, t_value);
+
+			if (dirty[0] & /*columns*/ 8388608 && th_class_value !== (th_class_value = "" + (null_to_empty(/*columns*/ ctx[23][/*i*/ ctx[31]]) + " svelte-pcimu8"))) {
+				attr(th, "class", th_class_value);
+			}
 		},
 		d(detaching) {
 			if (detaching) detach(th);
@@ -4031,7 +3583,7 @@ function create_each_block_2(ctx) {
 	};
 }
 
-// (79:8) {#if showWeekNums && showWeekNumsRight}
+// (94:8) {#if showWeekNums && showWeekNumsRight}
 function create_if_block_2(ctx) {
 	let th;
 
@@ -4039,7 +3591,7 @@ function create_if_block_2(ctx) {
 		c() {
 			th = element("th");
 			th.textContent = "W";
-			attr(th, "class", "svelte-pcimu8");
+			attr(th, "class", "week-column svelte-pcimu8");
 		},
 		m(target, anchor) {
 			insert(target, th, anchor);
@@ -4050,22 +3602,22 @@ function create_if_block_2(ctx) {
 	};
 }
 
-// (87:10) {#if showWeekNums && !showWeekNumsRight}
+// (102:10) {#if showWeekNums && !showWeekNumsRight}
 function create_if_block_1(ctx) {
 	let weeknum;
 	let current;
 
 	const weeknum_spread_levels = [
-		/*week*/ ctx[23],
+		/*week*/ ctx[26],
 		{
-			metadata: getWeeklyMetadata(/*sources*/ ctx[13], /*week*/ ctx[23].days[0], /*today*/ ctx[15])
+			metadata: getWeeklyMetadata(/*sources*/ ctx[14], /*week*/ ctx[26].days[0], /*today*/ ctx[16])
 		},
-		{ onClick: /*onClickWeek*/ ctx[9] },
+		{ onClick: /*onClickWeek*/ ctx[10] },
 		{
 			onContextMenu: /*onContextMenuWeek*/ ctx[6]
 		},
 		{ onHover: /*onHoverWeek*/ ctx[4] },
-		{ selectedId: /*selectedId*/ ctx[14] },
+		{ selectedId: /*selectedId*/ ctx[15] },
 		{ gridRight: !/*showWeekNumsRight*/ ctx[2] }
 	];
 
@@ -4086,18 +3638,18 @@ function create_if_block_1(ctx) {
 			current = true;
 		},
 		p(ctx, dirty) {
-			const weeknum_changes = (dirty[0] & /*month, sources, today, onClickWeek, onContextMenuWeek, onHoverWeek, selectedId, showWeekNumsRight*/ 582228)
+			const weeknum_changes = (dirty[0] & /*month, sources, today, onClickWeek, onContextMenuWeek, onHoverWeek, selectedId, showWeekNumsRight*/ 1164372)
 			? get_spread_update(weeknum_spread_levels, [
-					dirty[0] & /*month*/ 524288 && get_spread_object(/*week*/ ctx[23]),
-					dirty[0] & /*sources, month, today*/ 565248 && {
-						metadata: getWeeklyMetadata(/*sources*/ ctx[13], /*week*/ ctx[23].days[0], /*today*/ ctx[15])
+					dirty[0] & /*month*/ 1048576 && get_spread_object(/*week*/ ctx[26]),
+					dirty[0] & /*sources, month, today*/ 1130496 && {
+						metadata: getWeeklyMetadata(/*sources*/ ctx[14], /*week*/ ctx[26].days[0], /*today*/ ctx[16])
 					},
-					dirty[0] & /*onClickWeek*/ 512 && { onClick: /*onClickWeek*/ ctx[9] },
+					dirty[0] & /*onClickWeek*/ 1024 && { onClick: /*onClickWeek*/ ctx[10] },
 					dirty[0] & /*onContextMenuWeek*/ 64 && {
 						onContextMenu: /*onContextMenuWeek*/ ctx[6]
 					},
 					dirty[0] & /*onHoverWeek*/ 16 && { onHover: /*onHoverWeek*/ ctx[4] },
-					dirty[0] & /*selectedId*/ 16384 && { selectedId: /*selectedId*/ ctx[14] },
+					dirty[0] & /*selectedId*/ 32768 && { selectedId: /*selectedId*/ ctx[15] },
 					dirty[0] & /*showWeekNumsRight*/ 4 && { gridRight: !/*showWeekNumsRight*/ ctx[2] }
 				])
 			: {};
@@ -4119,7 +3671,7 @@ function create_if_block_1(ctx) {
 	};
 }
 
-// (98:10) {#each week.days as day (day.format())}
+// (113:10) {#each week.days as day, i (day.format())}
 function create_each_block_1(key_1, ctx) {
 	let first;
 	let day;
@@ -4127,14 +3679,15 @@ function create_each_block_1(key_1, ctx) {
 
 	day = new Day({
 			props: {
-				date: /*day*/ ctx[26],
-				today: /*today*/ ctx[15],
+				columnClass: /*columns*/ ctx[23][/*i*/ ctx[31]],
+				date: /*day*/ ctx[29],
+				today: /*today*/ ctx[16],
 				displayedMonth: /*displayedMonth*/ ctx[0],
-				onClick: /*onClickDay*/ ctx[8],
+				onClick: /*onClickDay*/ ctx[9],
 				onContextMenu: /*onContextMenuDay*/ ctx[5],
 				onHover: /*onHoverDay*/ ctx[3],
-				metadata: getDailyMetadata(/*sources*/ ctx[13], /*day*/ ctx[26], /*today*/ ctx[15]),
-				selectedId: /*selectedId*/ ctx[14]
+				metadata: getDailyMetadata(/*sources*/ ctx[14], /*day*/ ctx[29], /*today*/ ctx[16]),
+				selectedId: /*selectedId*/ ctx[15]
 			}
 		});
 
@@ -4154,14 +3707,15 @@ function create_each_block_1(key_1, ctx) {
 		p(new_ctx, dirty) {
 			ctx = new_ctx;
 			const day_changes = {};
-			if (dirty[0] & /*month*/ 524288) day_changes.date = /*day*/ ctx[26];
-			if (dirty[0] & /*today*/ 32768) day_changes.today = /*today*/ ctx[15];
+			if (dirty[0] & /*columns, month*/ 9437184) day_changes.columnClass = /*columns*/ ctx[23][/*i*/ ctx[31]];
+			if (dirty[0] & /*month*/ 1048576) day_changes.date = /*day*/ ctx[29];
+			if (dirty[0] & /*today*/ 65536) day_changes.today = /*today*/ ctx[16];
 			if (dirty[0] & /*displayedMonth*/ 1) day_changes.displayedMonth = /*displayedMonth*/ ctx[0];
-			if (dirty[0] & /*onClickDay*/ 256) day_changes.onClick = /*onClickDay*/ ctx[8];
+			if (dirty[0] & /*onClickDay*/ 512) day_changes.onClick = /*onClickDay*/ ctx[9];
 			if (dirty[0] & /*onContextMenuDay*/ 32) day_changes.onContextMenu = /*onContextMenuDay*/ ctx[5];
 			if (dirty[0] & /*onHoverDay*/ 8) day_changes.onHover = /*onHoverDay*/ ctx[3];
-			if (dirty[0] & /*sources, month, today*/ 565248) day_changes.metadata = getDailyMetadata(/*sources*/ ctx[13], /*day*/ ctx[26], /*today*/ ctx[15]);
-			if (dirty[0] & /*selectedId*/ 16384) day_changes.selectedId = /*selectedId*/ ctx[14];
+			if (dirty[0] & /*sources, month, today*/ 1130496) day_changes.metadata = getDailyMetadata(/*sources*/ ctx[14], /*day*/ ctx[29], /*today*/ ctx[16]);
+			if (dirty[0] & /*selectedId*/ 32768) day_changes.selectedId = /*selectedId*/ ctx[15];
 			day.$set(day_changes);
 		},
 		i(local) {
@@ -4180,22 +3734,22 @@ function create_each_block_1(key_1, ctx) {
 	};
 }
 
-// (110:10) {#if showWeekNums && showWeekNumsRight}
+// (126:10) {#if showWeekNums && showWeekNumsRight}
 function create_if_block(ctx) {
 	let weeknum;
 	let current;
 
 	const weeknum_spread_levels = [
-		/*week*/ ctx[23],
+		/*week*/ ctx[26],
 		{
-			metadata: getWeeklyMetadata(/*sources*/ ctx[13], /*week*/ ctx[23].days[0], /*today*/ ctx[15])
+			metadata: getWeeklyMetadata(/*sources*/ ctx[14], /*week*/ ctx[26].days[0], /*today*/ ctx[16])
 		},
-		{ onClick: /*onClickWeek*/ ctx[9] },
+		{ onClick: /*onClickWeek*/ ctx[10] },
 		{
 			onContextMenu: /*onContextMenuWeek*/ ctx[6]
 		},
 		{ onHover: /*onHoverWeek*/ ctx[4] },
-		{ selectedId: /*selectedId*/ ctx[14] },
+		{ selectedId: /*selectedId*/ ctx[15] },
 		{ gridRight: !/*showWeekNumsRight*/ ctx[2] }
 	];
 
@@ -4216,18 +3770,18 @@ function create_if_block(ctx) {
 			current = true;
 		},
 		p(ctx, dirty) {
-			const weeknum_changes = (dirty[0] & /*month, sources, today, onClickWeek, onContextMenuWeek, onHoverWeek, selectedId, showWeekNumsRight*/ 582228)
+			const weeknum_changes = (dirty[0] & /*month, sources, today, onClickWeek, onContextMenuWeek, onHoverWeek, selectedId, showWeekNumsRight*/ 1164372)
 			? get_spread_update(weeknum_spread_levels, [
-					dirty[0] & /*month*/ 524288 && get_spread_object(/*week*/ ctx[23]),
-					dirty[0] & /*sources, month, today*/ 565248 && {
-						metadata: getWeeklyMetadata(/*sources*/ ctx[13], /*week*/ ctx[23].days[0], /*today*/ ctx[15])
+					dirty[0] & /*month*/ 1048576 && get_spread_object(/*week*/ ctx[26]),
+					dirty[0] & /*sources, month, today*/ 1130496 && {
+						metadata: getWeeklyMetadata(/*sources*/ ctx[14], /*week*/ ctx[26].days[0], /*today*/ ctx[16])
 					},
-					dirty[0] & /*onClickWeek*/ 512 && { onClick: /*onClickWeek*/ ctx[9] },
+					dirty[0] & /*onClickWeek*/ 1024 && { onClick: /*onClickWeek*/ ctx[10] },
 					dirty[0] & /*onContextMenuWeek*/ 64 && {
 						onContextMenu: /*onContextMenuWeek*/ ctx[6]
 					},
 					dirty[0] & /*onHoverWeek*/ 16 && { onHover: /*onHoverWeek*/ ctx[4] },
-					dirty[0] & /*selectedId*/ 16384 && { selectedId: /*selectedId*/ ctx[14] },
+					dirty[0] & /*selectedId*/ 32768 && { selectedId: /*selectedId*/ ctx[15] },
 					dirty[0] & /*showWeekNumsRight*/ 4 && { gridRight: !/*showWeekNumsRight*/ ctx[2] }
 				])
 			: {};
@@ -4249,7 +3803,7 @@ function create_if_block(ctx) {
 	};
 }
 
-// (85:6) {#each month as week (week.weekNum)}
+// (100:6) {#each month as week (week.weekNum)}
 function create_each_block(key_1, ctx) {
 	let tr;
 	let t0;
@@ -4259,8 +3813,8 @@ function create_each_block(key_1, ctx) {
 	let t2;
 	let current;
 	let if_block0 = /*showWeekNums*/ ctx[1] && !/*showWeekNumsRight*/ ctx[2] && create_if_block_1(ctx);
-	let each_value_1 = /*week*/ ctx[23].days;
-	const get_key = ctx => /*day*/ ctx[26].format();
+	let each_value_1 = /*week*/ ctx[26].days;
+	const get_key = ctx => /*day*/ ctx[29].format();
 
 	for (let i = 0; i < each_value_1.length; i += 1) {
 		let child_ctx = get_each_context_1(ctx, each_value_1, i);
@@ -4327,8 +3881,8 @@ function create_each_block(key_1, ctx) {
 				check_outros();
 			}
 
-			if (dirty[0] & /*month, today, displayedMonth, onClickDay, onContextMenuDay, onHoverDay, sources, selectedId*/ 581929) {
-				each_value_1 = /*week*/ ctx[23].days;
+			if (dirty[0] & /*columns, month, today, displayedMonth, onClickDay, onContextMenuDay, onHoverDay, sources, selectedId*/ 9552425) {
+				each_value_1 = /*week*/ ctx[26].days;
 				group_outros();
 				each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx, each_value_1, each_1_lookup, tr, outro_and_destroy_block, create_each_block_1, t1, get_each_context_1);
 				check_outros();
@@ -4391,7 +3945,7 @@ function create_each_block(key_1, ctx) {
 	};
 }
 
-function create_fragment$7(ctx) {
+function create_fragment$1(ctx) {
 	let div;
 	let nav;
 	let t0;
@@ -4399,11 +3953,12 @@ function create_fragment$7(ctx) {
 	let colgroup;
 	let t1;
 	let t2;
+	let t3;
 	let thead;
 	let tr;
-	let t3;
 	let t4;
 	let t5;
+	let t6;
 	let tbody;
 	let each_blocks = [];
 	let each2_lookup = new Map();
@@ -4411,37 +3966,39 @@ function create_fragment$7(ctx) {
 
 	nav = new Nav({
 			props: {
-				today: /*today*/ ctx[15],
+				today: /*today*/ ctx[16],
 				displayedMonth: /*displayedMonth*/ ctx[0],
-				incrementDisplayedMonth: /*incrementDisplayedMonth*/ ctx[16],
-				decrementDisplayedMonth: /*decrementDisplayedMonth*/ ctx[17],
+				incrementDisplayedMonth: /*incrementDisplayedMonth*/ ctx[17],
+				decrementDisplayedMonth: /*decrementDisplayedMonth*/ ctx[18],
 				quarterVisible: /*quarterVisible*/ ctx[7],
-				onClickMonth: /*onClickMonth*/ ctx[10],
-				onClickYear: /*onClickYear*/ ctx[11],
-				onClickQuarter: /*onClickQuarter*/ ctx[12],
-				resetDisplayedMonth: /*resetDisplayedMonth*/ ctx[18]
+				periodNotes: /*periodNotes*/ ctx[8],
+				onClickMonth: /*onClickMonth*/ ctx[11],
+				onClickYear: /*onClickYear*/ ctx[12],
+				onClickQuarter: /*onClickQuarter*/ ctx[13],
+				resetDisplayedMonth: /*resetDisplayedMonth*/ ctx[19]
 			}
 		});
 
-	let if_block0 = /*showWeekNums*/ ctx[1] && !/*showWeekNumsRight*/ ctx[2] && create_if_block_4();
-	let each_value_3 = /*month*/ ctx[19][1].days;
+	let if_block0 = /*showWeekNums*/ ctx[1] && !/*showWeekNumsRight*/ ctx[2] && create_if_block_5();
+	let each_value_3 = /*weekends*/ ctx[21];
 	let each_blocks_2 = [];
 
 	for (let i = 0; i < each_value_3.length; i += 1) {
 		each_blocks_2[i] = create_each_block_3(get_each_context_3(ctx, each_value_3, i));
 	}
 
-	let if_block1 = /*showWeekNums*/ ctx[1] && !/*showWeekNumsRight*/ ctx[2] && create_if_block_3();
-	let each_value_2 = /*daysOfWeek*/ ctx[20];
+	let if_block1 = /*showWeekNums*/ ctx[1] && /*showWeekNumsRight*/ ctx[2] && create_if_block_4();
+	let if_block2 = /*showWeekNums*/ ctx[1] && !/*showWeekNumsRight*/ ctx[2] && create_if_block_3();
+	let each_value_2 = /*daysOfWeek*/ ctx[22];
 	let each_blocks_1 = [];
 
 	for (let i = 0; i < each_value_2.length; i += 1) {
 		each_blocks_1[i] = create_each_block_2(get_each_context_2(ctx, each_value_2, i));
 	}
 
-	let if_block2 = /*showWeekNums*/ ctx[1] && /*showWeekNumsRight*/ ctx[2] && create_if_block_2();
-	let each_value = /*month*/ ctx[19];
-	const get_key = ctx => /*week*/ ctx[23].weekNum;
+	let if_block3 = /*showWeekNums*/ ctx[1] && /*showWeekNumsRight*/ ctx[2] && create_if_block_2();
+	let each_value = /*month*/ ctx[20];
+	const get_key = ctx => /*week*/ ctx[26].weekNum;
 
 	for (let i = 0; i < each_value.length; i += 1) {
 		let child_ctx = get_each_context(ctx, each_value, i);
@@ -4464,18 +4021,20 @@ function create_fragment$7(ctx) {
 			}
 
 			t2 = space();
-			thead = element("thead");
-			tr = element("tr");
 			if (if_block1) if_block1.c();
 			t3 = space();
+			thead = element("thead");
+			tr = element("tr");
+			if (if_block2) if_block2.c();
+			t4 = space();
 
 			for (let i = 0; i < each_blocks_1.length; i += 1) {
 				each_blocks_1[i].c();
 			}
 
-			t4 = space();
-			if (if_block2) if_block2.c();
 			t5 = space();
+			if (if_block3) if_block3.c();
+			t6 = space();
 			tbody = element("tbody");
 
 			for (let i = 0; i < each_blocks.length; i += 1) {
@@ -4483,9 +4042,10 @@ function create_fragment$7(ctx) {
 			}
 
 			attr(table, "class", "calendar svelte-pcimu8");
+			toggle_class(table, "weeks-right", /*showWeekNums*/ ctx[1] && /*showWeekNumsRight*/ ctx[2]);
 			attr(div, "id", "calendar-container");
 			attr(div, "class", "container svelte-pcimu8");
-			toggle_class(div, "is-mobile", /*isMobile*/ ctx[21]);
+			toggle_class(div, "is-mobile", /*isMobile*/ ctx[24]);
 		},
 		m(target, anchor) {
 			insert(target, div, anchor);
@@ -4500,19 +4060,21 @@ function create_fragment$7(ctx) {
 				each_blocks_2[i].m(colgroup, null);
 			}
 
-			append(table, t2);
+			append(colgroup, t2);
+			if (if_block1) if_block1.m(colgroup, null);
+			append(table, t3);
 			append(table, thead);
 			append(thead, tr);
-			if (if_block1) if_block1.m(tr, null);
-			append(tr, t3);
+			if (if_block2) if_block2.m(tr, null);
+			append(tr, t4);
 
 			for (let i = 0; i < each_blocks_1.length; i += 1) {
 				each_blocks_1[i].m(tr, null);
 			}
 
-			append(tr, t4);
-			if (if_block2) if_block2.m(tr, null);
-			append(table, t5);
+			append(tr, t5);
+			if (if_block3) if_block3.m(tr, null);
+			append(table, t6);
 			append(table, tbody);
 
 			for (let i = 0; i < each_blocks.length; i += 1) {
@@ -4523,17 +4085,18 @@ function create_fragment$7(ctx) {
 		},
 		p(ctx, dirty) {
 			const nav_changes = {};
-			if (dirty[0] & /*today*/ 32768) nav_changes.today = /*today*/ ctx[15];
+			if (dirty[0] & /*today*/ 65536) nav_changes.today = /*today*/ ctx[16];
 			if (dirty[0] & /*displayedMonth*/ 1) nav_changes.displayedMonth = /*displayedMonth*/ ctx[0];
 			if (dirty[0] & /*quarterVisible*/ 128) nav_changes.quarterVisible = /*quarterVisible*/ ctx[7];
-			if (dirty[0] & /*onClickMonth*/ 1024) nav_changes.onClickMonth = /*onClickMonth*/ ctx[10];
-			if (dirty[0] & /*onClickYear*/ 2048) nav_changes.onClickYear = /*onClickYear*/ ctx[11];
-			if (dirty[0] & /*onClickQuarter*/ 4096) nav_changes.onClickQuarter = /*onClickQuarter*/ ctx[12];
+			if (dirty[0] & /*periodNotes*/ 256) nav_changes.periodNotes = /*periodNotes*/ ctx[8];
+			if (dirty[0] & /*onClickMonth*/ 2048) nav_changes.onClickMonth = /*onClickMonth*/ ctx[11];
+			if (dirty[0] & /*onClickYear*/ 4096) nav_changes.onClickYear = /*onClickYear*/ ctx[12];
+			if (dirty[0] & /*onClickQuarter*/ 8192) nav_changes.onClickQuarter = /*onClickQuarter*/ ctx[13];
 			nav.$set(nav_changes);
 
 			if (/*showWeekNums*/ ctx[1] && !/*showWeekNumsRight*/ ctx[2]) {
 				if (if_block0) ; else {
-					if_block0 = create_if_block_4();
+					if_block0 = create_if_block_5();
 					if_block0.c();
 					if_block0.m(colgroup, t1);
 				}
@@ -4542,8 +4105,8 @@ function create_fragment$7(ctx) {
 				if_block0 = null;
 			}
 
-			if (dirty[0] & /*month*/ 524288) {
-				each_value_3 = /*month*/ ctx[19][1].days;
+			if (dirty[0] & /*weekends*/ 2097152) {
+				each_value_3 = /*weekends*/ ctx[21];
 				let i;
 
 				for (i = 0; i < each_value_3.length; i += 1) {
@@ -4554,7 +4117,7 @@ function create_fragment$7(ctx) {
 					} else {
 						each_blocks_2[i] = create_each_block_3(child_ctx);
 						each_blocks_2[i].c();
-						each_blocks_2[i].m(colgroup, null);
+						each_blocks_2[i].m(colgroup, t2);
 					}
 				}
 
@@ -4565,19 +4128,30 @@ function create_fragment$7(ctx) {
 				each_blocks_2.length = each_value_3.length;
 			}
 
-			if (/*showWeekNums*/ ctx[1] && !/*showWeekNumsRight*/ ctx[2]) {
+			if (/*showWeekNums*/ ctx[1] && /*showWeekNumsRight*/ ctx[2]) {
 				if (if_block1) ; else {
-					if_block1 = create_if_block_3();
+					if_block1 = create_if_block_4();
 					if_block1.c();
-					if_block1.m(tr, t3);
+					if_block1.m(colgroup, null);
 				}
 			} else if (if_block1) {
 				if_block1.d(1);
 				if_block1 = null;
 			}
 
-			if (dirty[0] & /*daysOfWeek*/ 1048576) {
-				each_value_2 = /*daysOfWeek*/ ctx[20];
+			if (/*showWeekNums*/ ctx[1] && !/*showWeekNumsRight*/ ctx[2]) {
+				if (if_block2) ; else {
+					if_block2 = create_if_block_3();
+					if_block2.c();
+					if_block2.m(tr, t4);
+				}
+			} else if (if_block2) {
+				if_block2.d(1);
+				if_block2 = null;
+			}
+
+			if (dirty[0] & /*columns, daysOfWeek*/ 12582912) {
+				each_value_2 = /*daysOfWeek*/ ctx[22];
 				let i;
 
 				for (i = 0; i < each_value_2.length; i += 1) {
@@ -4588,7 +4162,7 @@ function create_fragment$7(ctx) {
 					} else {
 						each_blocks_1[i] = create_each_block_2(child_ctx);
 						each_blocks_1[i].c();
-						each_blocks_1[i].m(tr, t4);
+						each_blocks_1[i].m(tr, t5);
 					}
 				}
 
@@ -4600,21 +4174,25 @@ function create_fragment$7(ctx) {
 			}
 
 			if (/*showWeekNums*/ ctx[1] && /*showWeekNumsRight*/ ctx[2]) {
-				if (if_block2) ; else {
-					if_block2 = create_if_block_2();
-					if_block2.c();
-					if_block2.m(tr, null);
+				if (if_block3) ; else {
+					if_block3 = create_if_block_2();
+					if_block3.c();
+					if_block3.m(tr, null);
 				}
-			} else if (if_block2) {
-				if_block2.d(1);
-				if_block2 = null;
+			} else if (if_block3) {
+				if_block3.d(1);
+				if_block3 = null;
 			}
 
-			if (dirty[0] & /*month, sources, today, onClickWeek, onContextMenuWeek, onHoverWeek, selectedId, showWeekNumsRight, showWeekNums, displayedMonth, onClickDay, onContextMenuDay, onHoverDay*/ 582527) {
-				each_value = /*month*/ ctx[19];
+			if (dirty[0] & /*month, sources, today, onClickWeek, onContextMenuWeek, onHoverWeek, selectedId, showWeekNumsRight, showWeekNums, columns, displayedMonth, onClickDay, onContextMenuDay, onHoverDay*/ 9553535) {
+				each_value = /*month*/ ctx[20];
 				group_outros();
 				each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx, each_value, each2_lookup, tbody, outro_and_destroy_block, create_each_block, null, get_each_context);
 				check_outros();
+			}
+
+			if (dirty[0] & /*showWeekNums, showWeekNumsRight*/ 6) {
+				toggle_class(table, "weeks-right", /*showWeekNums*/ ctx[1] && /*showWeekNumsRight*/ ctx[2]);
 			}
 		},
 		i(local) {
@@ -4642,8 +4220,9 @@ function create_fragment$7(ctx) {
 			if (if_block0) if_block0.d();
 			destroy_each(each_blocks_2, detaching);
 			if (if_block1) if_block1.d();
-			destroy_each(each_blocks_1, detaching);
 			if (if_block2) if_block2.d();
+			destroy_each(each_blocks_1, detaching);
+			if (if_block3) if_block3.d();
 
 			for (let i = 0; i < each_blocks.length; i += 1) {
 				each_blocks[i].d();
@@ -4652,7 +4231,9 @@ function create_fragment$7(ctx) {
 	};
 }
 
-function instance$7($$self, $$props, $$invalidate) {
+function instance$1($$self, $$props, $$invalidate) {
+	let weekends;
+	let columns;
 	
 	
 	let { localeData } = $$props;
@@ -4663,6 +4244,7 @@ function instance$7($$self, $$props, $$invalidate) {
 	let { onContextMenuDay } = $$props;
 	let { onContextMenuWeek } = $$props;
 	let { quarterVisible } = $$props;
+	let { periodNotes } = $$props;
 	let { onClickDay } = $$props;
 	let { onClickWeek } = $$props;
 	let { onClickMonth } = $$props;
@@ -4691,7 +4273,7 @@ function instance$7($$self, $$props, $$invalidate) {
 	}
 
 	$$self.$$set = $$props => {
-		if ("localeData" in $$props) $$invalidate(22, localeData = $$props.localeData);
+		if ("localeData" in $$props) $$invalidate(25, localeData = $$props.localeData);
 		if ("showWeekNums" in $$props) $$invalidate(1, showWeekNums = $$props.showWeekNums);
 		if ("showWeekNumsRight" in $$props) $$invalidate(2, showWeekNumsRight = $$props.showWeekNumsRight);
 		if ("onHoverDay" in $$props) $$invalidate(3, onHoverDay = $$props.onHoverDay);
@@ -4699,24 +4281,39 @@ function instance$7($$self, $$props, $$invalidate) {
 		if ("onContextMenuDay" in $$props) $$invalidate(5, onContextMenuDay = $$props.onContextMenuDay);
 		if ("onContextMenuWeek" in $$props) $$invalidate(6, onContextMenuWeek = $$props.onContextMenuWeek);
 		if ("quarterVisible" in $$props) $$invalidate(7, quarterVisible = $$props.quarterVisible);
-		if ("onClickDay" in $$props) $$invalidate(8, onClickDay = $$props.onClickDay);
-		if ("onClickWeek" in $$props) $$invalidate(9, onClickWeek = $$props.onClickWeek);
-		if ("onClickMonth" in $$props) $$invalidate(10, onClickMonth = $$props.onClickMonth);
-		if ("onClickYear" in $$props) $$invalidate(11, onClickYear = $$props.onClickYear);
-		if ("onClickQuarter" in $$props) $$invalidate(12, onClickQuarter = $$props.onClickQuarter);
-		if ("sources" in $$props) $$invalidate(13, sources = $$props.sources);
-		if ("selectedId" in $$props) $$invalidate(14, selectedId = $$props.selectedId);
-		if ("today" in $$props) $$invalidate(15, today = $$props.today);
+		if ("periodNotes" in $$props) $$invalidate(8, periodNotes = $$props.periodNotes);
+		if ("onClickDay" in $$props) $$invalidate(9, onClickDay = $$props.onClickDay);
+		if ("onClickWeek" in $$props) $$invalidate(10, onClickWeek = $$props.onClickWeek);
+		if ("onClickMonth" in $$props) $$invalidate(11, onClickMonth = $$props.onClickMonth);
+		if ("onClickYear" in $$props) $$invalidate(12, onClickYear = $$props.onClickYear);
+		if ("onClickQuarter" in $$props) $$invalidate(13, onClickQuarter = $$props.onClickQuarter);
+		if ("sources" in $$props) $$invalidate(14, sources = $$props.sources);
+		if ("selectedId" in $$props) $$invalidate(15, selectedId = $$props.selectedId);
+		if ("today" in $$props) $$invalidate(16, today = $$props.today);
 		if ("displayedMonth" in $$props) $$invalidate(0, displayedMonth = $$props.displayedMonth);
 	};
 
 	$$self.$$.update = () => {
-		if ($$self.$$.dirty[0] & /*displayedMonth, localeData*/ 4194305) {
-			$$invalidate(19, month = getMonth(displayedMonth, localeData));
+		if ($$self.$$.dirty[0] & /*displayedMonth, localeData*/ 33554433) {
+			$$invalidate(20, month = getMonth(displayedMonth, localeData));
 		}
 
-		if ($$self.$$.dirty[0] & /*today, localeData*/ 4227072) {
-			$$invalidate(20, daysOfWeek = getDaysOfWeek(today, localeData));
+		if ($$self.$$.dirty[0] & /*today, localeData*/ 33619968) {
+			$$invalidate(22, daysOfWeek = getDaysOfWeek(today, localeData));
+		}
+
+		if ($$self.$$.dirty[0] & /*month*/ 1048576) {
+			// Compute boundaries once per column, including split weekends.
+			$$invalidate(21, weekends = month[0].days.map(isWeekend));
+		}
+
+		if ($$self.$$.dirty[0] & /*weekends*/ 2097152) {
+			$$invalidate(23, columns = weekends.map((weekend, i) => {
+				const classes = weekend ? ["weekend"] : [];
+				if (i > 0 && weekend !== weekends[i - 1]) classes.push("group-start");
+				if (i < weekends.length - 1 && weekend !== weekends[i + 1]) classes.push("group-end");
+				return classes.join(" ");
+			}));
 		}
 	};
 
@@ -4729,6 +4326,7 @@ function instance$7($$self, $$props, $$invalidate) {
 		onContextMenuDay,
 		onContextMenuWeek,
 		quarterVisible,
+		periodNotes,
 		onClickDay,
 		onClickWeek,
 		onClickMonth,
@@ -4741,7 +4339,9 @@ function instance$7($$self, $$props, $$invalidate) {
 		decrementDisplayedMonth,
 		resetDisplayedMonth,
 		month,
+		weekends,
 		daysOfWeek,
+		columns,
 		isMobile,
 		localeData
 	];
@@ -4755,11 +4355,11 @@ class Calendar$1 extends SvelteComponent {
 		init(
 			this,
 			options,
-			instance$7,
-			create_fragment$7,
+			instance$1,
+			create_fragment$1,
 			not_equal,
 			{
-				localeData: 22,
+				localeData: 25,
 				showWeekNums: 1,
 				showWeekNumsRight: 2,
 				onHoverDay: 3,
@@ -4767,33 +4367,34 @@ class Calendar$1 extends SvelteComponent {
 				onContextMenuDay: 5,
 				onContextMenuWeek: 6,
 				quarterVisible: 7,
-				onClickDay: 8,
-				onClickWeek: 9,
-				onClickMonth: 10,
-				onClickYear: 11,
-				onClickQuarter: 12,
-				sources: 13,
-				selectedId: 14,
-				today: 15,
+				periodNotes: 8,
+				onClickDay: 9,
+				onClickWeek: 10,
+				onClickMonth: 11,
+				onClickYear: 12,
+				onClickQuarter: 13,
+				sources: 14,
+				selectedId: 15,
+				today: 16,
 				displayedMonth: 0,
-				incrementDisplayedMonth: 16,
-				decrementDisplayedMonth: 17,
-				resetDisplayedMonth: 18
+				incrementDisplayedMonth: 17,
+				decrementDisplayedMonth: 18,
+				resetDisplayedMonth: 19
 			},
 			[-1, -1]
 		);
 	}
 
 	get incrementDisplayedMonth() {
-		return this.$$.ctx[16];
-	}
-
-	get decrementDisplayedMonth() {
 		return this.$$.ctx[17];
 	}
 
-	get resetDisplayedMonth() {
+	get decrementDisplayedMonth() {
 		return this.$$.ctx[18];
+	}
+
+	get resetDisplayedMonth() {
+		return this.$$.ctx[19];
 	}
 }
 
@@ -4884,12 +4485,13 @@ function create_fragment(ctx) {
 	let current;
 
 	function calendarbase_displayedMonth_binding(value) {
-		/*calendarbase_displayedMonth_binding*/ ctx[15](value);
+		/*calendarbase_displayedMonth_binding*/ ctx[20](value);
 	}
 
 	let calendarbase_props = {
 		sources: /*sources*/ ctx[1],
-		today: /*today*/ ctx[12],
+		periodNotes: /*periodNotes*/ ctx[13],
+		today: /*today*/ ctx[11],
 		onHoverDay: /*onHoverDay*/ ctx[2],
 		onHoverWeek: /*onHoverWeek*/ ctx[3],
 		onContextMenuDay: /*onContextMenuDay*/ ctx[9],
@@ -4899,11 +4501,11 @@ function create_fragment(ctx) {
 		onClickMonth: /*onClickMonth*/ ctx[6],
 		onClickYear: /*onClickYear*/ ctx[7],
 		onClickQuarter: /*onClickQuarter*/ ctx[8],
-		localeData: /*today*/ ctx[12].localeData(),
-		selectedId: /*$activeFile*/ ctx[13],
-		showWeekNums: /*$settings*/ ctx[11].showWeeklyNote,
-		showWeekNumsRight: /*$settings*/ ctx[11].showWeeklyNoteRight,
-		quarterVisible: /*$settings*/ ctx[11].showQuarter
+		localeData: /*today*/ ctx[11].localeData(),
+		selectedId: /*$activeFile*/ ctx[14],
+		showWeekNums: /*$settings*/ ctx[12].showWeeklyNote,
+		showWeekNumsRight: /*$settings*/ ctx[12].showWeeklyNoteRight,
+		quarterVisible: /*$settings*/ ctx[12].showQuarter
 	};
 
 	if (/*displayedMonth*/ ctx[0] !== void 0) {
@@ -4911,20 +4513,21 @@ function create_fragment(ctx) {
 	}
 
 	calendarbase = new Calendar$1({ props: calendarbase_props });
-	binding_callbacks$1.push(() => bind(calendarbase, "displayedMonth", calendarbase_displayedMonth_binding));
+	binding_callbacks.push(() => bind(calendarbase, "displayedMonth", calendarbase_displayedMonth_binding));
 
 	return {
 		c() {
-			create_component$1(calendarbase.$$.fragment);
+			create_component(calendarbase.$$.fragment);
 		},
 		m(target, anchor) {
-			mount_component$1(calendarbase, target, anchor);
+			mount_component(calendarbase, target, anchor);
 			current = true;
 		},
 		p(ctx, [dirty]) {
 			const calendarbase_changes = {};
 			if (dirty & /*sources*/ 2) calendarbase_changes.sources = /*sources*/ ctx[1];
-			if (dirty & /*today*/ 4096) calendarbase_changes.today = /*today*/ ctx[12];
+			if (dirty & /*periodNotes*/ 8192) calendarbase_changes.periodNotes = /*periodNotes*/ ctx[13];
+			if (dirty & /*today*/ 2048) calendarbase_changes.today = /*today*/ ctx[11];
 			if (dirty & /*onHoverDay*/ 4) calendarbase_changes.onHoverDay = /*onHoverDay*/ ctx[2];
 			if (dirty & /*onHoverWeek*/ 8) calendarbase_changes.onHoverWeek = /*onHoverWeek*/ ctx[3];
 			if (dirty & /*onContextMenuDay*/ 512) calendarbase_changes.onContextMenuDay = /*onContextMenuDay*/ ctx[9];
@@ -4934,11 +4537,11 @@ function create_fragment(ctx) {
 			if (dirty & /*onClickMonth*/ 64) calendarbase_changes.onClickMonth = /*onClickMonth*/ ctx[6];
 			if (dirty & /*onClickYear*/ 128) calendarbase_changes.onClickYear = /*onClickYear*/ ctx[7];
 			if (dirty & /*onClickQuarter*/ 256) calendarbase_changes.onClickQuarter = /*onClickQuarter*/ ctx[8];
-			if (dirty & /*today*/ 4096) calendarbase_changes.localeData = /*today*/ ctx[12].localeData();
-			if (dirty & /*$activeFile*/ 8192) calendarbase_changes.selectedId = /*$activeFile*/ ctx[13];
-			if (dirty & /*$settings*/ 2048) calendarbase_changes.showWeekNums = /*$settings*/ ctx[11].showWeeklyNote;
-			if (dirty & /*$settings*/ 2048) calendarbase_changes.showWeekNumsRight = /*$settings*/ ctx[11].showWeeklyNoteRight;
-			if (dirty & /*$settings*/ 2048) calendarbase_changes.quarterVisible = /*$settings*/ ctx[11].showQuarter;
+			if (dirty & /*today*/ 2048) calendarbase_changes.localeData = /*today*/ ctx[11].localeData();
+			if (dirty & /*$activeFile*/ 16384) calendarbase_changes.selectedId = /*$activeFile*/ ctx[14];
+			if (dirty & /*$settings*/ 4096) calendarbase_changes.showWeekNums = /*$settings*/ ctx[12].showWeeklyNote;
+			if (dirty & /*$settings*/ 4096) calendarbase_changes.showWeekNumsRight = /*$settings*/ ctx[12].showWeeklyNoteRight;
+			if (dirty & /*$settings*/ 4096) calendarbase_changes.quarterVisible = /*$settings*/ ctx[12].showQuarter;
 
 			if (!updating_displayedMonth && dirty & /*displayedMonth*/ 1) {
 				updating_displayedMonth = true;
@@ -4950,28 +4553,37 @@ function create_fragment(ctx) {
 		},
 		i(local) {
 			if (current) return;
-			transition_in$1(calendarbase.$$.fragment, local);
+			transition_in(calendarbase.$$.fragment, local);
 			current = true;
 		},
 		o(local) {
-			transition_out$1(calendarbase.$$.fragment, local);
+			transition_out(calendarbase.$$.fragment, local);
 			current = false;
 		},
 		d(detaching) {
-			destroy_component$1(calendarbase, detaching);
+			destroy_component(calendarbase, detaching);
 		}
 	};
 }
 
 function instance($$self, $$props, $$invalidate) {
+	let month;
+	let periodNotes;
 	let $settings;
+	let $monthlyNotes;
+	let $yearlyNotes;
+	let $quarterlyNotes;
 	let $activeFile;
-	component_subscribe($$self, settings, $$value => $$invalidate(11, $settings = $$value));
-	component_subscribe($$self, activeFile, $$value => $$invalidate(13, $activeFile = $$value));
+	component_subscribe($$self, settings, $$value => $$invalidate(12, $settings = $$value));
+	component_subscribe($$self, monthlyNotes, $$value => $$invalidate(17, $monthlyNotes = $$value));
+	component_subscribe($$self, yearlyNotes, $$value => $$invalidate(18, $yearlyNotes = $$value));
+	component_subscribe($$self, quarterlyNotes, $$value => $$invalidate(19, $quarterlyNotes = $$value));
+	component_subscribe($$self, activeFile, $$value => $$invalidate(14, $activeFile = $$value));
+	
 	
 	
 	let today;
-	let { displayedMonth = today } = $$props;
+	let { displayedMonth = undefined } = $$props;
 	let { sources } = $$props;
 	let { onHoverDay } = $$props;
 	let { onHoverWeek } = $$props;
@@ -4984,11 +4596,23 @@ function instance($$self, $$props, $$invalidate) {
 	let { onContextMenuWeek } = $$props;
 
 	function tick() {
-		$$invalidate(12, today = window.moment());
+		const now = window.moment();
+
+		if (!now.isSame(today, "month") && displayedMonth.isSame(today, "month")) {
+			$$invalidate(0, displayedMonth = now);
+		}
+
+		$$invalidate(11, today = now);
 	}
 
-	function getToday(settings) {
-		configureGlobalMomentLocale(settings.localeOverride, settings.weekStart);
+	function applySettings(settings) {
+		const locale = configureGlobalMomentLocale(settings.localeOverride, settings.weekStart);
+
+		// Moment can mutate the same locale object when the first weekday changes.
+		// Give the grid a fresh date without losing the month being browsed.
+		if (displayedMonth) $$invalidate(0, displayedMonth = displayedMonth.clone().locale(locale));
+
+		activeFile.setFile(window.app.workspace.getActiveFile());
 		dailyNotes.reindex();
 		weeklyNotes.reindex();
 		monthlyNotes.reindex();
@@ -4998,18 +4622,11 @@ function instance($$self, $$props, $$invalidate) {
 	}
 
 	// 1 minute heartbeat to keep `today` reflecting the current day
-	let heartbeat = setInterval(
+	const heartbeat = setInterval(
 		() => {
-			tick();
-			const isViewingCurrentMonth = displayedMonth.isSame(today, "day");
-
-			if (isViewingCurrentMonth) {
-				// if it's midnight on the last day of the month, this will
-				// update the display to show the new month.
-				$$invalidate(0, displayedMonth = today);
-			}
+			if (!window.moment().isSame(today, "day")) tick();
 		},
-		1000 * 60
+		60000
 	);
 
 	onDestroy(() => {
@@ -5036,8 +4653,25 @@ function instance($$self, $$props, $$invalidate) {
 	};
 
 	$$self.$$.update = () => {
-		if ($$self.$$.dirty & /*$settings*/ 2048) {
-			$$invalidate(12, today = getToday($settings));
+		if ($$self.$$.dirty & /*$settings*/ 4096) {
+			$$invalidate(11, today = applySettings($settings));
+		}
+
+		if ($$self.$$.dirty & /*displayedMonth, today*/ 2049) {
+			// The child binds displayedMonth after its first render. Use the existing note indexes.
+			$$invalidate(16, month = displayedMonth !== null && displayedMonth !== void 0
+			? displayedMonth
+			: today);
+		}
+
+		if ($$self.$$.dirty & /*month, $monthlyNotes, $yearlyNotes, $settings, $quarterlyNotes*/ 987136) {
+			$$invalidate(13, periodNotes = {
+				month: !!getMonthlyNote_1(month, $monthlyNotes),
+				year: !!getYearlyNote_1(month, $yearlyNotes),
+				quarters: $settings.showQuarter
+				? [1, 2, 3, 4].map(q => !!getQuarterlyNote_1(month.clone().quarter(q), $quarterlyNotes))
+				: []
+			});
 		}
 	};
 
@@ -5053,19 +4687,24 @@ function instance($$self, $$props, $$invalidate) {
 		onClickQuarter,
 		onContextMenuDay,
 		onContextMenuWeek,
-		$settings,
 		today,
+		$settings,
+		periodNotes,
 		$activeFile,
 		tick,
+		month,
+		$monthlyNotes,
+		$yearlyNotes,
+		$quarterlyNotes,
 		calendarbase_displayedMonth_binding
 	];
 }
 
-class Calendar extends SvelteComponent$1 {
+class Calendar extends SvelteComponent {
 	constructor(options) {
 		super();
 
-		init$1(this, options, instance, create_fragment, not_equal$1, {
+		init(this, options, instance, create_fragment, not_equal, {
 			displayedMonth: 0,
 			sources: 1,
 			onHoverDay: 2,
@@ -5077,12 +4716,12 @@ class Calendar extends SvelteComponent$1 {
 			onClickQuarter: 8,
 			onContextMenuDay: 9,
 			onContextMenuWeek: 10,
-			tick: 14
+			tick: 15
 		});
 	}
 
 	get tick() {
-		return this.$$.ctx[14];
+		return this.$$.ctx[15];
 	}
 }
 
@@ -5294,17 +4933,36 @@ const wordCountSource = {
     },
 };
 
+const gridPeriods = [
+    ["day", getDailyNoteSettings_1, dailyNotes],
+    ["week", getWeeklyNoteSettings_1, weeklyNotes],
+];
+const periods = [
+    ...gridPeriods,
+    ["month", getMonthlyNoteSettings_1, monthlyNotes],
+    ["quarter", getQuarterlyNoteSettings_1, quarterlyNotes],
+    ["year", getYearlyNoteSettings_1, yearlyNotes],
+];
+function matchesPeriod([period, config], path, isFolder = false) {
+    var _a, _b;
+    const folder = (_b = (_a = config()) === null || _a === void 0 ? void 0 : _a.folder) === null || _b === void 0 ? void 0 : _b.replace(/^\/+|\/+$/g, "");
+    const inside = !folder || path.startsWith(folder + "/");
+    if (isFolder) {
+        return inside || folder === path || folder.startsWith(path + "/");
+    }
+    return inside && !!getDateFromPath_1(path, period);
+}
 class CalendarView extends obsidian.ItemView {
     constructor(leaf) {
         super(leaf);
+        this.hasExternalSources = false;
         this.openOrCreateDailyNote = this.openOrCreateDailyNote.bind(this);
         this.openOrCreateWeeklyNote = this.openOrCreateWeeklyNote.bind(this);
         this.openOrCreateMonthlyNote = this.openOrCreateMonthlyNote.bind(this);
         this.openOrCreateYearlyNote = this.openOrCreateYearlyNote.bind(this);
         this.openOrCreateQuarterlyNote = this.openOrCreateQuarterlyNote.bind(this); // Added binding
         this.onNoteSettingsUpdate = this.onNoteSettingsUpdate.bind(this);
-        this.onFileCreated = this.onFileCreated.bind(this);
-        this.onFileDeleted = this.onFileDeleted.bind(this);
+        this.onPathsChanged = this.onPathsChanged.bind(this);
         this.onFileModified = this.onFileModified.bind(this);
         this.onFileOpen = this.onFileOpen.bind(this);
         this.onHoverDay = this.onHoverDay.bind(this);
@@ -5320,18 +4978,15 @@ class CalendarView extends obsidian.ItemView {
         this.registerEvent(
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         this.app.workspace.on("periodic-notes:settings-updated", this.onNoteSettingsUpdate));
-        this.registerEvent(this.app.vault.on("create", this.onFileCreated));
-        this.registerEvent(this.app.vault.on("delete", this.onFileDeleted));
-        this.registerEvent(this.app.vault.on("modify", this.onFileModified));
+        this.registerEvent(this.app.vault.on("create", this.onPathsChanged));
+        this.registerEvent(this.app.vault.on("delete", this.onPathsChanged));
+        this.registerEvent(this.app.vault.on("rename", this.onPathsChanged));
+        // The vault's modify event can run before tags and reviewed are indexed.
+        this.registerEvent(this.app.metadataCache.on("changed", this.onFileModified));
         this.registerEvent(this.app.workspace.on("file-open", this.onFileOpen));
-        this.settings = null;
-        settings.subscribe((val) => {
-            this.settings = val;
-            // Refresh the calendar if settings change
-            if (this.calendar) {
-                this.calendar.tick();
-            }
-        });
+    }
+    get settings() {
+        return get_store_value(settings);
     }
     getViewType() {
         return VIEW_TYPE_CALENDAR;
@@ -5345,6 +5000,7 @@ class CalendarView extends obsidian.ItemView {
     onClose() {
         if (this.calendar) {
             this.calendar.$destroy();
+            this.calendar = null;
         }
         return Promise.resolve();
     }
@@ -5358,7 +5014,9 @@ class CalendarView extends obsidian.ItemView {
             wordCountSource,
             tasksSource,
         ];
+        const builtIns = new Set(sources);
         this.app.workspace.trigger(TRIGGER_ON_OPEN, sources);
+        this.hasExternalSources = sources.some(source => !builtIns.has(source));
         this.calendar = new Calendar({
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             target: this.contentEl,
@@ -5473,69 +5131,40 @@ class CalendarView extends obsidian.ItemView {
         });
     }
     onNoteSettingsUpdate() {
-        dailyNotes.reindex();
-        weeklyNotes.reindex();
-        monthlyNotes.reindex();
-        quarterlyNotes.reindex(); // Added line
-        yearlyNotes.reindex();
+        var _a;
+        for (const [, , store] of periods)
+            store.reindex();
         this.updateActiveFile();
+        (_a = this.calendar) === null || _a === void 0 ? void 0 : _a.tick();
     }
-    async onFileDeleted(file) {
-        if (getDateFromFile_1(file, "day")) {
-            dailyNotes.reindex();
-            this.updateActiveFile();
+    onPathsChanged(file, oldPath) {
+        if (!this.calendar || !this.app.workspace.layoutReady)
+            return;
+        const isFolder = !(file instanceof obsidian.TFile);
+        let refreshGrid = false;
+        for (const entry of periods) {
+            if (matchesPeriod(entry, file.path, isFolder) ||
+                (oldPath && matchesPeriod(entry, oldPath, isFolder))) {
+                const [period, , store] = entry;
+                store.reindex();
+                // Header markers subscribe to their own stores. External sources
+                // may also use these files to compute daily or weekly markers.
+                if (period === "day" || period === "week" || this.hasExternalSources) {
+                    refreshGrid = true;
+                }
+            }
         }
-        if (getDateFromFile_1(file, "week")) {
-            weeklyNotes.reindex();
+        if (refreshGrid) {
             this.updateActiveFile();
-        }
-        if (getDateFromFile_1(file, "month")) {
-            monthlyNotes.reindex();
-            this.updateActiveFile();
-        }
-        if (getDateFromFile_1(file, "quarter")) {
-            // Added block
-            quarterlyNotes.reindex();
-            this.updateActiveFile();
-        }
-        if (getDateFromFile_1(file, "year")) {
-            yearlyNotes.reindex();
-            this.updateActiveFile();
-        }
-    }
-    async onFileModified(file) {
-        const date = getDateFromFile_1(file, "day") ||
-            getDateFromFile_1(file, "week") ||
-            getDateFromFile_1(file, "month") ||
-            getDateFromFile_1(file, "quarter") || // Added line
-            getDateFromFile_1(file, "year");
-        if (date && this.calendar) {
             this.calendar.tick();
         }
     }
-    onFileCreated(file) {
-        if (this.app.workspace.layoutReady && this.calendar) {
-            if (getDateFromFile_1(file, "day")) {
-                dailyNotes.reindex();
-                this.calendar.tick();
-            }
-            if (getDateFromFile_1(file, "week")) {
-                weeklyNotes.reindex();
-                this.calendar.tick();
-            }
-            if (getDateFromFile_1(file, "month")) {
-                monthlyNotes.reindex();
-                this.calendar.tick();
-            }
-            if (getDateFromFile_1(file, "quarter")) {
-                // Added block
-                quarterlyNotes.reindex();
-                this.calendar.tick();
-            }
-            if (getDateFromFile_1(file, "year")) {
-                yearlyNotes.reindex();
-                this.calendar.tick();
-            }
+    onFileModified(file) {
+        if (!this.calendar || !this.app.workspace.layoutReady)
+            return;
+        const watched = this.hasExternalSources ? periods : gridPeriods;
+        if (watched.some((entry) => matchesPeriod(entry, file.path))) {
+            this.calendar.tick();
         }
     }
     onFileOpen(_file) {
@@ -5544,20 +5173,14 @@ class CalendarView extends obsidian.ItemView {
         }
     }
     updateActiveFile() {
-        const { view } = this.app.workspace.activeLeaf;
-        let file = null;
-        if (view instanceof obsidian.FileView) {
-            file = view.file;
-        }
-        activeFile.setFile(file);
-        if (this.calendar) {
-            this.calendar.tick();
-        }
+        activeFile.setFile(this.app.workspace.getActiveFile());
     }
     revealActiveNote() {
         const { moment } = window;
         const { activeLeaf } = this.app.workspace;
-        if (activeLeaf.view instanceof obsidian.FileView) {
+        if (this.calendar &&
+            (activeLeaf === null || activeLeaf === void 0 ? void 0 : activeLeaf.view) instanceof obsidian.FileView &&
+            activeLeaf.view.file) {
             let date = getDateFromFile_1(activeLeaf.view.file, "day");
             if (date) {
                 this.calendar.$set({ displayedMonth: date });
