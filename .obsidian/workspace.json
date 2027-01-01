@@ -11,92 +11,13 @@
             "id": "bda9ef25e60d256c",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "base/additions/conversations/30.12 беседа.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null,
-                "backlinkOpts": {
-                  "collapseAll": true,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": false
-                }
-              },
-              "icon": "lucide-file",
-              "title": "30.12 беседа"
-            }
-          },
-          {
-            "id": "e479d13edfb2e22f",
-            "type": "leaf",
-            "state": {
               "type": "task-calendar-panel",
               "state": {},
               "icon": "calendar-days",
               "title": "Abyss Tasks"
             }
-          },
-          {
-            "id": "3a9860e78e09d6d0",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "periodic/daily/2026-12-31.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null,
-                "backlinkOpts": {
-                  "collapseAll": true,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": false
-                }
-              },
-              "icon": "lucide-file",
-              "title": "2026-12-31"
-            }
-          },
-          {
-            "id": "47f53b1ab2d9254e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "home/fleetings.md",
-                "mode": "preview",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null,
-                "backlinkOpts": {
-                  "collapseAll": true,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": false
-                }
-              },
-              "icon": "lucide-file",
-              "title": "fleetings"
-            }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -106,8 +27,26 @@
     "type": "split",
     "children": [
       {
+        "id": "2c71bf99c2f76a39",
+        "type": "tabs",
+        "dimension": 30.700888450148078,
+        "children": [
+          {
+            "id": "f61d2cd9e7c9880c",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
+          }
+        ]
+      },
+      {
         "id": "c493d6f232ce3228",
         "type": "tabs",
+        "dimension": 69.29911154985193,
         "children": [
           {
             "id": "c1b5286a6d2052b2",
@@ -187,16 +126,6 @@
               "icon": "lucide-ghost",
               "title": "review-queue-list-view"
             }
-          },
-          {
-            "id": "6c288e8b3dc39e3f",
-            "type": "leaf",
-            "state": {
-              "type": "calendar",
-              "state": {},
-              "icon": "calendar-with-checkmark",
-              "title": "Calendar"
-            }
           }
         ]
       }
@@ -232,36 +161,39 @@
       "graph:Open graph view": false
     }
   },
-  "active": "e479d13edfb2e22f",
+  "active": "bda9ef25e60d256c",
   "lastOpenFiles": [
+    "home/databases/breadcrumbs.base",
     "periodic/daily/2026-12-31.md",
+    "periodic/weekly/2026-W53.md",
+    "base/notes/структура периодических заметок.md",
+    "home/fleetings.md",
+    "base/notes/переключаться между типами задач или делать однотипные блоками?.md",
+    "base/notes/выбор определяется целью работы.md",
+    "base/notes/блоками между типами работы, чередование внутри учебного блока.md",
+    "base/notes/смена задачи поддерживает интерес.md",
+    "base/notes/чередование тем улучшает запоминание.md",
+    "base/notes/однотипные задачи выгоднее делать блоками.md",
+    "base/notes/скиллы от Николая Шейко.md",
+    "periodic/monthly/2027-01.md",
+    "periodic/daily/2027-01-01.md",
+    "periodic/monthly/2026-12.md",
+    "periodic/daily/2026-12-28.md",
+    "periodic/daily/2026-12-29.md",
+    "periodic/daily/2026-12-30.md",
+    "base/notes/что важно для прогресса.md",
+    "base/notes/Сочетание отраслевой экспертизы с экспертизой в управлении ИИ-агентами..md",
+    "projects/Из знаний в навыки.md",
+    "base/notes/оценка и факт rows в EXPLAIN ANALYZE.md",
+    "files/Pasted image 20261231134219.png",
+    "files/image 4.png",
+    "files/image 3.png",
     "base/additions/conversations/30.12 беседа.md",
     "base/additions/aggregators/flowing-abyss - conversations.md",
     "base/contacts/flowing-abyss.md",
     "base/additions/aggregators/flowing-abbyss - conversations.md",
-    "base/additions/conspectuses/конспект семихатов загадка времени и микромира.md",
-    "base/additions/aggregators/СЕМИХАТОВ_ Загадка времени и Микромира - conspectuses.md",
-    "sources/СЕМИХАТОВ_ Загадка времени и Микромира.md",
-    "periodic/daily/2026-12-30.md",
-    "base/additions/conspectuses/конспект дебаты Краусса и Тзортзиса.md",
     "files/30.12 беседа 20261230205602004.png",
-    "home/fleetings.md",
-    "home/prefixes.md",
     "home/databases/sources.base",
-    "base/categories/computer science.md",
-    "sources/Как привести дела в порядок.md",
-    "base/categories/obsidian.md",
-    "base/categories/productivity.md",
-    "base/categories/webdev.md",
-    "home/index.md",
-    "base/notes/эссенциализм.md",
-    "base/additions/aggregators/Дебаты Лоуренса Краусса и Хамзы Тзортзиса на тему «Ислам или Атеизм_ в чем больше смысла_» - conspectuses.md",
-    "base/notes/когда можно останавливать поиск работы?.md",
-    "base/notes/что важнее самих откликов при поиске работы?.md",
-    "base/notes/что на самом деле стоит за строкой \"опыт от 2 лет\"?.md",
-    "base/notes/главный признак вакансии, что будет приглашение на собес.md",
-    "base/notes/на какие отклики не стоит тратить время.md",
-    "base/notes/на какие вакансии откликаться в первую очередь.md",
     "files/способность накапливать силы прямо пропорциональна способности расслабляться 20261229224755079.png",
     "sources/Крипта для абсолютных новичков. Пошаговая инструкция.md.tmp",
     "sources/ИСПОВЕДЬ СВИТЧЕРА В АЙТИ_ Как перестать работать и начать зарабатывать.md.tmp",
@@ -286,9 +218,6 @@
     "periodic/tasks (grouped by effort).canvas",
     "periodic/tasks (grouped by time).canvas",
     "files/VENOM Canvas.canvas",
-    "periodic/2027.canvas",
-    "files/Pasted image 20261224215237.png",
-    "files/Pasted image 20261224215230.png",
-    "files/Pasted image 20261224215222.png"
+    "periodic/2027.canvas"
   ]
 }
