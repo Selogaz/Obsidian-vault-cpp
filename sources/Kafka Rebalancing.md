@@ -7,6 +7,7 @@ aliases:
 description:
 published:
 addition:
+  - "[[Kafka Rebalancing - conspectuses|📓]]"
 zotero: "[🇿](zotero://select/items/@SaydeffektyRebalansirovokKafka)"
 status: 📥
 rating:

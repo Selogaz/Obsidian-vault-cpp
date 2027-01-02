@@ -2369,6 +2369,7 @@ function create_each_block$3(ctx) {
 // (23:2) <MetadataResolver metadata="{metadata}" let:metadata>
 function create_default_slot$1(ctx) {
 	let div1;
+	let span;
 	let t0_value = /*date*/ ctx[0].format("D") + "";
 	let t0;
 	let t1;
@@ -2404,6 +2405,7 @@ function create_default_slot$1(ctx) {
 	return {
 		c() {
 			div1 = element("div");
+			span = element("span");
 			t0 = text(t0_value);
 			t1 = space();
 			div0 = element("div");
@@ -2412,6 +2414,7 @@ function create_default_slot$1(ctx) {
 				each_blocks[i].c();
 			}
 
+			attr(span, "class", "day-number");
 			attr(div0, "class", "dot-container svelte-q3wqg9");
 			set_attributes(div1, div1_data);
 			toggle_class(div1, "active", /*selectedId*/ ctx[7] === getDateUID_1(/*date*/ ctx[0], "day"));
@@ -2421,7 +2424,8 @@ function create_default_slot$1(ctx) {
 		},
 		m(target, anchor) {
 			insert(target, div1, anchor);
-			append(div1, t0);
+			append(div1, span);
+			append(span, t0);
 			append(div1, t1);
 			append(div1, div0);
 

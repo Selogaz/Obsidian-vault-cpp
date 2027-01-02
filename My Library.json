@@ -639,7 +639,10 @@
         5349,
         5350,
         5351,
-        5356
+        5356,
+        5357,
+        5358,
+        5359
       ]
     },
     "R9JWDPR6": {
@@ -11318,6 +11321,47 @@
       "select": "zotero://select/library/items/5DBK8MJU"
     },
     {
+      "key": "4GYLU74J",
+      "version": 11249,
+      "itemType": "videoRecording",
+      "title": "Ричард Докинз и Лоуренс Краусс  Жизнь, Вселенная и всё остальное",
+      "abstractNote": "Не прошло и года, и видео залито и на мой канал.\nДата публикации озвучки: 16 апреля 2016 года.\n\nБеседа Докинза и Краусса «Жизнь, Вселенная и всё остальное»\n\nНасколько же эта Вселенная должна быть странной?\n\n(Как так вышло,) Что в ней, неимоверно громадной и сложной, есть такая маленькая среда обитания, где какие-то гоминиды, «бегающие по равнинам ото львов», в итоге получают такое давление среды (львы не «поумнели»), что оно заставляет их воображать, что все вокруг и они сами, состоят из сущностей, ведущих себя как частицы и как волны.\n\nС тех пор кое-что изменилось, мы реже начали бегать ото львов, но вопрос о том, что такое жизнь, вселенная и то остальное, чего мы еще не знаем и не понимаем ... изводит нас. Мы любопытны!\n\nДокинз и Краусс, вероятно, одни из самых любопытных. Их нейронные сети питают наши обработанными данными из среды. Похоже, вещи, которых мы не понимаем, и стали нашими новыми «львами», и поэтому пришло время дать им взбучку и отсмотреть новую беседу астрофизика и эволюционного биолога.\n\nНад контентом работали:\nПеревод лекции: Семён Гальцев «Rumble» \nГолос Докинза: Глеб Филатов «Это Работает» \nГолос Краусса: «Voice Power» Канал: http://vk.cc/53hQq7\nГолос модератора: Павел Пацелуев «Alpha Centauri» \nДругие голоса: Константин Терещенко Алан Грант Annnine Xiamera\nПринты с Докинзом и Крауссом: Андрей Винчи «Mindcraft» \nЗаставка «Это Работает» и заставка с принтами: Александр Образ «Obraz»\nМенеджер проекта: Алан Грант",
+      "date": "2017",
+      "citationKey": "voicepowerRichardDokinzLourens2017",
+      "url": "https://www.youtube.com/watch?v=EelodK24KaY",
+      "accessDate": "2027-01-01T17:48:51Z",
+      "libraryCatalog": "YouTube",
+      "runningTime": "01:45:38",
+      "creators": [
+        {
+          "name": "VoicePower",
+          "creatorType": "creator"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "🌔"
+        },
+        {
+          "tag": "👓"
+        },
+        {
+          "tag": "🟩"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2027-01-01T17:48:51Z",
+      "dateModified": "2027-01-01T17:49:19Z",
+      "uri": "http://zotero.org/users/16981227/items/4GYLU74J",
+      "itemID": 5357,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "4GYLU74J",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/4GYLU74J"
+    },
+    {
       "key": "C4A27HL4",
       "version": 5883,
       "itemType": "webpage",
@@ -12727,6 +12771,66 @@
       "itemKey": "AN2MXC3J",
       "libraryID": 1,
       "select": "zotero://select/library/items/AN2MXC3J"
+    },
+    {
+      "key": "FYB2WWCR",
+      "version": 11252,
+      "itemType": "book",
+      "title": "Черное облако",
+      "citationKey": "zotero-item-5358",
+      "creators": [
+        {
+          "name": "Фред Хойл",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2027-01-01T18:26:54Z",
+      "dateModified": "2027-01-01T18:27:03Z",
+      "uri": "http://zotero.org/users/16981227/items/FYB2WWCR",
+      "itemID": 5358,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "FYB2WWCR",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/FYB2WWCR"
+    },
+    {
+      "key": "X92FWXZD",
+      "version": 11255,
+      "itemType": "book",
+      "title": "Темная вселенная",
+      "citationKey": "zotero-item-5359",
+      "creators": [
+        {
+          "name": "Дэниел Галуй",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "📥",
+          "type": 1
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2027-01-01T18:27:15Z",
+      "dateModified": "2027-01-01T18:27:35Z",
+      "uri": "http://zotero.org/users/16981227/items/X92FWXZD",
+      "itemID": 5359,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "X92FWXZD",
+      "libraryID": 1,
+      "select": "zotero://select/library/items/X92FWXZD"
     },
     {
       "key": "JI5WGELG",
